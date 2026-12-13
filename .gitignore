@@ -1,0 +1,24 @@
+# Research inputs, caches and generated reports
+/data/
+/runs/
+/reports/
+*.log
+*.zip
+*.sqlite*
+*.db
+# Local credentials and configuration
+.env*
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*.local
+.venv/
+__pycache__/
+.DS_Store

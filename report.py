@@ -1,0 +1,141 @@
+import csv
+from html import escape as esc
+from pathlib import Path
+
+STYLE = Path(__file__).with_name("style.css").read_text()
+BRAND = '<span class="logo">Strategy Audit</span>'
+
+
+def pct(value):
+    return "—" if value is None else f"{value:.2%}"
+
+
+def items(lines):
+    return "<ul>" + "".join(f"<li>{esc(line)}</li>" for line in lines) + "</ul>"
+
+
+def chart(folder, number):
+    with (folder / f"equity-{number}.csv").open() as fp:
+        rows = list(csv.DictReader(fp))
+    series = [[float(r[key]) for r in rows] for key in ("benchmark", "strategy")]
+    low = min(min(line) for line in series)
+    high = max(max(line) for line in series)
+    span = max(.01, high-low)
+    paths = []
+    for values, color in zip(series, ["#94a5ae", "#007566"]):
+        points = " ".join(f"{900*i/(len(values)-1):.2f},{8+164*(high-v)/span:.2f}"
+                          for i, v in enumerate(values))
+        paths.append(f'<polyline fill="none" stroke="{color}" stroke-width="2" points="{points}"/>')
+    return f"""<div class="figure"><div class="row"><small>测试期净值 · 初始 1.00</small>
+    <small><b class="teal">━ 策略</b>　━ 标的价格</small></div>
+    <svg viewBox="0 0 960 184" role="img" aria-label="策略与标的价格走势">
+    {''.join(paths)}<g font-size="14" fill="#536974"><text x="910" y="14">{high:.2f}</text>
+    <text x="910" y="175">{low:.2f}</text></g></svg>
+    <div class="row"><small>{rows[0]['utc'][:10]}</small><small>{rows[-1]['utc'][:10]}</small></div></div>"""
+
+
+def condition(c):
+    n = c["period"]
+    names = {"sma_gap": f"SMA({n}) / SMA({c['other']}) − 1",
+             "ema_gap": f"EMA({n}) / EMA({c['other']}) − 1",
+             "return": f"{n} 根涨跌幅", "rsi": f"简单 RSI({n})", "wilder": f"Wilder RSI({n})",
+             "funding": "最近结算费率", "funding_p95": f"费率 − 前 {n} 天 95 分位",
+             "breakout": f"相对前 {n} 根最高收盘涨幅", "high_breakout": f"相对前 {n} 根最高价涨幅",
+             "volume_breakout": f"相对前 {n} 根最大成交量增幅", "atr": f"ATR({n})",
+             "bb_z": f"布林标准分({n})", "vwap_gap": "日内 VWAP 偏离", "utc_hour": "UTC 起始小时"}
+    op = {"cross_up": "上穿", "cross_down": "下穿"}.get(c["op"], esc(c["op"]))
+    return f"{names[c['indicator']]} {op} {c['value']}"
+
+
+def metrics(values):
+    return '<div class="metrics">' + "".join(
+        f'<div><small>{label}</small><strong class="number">{value}</strong></div>'
+        for label, value in values) + "</div>"
+
+
+def outcome(row):
+    return pct(row["total"]) if row["trades"] or row["marked"] else "无交易"
+
+
+def card(number, result, folder):
+    r = result["rule"]
+    name = esc(r["name"])
+    if "error" in result:
+        return f"<section><h2>{name} · 仅审阅</h2><p>{esc(result['error'])}</p></section>"
+    test = result["test"]
+    article, standard = result["results"]["base"][:2]
+    markets = {"spot":"现货", "perp":"永续", "unspecified":"原文未明示"}
+    entry = " 且 ".join(map(condition, r["entry"])) or "按指定时间"
+    if r["setup"]:
+        entry = "先满足 " + " 且 ".join(map(condition, r["setup"])) + "，随后 " + entry
+    if r["entry_hours"]:
+        entry += " · UTC 入场小时 " + ", ".join(map(str,r["entry_hours"]))
+    joiner = " 或 " if r["exit_mode"] == "any" else " 且 "
+    exits = [joiner.join(map(condition, r["exit"]))] if r["exit"] else []
+    if exits and r["exit_bars"]>1:
+        exits[0] += f" 连续 {r['exit_bars']} 根"
+    if r["before_funding"]:
+        exits.append("结算前小时收盘")
+    elif r["hold"]:
+        exits.append(f"持有 {r['hold']} 根")
+    if r["stop_pct"]:
+        exits.append("入场价止损 " + pct(r["stop_pct"]))
+    claim = "未披露" if r["claim_pct"] == -999 else f"{r['claim_pct']:+g}%"
+    diff = "—" if result["delta"] is None else f"{result['delta']:+.2f}"
+    headline = metrics([("原文累计收益",claim), ("按提取条件",outcome(article)),
+                        ("差距 · 百分点",diff), ("统一成本",outcome(standard))])
+    original_count = r["claim_trades"] if r["claim_trades"]>=0 else "未披露"
+    split_names = {"article":"提取条件","standard":"统一成本","train":"前段","test":"测试段"}
+    rows = []
+    for variant, records in result["results"].items():
+        for row in records:
+            label = split_names[row["split"]] + ("" if variant=="base" else " · "+esc(variant))
+            style = "focus" if row == test else ""
+            rows.append(f"""<tr class="{style}"><td>{label}</td><td>{row['bps']}</td>
+            <td>{'计入' if row['funding_on'] else '无'}</td><td>{row['trades']}</td>
+            <td>{outcome(row)}</td><td>{pct(row['drawdown'])}</td><td>{pct(row['ex_best'])}</td></tr>""")
+    market = markets[result['market']]
+    reported = markets[r["market"]]
+    requested = r["start"]+" 至 "+r["end"]
+    return f"""<section><div class="row"><small>{r['symbol']} · {market} · {'做多' if r['side']=='long' else '做空'} · {r['interval']}</small>
+    <span class="tag">{result['status']}</span></div><h2>{name}</h2>
+    {headline}<p>闭合交易　原文 {original_count} / 重算 {article['trades']}　·　期末未平 {article['marked']}</p>
+    <blockquote>{esc(r['evidence'])}</blockquote>
+    <p>入场　{entry}</p><p>退出　{' 或 '.join(exits)}</p>
+    <p>原文　{reported} · {esc(requested)}</p>
+    <p>执行　{market} · {article['start'][:10]} 至 {article['end'][:10]} · 仓位 {pct(r['size'])}</p>
+    <p class="muted">提取条件采用单边 {article['bps']} bp · {'计入资金费' if article['funding_on'] else '无资金费'} · 统一成本为单边 10 bp，永续计资金费</p>
+    <details><summary>查看提取假设</summary>{items(r['assumptions'])}</details>
+    <h3>留后测试　{test['start'][:10]} 至 {test['end'][:10]} · {result['verdict']}</h3>
+    {metrics([("累计净收益",outcome(test)),("最大回撤",pct(test['drawdown'])),("闭合交易",test['trades']),("胜率",pct(test['win_rate']))])}
+    {chart(folder,number) if test['trades'] else ''}
+    {items(result['flags'])}
+    <h3>成本与参数敏感性</h3><div class="scroll"><table><thead><tr><th>区间与版本</th>
+    <th>单边 bp</th><th>资金费</th><th>闭合笔数</th><th>净收益</th><th>最大回撤</th><th>移除最佳一笔</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody></table></div></section>"""
+
+
+def render(meta, plan, summaries, folder):
+    count = sum("results" in r for r in summaries)
+    title = f"已计算 {count} 条策略" if count else "仅审阅 · 缺少可回测的完整规则或数据"
+    brief = "　·　".join(esc(r["rule"]["name"]) + "　" + r["status"] for r in summaries)
+    cards = "".join(card(i, r, folder) for i, r in enumerate(summaries, 1))
+    hashes = "".join(f"<p><code>{name}　{value}</code></p>" for name, value in meta["snapshots"].items())
+    source = esc(meta["source"])
+    if source.startswith("https://"):
+        source = f'<a href="{source}" rel="noreferrer">查看原文 ↗</a>'
+    warming = "从起始日计算" if meta["options"].get("warmup")=="cold" else "使用可用历史预热"
+    return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>策略复核 · {meta['id']}</title><style>{STYLE}</style>
+    <header>{BRAND}<small>历史回测　/　{meta['created'][:10]} UTC</small></header><main>
+    <div class="hero"><small>{source}　 /　 {esc(meta['parser'])}　 /　 {warming}</small>
+    <h1>{title}</h1><p>{brief}</p></div>{cards}
+    <section><h2>文章审阅 · AI 提示</h2>{items(plan['issues'])}</section>
+    <section><h2>复核口径</h2>
+    <p>币安，UTC 收盘确认、下一根开盘成交。全期按末根收盘估值，未平仓不计入闭合笔数。前段和测试段约按 70/30 切分，分别空仓起步，末小时开盘平仓。1 bp = 0.01%。</p>
+    <p>资金费以结算小时开盘价近似标记价。止损按小时高低触发，跳空按更差开盘价。回撤按小时收盘权益计算。未模拟强平和盘口。</p>
+    <p>汇总接近要求闭合笔数相同、累计收益差小于 1 个百分点。仍需核对原始成交。情景回测含推断或区间调整。重复选择参数会产生偏差。</p>
+    <details><summary>数据指纹与复跑方式</summary>{hashes}
+    <p>解压复核包，运行 <code>python3 audit.py --verify run</code>。仅审阅时只核对记录。</p></details>
+    </section><footer>{meta['id']} · Binance Public Data</footer></main></html>"""

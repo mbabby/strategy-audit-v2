@@ -1,0 +1,62 @@
+{
+  "rules": [
+    {
+      "name": "BTC 极端高资金费率叠加短期下跌做多",
+      "symbol": "BTCUSDT",
+      "side": "long",
+      "evidence": "若最近一次结算的资金费率严格高于此前 365 天的第 95 百分位，且最近 4 小时跌幅至少 2%，做多并持有 24 小时。",
+      "entry": [
+        {
+          "indicator": "funding_p95",
+          "period": 365,
+          "other": 0,
+          "op": ">",
+          "value": 0
+        },
+        {
+          "indicator": "return",
+          "period": 4,
+          "other": 0,
+          "op": "<=",
+          "value": -0.02
+        }
+      ],
+      "exit": [],
+      "hold": 24,
+      "assumptions": [
+        "每小时检查最近已结算费率，当前结算值不计入历史窗口。"
+      ]
+    },
+    {
+      "name": "BTC 收盘价高于50小时简单均线做多",
+      "symbol": "BTCUSDT",
+      "side": "long",
+      "evidence": "当收盘价高于最近 50 根小时线的收盘均价时做多，回到均价或以下即平仓。",
+      "entry": [
+        {
+          "indicator": "sma_gap",
+          "period": 1,
+          "other": 50,
+          "op": ">",
+          "value": 0
+        }
+      ],
+      "exit": [
+        {
+          "indicator": "sma_gap",
+          "period": 1,
+          "other": 50,
+          "op": "<=",
+          "value": 0
+        }
+      ],
+      "hold": 0,
+      "assumptions": [
+        "按状态判断，50 根均线包含刚收盘的小时线。"
+      ]
+    }
+  ],
+  "issues": [
+    "两个想法均没有提供成本、成交明细或样本外统计。"
+  ]
+}
