@@ -101,8 +101,40 @@ def publish(article, source, plan, parser, options=None):
     return RUNS/key
 
 
-def run(text, options=None):
+def prior_plan(article, source):
+    """Reuse an original extraction only, never a demo or a chain of reused runs."""
+    fingerprint = sha(article.encode())
+    parser_hash = sha((BASE/"extract.py").read_bytes())
+    prompt_hash = sha(PROMPT.encode())
+    candidates = []
+    for file in RUNS.glob("*/manifest.json"):
+        try:
+            meta = json.loads(file.read_text())
+            if (meta["version"] != 3 or meta["parser"] != MODEL or meta["source"] != source
+                    or meta["prompt_sha256"] != prompt_hash or meta["code"]["extract.py"] != parser_hash
+                    or meta["files"]["article.txt"] != fingerprint or meta["id"] != file.parent.name):
+                continue
+            created = datetime.fromisoformat(meta["created"]).timestamp()
+            candidates.append((created, file.parent, meta["files"]["plan.json"]))
+        except (KeyError, OSError, ValueError, TypeError):
+            continue
+    for _, folder, expected in sorted(candidates, reverse=True):
+        try:
+            raw = (folder/"plan.json").read_bytes()
+            if sha(raw) != expected or (folder/"article.txt").read_bytes() != article.encode():
+                continue
+            return validate(json.loads(raw), article), folder.name
+        except (KeyError, OSError, ValueError, TypeError):
+            continue
+    return None
+
+
+def run(text, options=None, *, fresh=False):
     source, article = read_article(text)
+    previous = None if fresh else prior_plan(article, source)
+    if previous:
+        plan, key = previous
+        return publish(article, source, plan, f"{MODEL} · 复用规则 {key}", options)
     return publish(article, source, extract(article), MODEL, options)
 
 
@@ -146,6 +178,7 @@ if __name__ == "__main__":
     cli.add_argument("--start", help="覆盖起始日 YYYY-MM-DD")
     cli.add_argument("--end", help="覆盖结束日 YYYY-MM-DD")
     cli.add_argument("--cold", action="store_true", help="从首日开始计算指标")
+    cli.add_argument("--fresh", action="store_true", help="同一来源和正文也重新调用模型提取")
     cli.add_argument("--reference", type=Path, help="复核后逐笔对照外部成交 CSV")
     cli.add_argument("--rule-number", type=int, default=1, help="外部成交表对应的规则序号，从 1 起")
     args = cli.parse_args()
@@ -163,4 +196,4 @@ if __name__ == "__main__":
         print(demo(options)/"report.html")
     else:
         text = args.article if args.article.startswith(("https://", "http://")) else Path(args.article).read_text()
-        print(run(text, options)/"report.html")
+        print(run(text, options, fresh=args.fresh)/"report.html")

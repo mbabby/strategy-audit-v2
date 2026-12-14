@@ -108,6 +108,34 @@ class V3Execution(unittest.TestCase):
 
 
 class Diagnostics(unittest.TestCase):
+    def test_reuse_exact_text_and_settings_without_model(self):
+        article = "这是一篇没有完整买卖规则的测试文章。"
+        with tempfile.TemporaryDirectory() as d, patch("audit.RUNS", Path(d)):
+            with patch("audit.extract",return_value=dict(rules=[],issues=["条件不全"])) as parser:
+                first = audit.run(article)
+                second = audit.run(article, {"start":"2025-02-01"})
+                self.assertNotEqual(first,second)
+                self.assertEqual(parser.call_count,1)
+                self.assertIn(first.name,json.loads((second/"manifest.json").read_text())["parser"])
+                self.assertIsNone(audit.prior_plan(article,"https://example.org/a"))
+                audit.verify(second)
+                audit.run(article+"新增段落")
+                self.assertEqual(parser.call_count,2)
+                audit.run(article,fresh=True)
+                self.assertEqual(parser.call_count,3)
+
+    def test_ignore_tampered_or_stale_prior_plan(self):
+        article = "同一篇测试正文用于检查能否复用规则。"
+        with tempfile.TemporaryDirectory() as d, patch("audit.RUNS",Path(d)):
+            with patch("audit.extract",return_value=dict(rules=[],issues=["条件不全"])) as parser:
+                first=audit.run(article)
+                with patch("audit.PROMPT","changed"):
+                    self.assertIsNone(audit.prior_plan(article,"text"))
+                (first/"plan.json").write_text('{"rules":[],"issues":["changed"]}')
+                self.assertIsNone(audit.prior_plan(article,"text"))
+                audit.run(article)
+                self.assertEqual(parser.call_count,2)
+
     def test_numeric_evidence_is_signed_and_anchored(self):
         r = example(claim_pct=-12.5,claim_trades=12,claim_evidence=["Return +12.5% on 112 trades"])
         self.assertEqual(diagnostics.claim_checks(r),dict(percent=False,trades=False))

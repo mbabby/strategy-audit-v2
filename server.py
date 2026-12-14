@@ -82,8 +82,12 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict) or not isinstance(data.get("article"), str):
                 raise ValueError("文章格式错误")
             options = data.get("options", {})
-            folder = audit.demo(options) if self.path == "/demo" else audit.run(data["article"], options)
-            result = {"id": folder.name, "status": status(json.loads((folder/"results.json").read_text()))}
+            fresh = data.get("fresh", False)
+            if type(fresh) is not bool:
+                raise ValueError("重新提取选项无效")
+            folder = audit.demo(options) if self.path == "/demo" else audit.run(data["article"], options, fresh=fresh)
+            result = {"id": folder.name, "status": status(json.loads((folder/"results.json").read_text())),
+                      "parser": json.loads((folder/"manifest.json").read_text())["parser"]}
             code = 200
         except (OSError, subprocess.SubprocessError):
             result, code = {"error": "读取失败，请检查网络、Codex 登录和版本，或粘贴文章正文。"}, 502
