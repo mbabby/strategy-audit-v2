@@ -5,9 +5,9 @@ import math
 import operator
 from collections import deque
 from itertools import accumulate, groupby
-from datetime import date, timedelta
 from statistics import fmean
 
+import diagnostics
 from market import Bar
 
 OPS = {">": operator.gt, "<": operator.lt, ">=": operator.ge, "<=": operator.le}
@@ -63,12 +63,53 @@ def smooth(values, n, weight):
     return result
 
 
+def rolling_extreme(values, width, minimum):
+    """Monotone queue including the current observation. Require a complete window."""
+    q = deque()
+    start = 0
+    compare = operator.le if minimum else operator.ge
+    for i, value in enumerate(values):
+        if value is None:
+            q.clear()
+            start = i+1
+        else:
+            while q and q[0][0] <= i-width:
+                q.popleft()
+            while q and compare(value, q[-1][1]):
+                q.pop()
+            q.append((i, value))
+        yield q[0][1] if i-start+1 >= width else None
+
+
 def indicator(bars, cond):
     kind, n, other = cond["indicator"], cond["period"], cond["other"]
     if kind == "funding_p95":
         yield from rate_gap(bars, n)
         return
     close = [bar.close for bar in bars]
+    if kind in ("wilder_min", "wilder_max"):
+        values = indicator(bars, dict(cond, indicator="wilder", other=0))
+        yield from rolling_extreme(values, other, kind == "wilder_min")
+        return
+    if kind == "low_breakout":
+        previous = None
+        for price, low in zip(close, rolling_extreme((b.low for b in bars), n, True)):
+            yield price/previous-1 if previous else None
+            previous = low
+        return
+    if kind == "dema_gap":
+        ema = smooth(close, n, 2/(n+1))
+        second = smooth(ema[n-1:], n, 2/(n+1))
+        for i, price in enumerate(close):
+            double = second[i-n+1] if i >= n-1 else None
+            dema = 2*ema[i]-double if double is not None else None
+            yield round(price/dema-1, 12) if dema and dema > 0 else None
+        return
+    if kind == "ema_atr":
+        atr = indicator(bars, dict(cond, indicator="atr", period=other, other=0))
+        for price, mean, width in zip(close, smooth(close, n, 2/(n+1)), atr):
+            yield (price-mean)/width if mean is not None and width else None
+        return
     if kind == "ema_gap":
         fast = smooth(close, n, 2/(n+1))
         slow = smooth(close, other, 2/(other+1))
@@ -169,11 +210,15 @@ def signals(hourly, conditions, frames=None, mode="all"):
 
 
 def simulate(bars, rule, entries, exits, start, end, bps, *, funding_on=True, mark_end=False,
-             first_signal=False, setup=None):
+             first_signal=False, setup=None, closes=None, close_tail=False):
     fee = bps / 10000
     side = 1 if rule["side"] == "long" else -1
     size = rule.get("size", 1.)
     stop = rule.get("stop_pct", 0)
+    trail = rule.get("trailing_pct", 0)
+    rebound = rule.get("rebound_pct", 0)
+    both = rule["side"] == "both"
+    trough = None
     equity = peak = 1.
     drawdown = 0.
     trades, curve = [], []
@@ -189,35 +234,62 @@ def simulate(bars, rule, entries, exits, start, end, bps, *, funding_on=True, ma
         equity *= 1 + net
         trades.append(dict(entry=bars[position].time, exit=bar.time, entry_px=price,
                            exit_px=px, gross=gross, cost=cost, funding=funding,
+                           side="long" if side == 1 else "short",
                            size=size, net=net, equity=equity, reason=reason))
         position = None
 
     armed = setup is None
     for i in range(start, end):
         bar = bars[i]
+        can_enter = i > 0 and (first_signal or i > start) and (mark_end or i < end-1)
+        direction = 0
+        if both and can_enter:
+            if entries[i-1] and exits[i-1]:
+                raise ValueError("同一时点多空信号冲突，无法反手")
+            direction = 1 if entries[i-1] else -1 if exits[i-1] else 0
         if position is not None:
             if funding_on:
                 funding += side * (bar.rate or 0.) * bar.open / price
             timed = hold and i - position >= hold
-            if exits[i-1] or timed or (i == end-1 and not mark_end):
-                settle(bar.open, "hold" if timed else "signal" if exits[i-1] else "boundary")
-        can_enter = i > 0 and (first_signal or i > start) and (mark_end or i < end-1)
+            if both and direction == -side:
+                settle(bar.open, "reverse")
+            elif (not both and exits[i-1]) or timed:
+                settle(bar.open, "hold" if timed else "signal")
+            elif i == end-1 and not mark_end:
+                settle(bar.open, "boundary")
         if position is None and can_enter and equity > 0:
-            if armed and entries[i-1]:
-                position, price, funding = i, bar.open, 0.
+            enter = bool(direction) if both else armed and entries[i-1]
+            if rebound and (closes is None or i-1 in closes):
+                observed = bars[i-1].close
+                if trough is not None:
+                    trough = min(trough, observed)
+                    enter = observed >= trough*(1+rebound)
+                elif setup[i-1]:
+                    trough = observed
+            if enter:
+                if both:
+                    side = direction
+                position, price, funding, best = i, bar.open, 0., bar.open
+                trough = None
                 armed = setup is None
             elif setup is not None and setup[i-1]:
                 armed = True
-        if position is not None and stop:
-            level = price * (1-side*stop)
+        if position is not None and (stop or trail):
+            level, reason = price*(1-side*stop), "stop"
+            # Only completed hours can ratchet the next stop.
+            moving = best*(1-side*trail)
+            if trail and (not stop or side*(moving-level) > 0):
+                level, reason = moving, "trailing"
             if side == 1 and bar.low <= level:
-                settle(min(level, bar.open), "stop")
+                settle(min(level, bar.open), reason)
             elif side == -1 and bar.high >= level:
-                settle(max(level, bar.open), "stop")
+                settle(max(level, bar.open), reason)
+            else:
+                best = max(best, bar.high) if side == 1 else min(best, bar.low)
         if position is not None and rule.get("before_funding"):
             settle(bar.close, "pre_settlement_close")
         if position is not None and i == end-1 and mark_end:
-            settle(bar.close, "mark")
+            settle(bar.close, "final_close" if close_tail else "mark")
         marked = equity
         if position is not None:
             marked *= 1 + size * (side * (bar.close/price - 1) - funding - fee)
@@ -253,9 +325,71 @@ def settings(rule):
     indicators = rule.get("setup", []) + rule["entry"] + rule["exit"]
     if rule["market"] != "unspecified":
         return rule["market"]
-    if rule["side"] == "short" or any(c["indicator"].startswith("funding") for c in indicators):
+    if rule["side"] != "long" or any(c["indicator"].startswith("funding") for c in indicators):
         return "perp"
     return "spot"
+
+
+def prepare(bars, variant, frames):
+    entries = signals(bars, variant["entry"], frames)
+    setup = signals(bars, variant["setup"], frames) if variant["setup"] else None
+    if variant["entry_hours"]:
+        for i in frames[1]:
+            if i+1 < len(bars):
+                allowed = int(bars[i+1].time[11:13]) in variant["entry_hours"]
+                entries[i] = allowed and (not variant["entry"] or entries[i])
+    exits = signals(bars, variant["exit"], frames, variant["exit_mode"])
+    if variant["exit_bars"] > 1:
+        streak = 0
+        for i in frames[1]:
+            streak = streak+1 if exits[i] else 0
+            exits[i] = streak >= variant["exit_bars"]
+    return dict(entries=entries, exits=exits, setup=setup,
+                closes=set(frames[1]) if variant["rebound_pct"] else None)
+
+
+def diagnose(rule, bars, frames, left, cut, right, fee, use_rate, perp, prepared, original, legs):
+    probes, sensitivity = [], []
+    for label, alt in diagnostics.perturbations(rule):
+        try:
+            data = prepare(bars, alt, frames)
+            stats, _, _ = simulate(bars, alt, **data, start=cut, end=right, bps=10, funding_on=perp)
+            sensitivity.append(dict(label=label, total=stats["total"], trades=stats["trades"]))
+        except ValueError as exc:
+            sensitivity.append(dict(label=label, error=str(exc)))
+    if rule["claim_pct"] == -999 and rule["claim_trades"] < 0:
+        return probes, sensitivity
+
+    def attempt(label, *, series=bars, start=left, end=right, bps=fee, charge=use_rate,
+                alt=rule, close_tail=False):
+        try:
+            data = prepared
+            if series is not bars or alt is not rule:
+                buckets = frames if series is bars else aggregate(series, STEPS[rule["interval"]])
+                data = prepare(series, alt, buckets)
+            stats, trades, _ = simulate(series, alt, **data, start=start, end=end, bps=bps,
+                                         funding_on=charge, mark_end=True, first_signal=True,
+                                         close_tail=close_tail)
+            probes.append(diagnostics.probe(label, rule, original, legs, stats, trades))
+        except ValueError as exc:
+            probes.append(dict(label=label,error=str(exc)))
+    attempt("去除单边成本" if fee else "单边成本设为 10 bp", bps=0 if fee else 10)
+    if perp:
+        attempt("不计资金费" if use_rate else "计入资金费", charge=not use_rate)
+    if left:
+        attempt("关闭历史预热", series=bars[left:right], start=0, end=right-left)
+    if original["marked"]:
+        attempt("期末收盘平仓并扣费", close_tail=True)
+    if rule["end"] == bars[right-1].time[:10]:
+        before = right-1
+        while before > left and bars[before-1].time[:10] == rule["end"]:
+            before -= 1
+        if before-left >= 2*STEPS[rule["interval"]]:
+            attempt("不含结束日", end=before)
+    alt = diagnostics.alternate_rsi(rule)
+    if alt:
+        attempt("互换 Wilder 与简单 RSI", alt=alt)
+    return probes, sensitivity
 
 
 def study(rule, bars, options=None):
@@ -274,6 +408,12 @@ def study(rule, bars, options=None):
         flags.append("原文市场未明确，本次按" + ("现货" if settings(rule)=="spot" else "永续") + "试算。")
     if not dated:
         flags.append("缺少完整起止日期，使用快照内的默认区间。")
+    if rule["inferred_dates"]:
+        flags.append("原文时间边界有推断，仅作情景试算。")
+    if rule["rebound_pct"]:
+        flags.append("触发后按信号周期收盘价跟踪最低价，反弹确认后下一期开盘入场。")
+    if rule["trailing_pct"]:
+        flags.append("移动止损按已完成小时更新，入场小时从开仓价起算。")
     if rule["fee_bps"] < 0:
         flags.append("未给出单边成本，按 10 bp 试算。")
     if start < bars[0].time[:10] or end > bars[-1].time[:10]:
@@ -297,12 +437,16 @@ def study(rule, bars, options=None):
         flags.append("关闭历史预热，指标从区间首根开始计算。")
     if right-left < 2*step:
         raise ValueError("不足两根完整周期")
-    cut = left + int((right-left)*.7)//step*step
+    frames = aggregate(bars,step)
+    # Align splits to actual bucket boundaries even when an earlier hour is missing.
+    boundaries = [i+1 for i in frames[1] if left < i+1 < right]
+    if not boundaries:
+        raise ValueError("样本无法切分")
+    cut = boundaries[max(0, int((len(boundaries)+1)*.7)-1)]
     if start == "2021-01-01" and end == "2026-11-30":
         cut = next(i for i,b in enumerate(bars) if b.time.startswith("2025-02-21"))
     if not left < cut < right or right-cut < 2:
         raise ValueError("样本无法切分")
-    frames = aggregate(bars,step)
     ledger, results, curve = [], {}, []
     fee = rule["fee_bps"] if rule["fee_bps"] >= 0 else 10
     perp = actual == "perp"
@@ -310,19 +454,7 @@ def study(rule, bars, options=None):
     if perp and rule["funding"] == "unknown":
         flags.append("原文未明确资金费，默认计入。")
     for name, variant in variants(rule):
-        entries = signals(bars, variant["entry"], frames)
-        setup = signals(bars, variant["setup"], frames) if variant["setup"] else None
-        if variant["entry_hours"]:
-            for i in frames[1]:
-                if i+1 < len(bars):
-                    allowed = int(bars[i+1].time[11:13]) in variant["entry_hours"]
-                    entries[i] = allowed and (not variant["entry"] or entries[i])
-        exits = signals(bars, variant["exit"], frames, variant["exit_mode"])
-        if variant["exit_bars"] > 1:
-            streak = 0
-            for i in frames[1]:
-                streak = streak+1 if exits[i] else 0
-                exits[i] = streak >= variant["exit_bars"]
+        prepared = prepare(bars, variant, frames)
         scenarios = [("train",left,cut,10,perp), ("test",cut,right,10,perp)]
         if name == "base":
             scenarios = [("article",left,right,fee,use_rate), ("standard",left,right,10,perp),
@@ -331,8 +463,11 @@ def study(rule, bars, options=None):
         results[name] = rows
         for split, a, b, bps, charge in scenarios:
             whole = split in ("article", "standard")
-            stats, trades, points = simulate(bars, variant, entries, exits, a, b, bps,
-                                              funding_on=charge, mark_end=whole, first_signal=whole, setup=setup)
+            stats, trades, points = simulate(bars, variant, **prepared, start=a, end=b, bps=bps,
+                                              funding_on=charge, mark_end=whole, first_signal=whole)
+            if split == "article":
+                probes, sensitivity = diagnose(rule, bars, frames, left, cut, right, fee, use_rate,
+                                               perp, prepared, stats, trades)
             rows.append(dict(split=split,bps=bps,funding_on=charge,**stats))
             if whole or bps == 10:
                 ledger.extend(dict(variant=name, split=split, **t) for t in trades)
@@ -347,9 +482,13 @@ def study(rule, bars, options=None):
         flags.append(f"累计收益较原文相差 {delta:+.2f} 个百分点。")
     if count_delta:
         flags.append(f"闭合笔数与原文相差 {count_delta:+d} 笔。")
+    checks = diagnostics.claim_checks(rule)
+    if (delta is not None and not checks["percent"]) or (count_delta is not None and not checks["trades"]):
+        flags.append("原文数字引文不完整，提取的对照值尚待人工核对。")
     if not original["trades"] and not original["marked"]:
         status = "无交易"
     elif (options or rule["market"] == "unspecified" or not dated or rule["fee_bps"] < 0
+          or rule["inferred_dates"] or rule["rebound_pct"] or rule["trailing_pct"]
           or (perp and rule["funding"] == "unknown") or start != rule["start"]
           or end != rule["end"] or any("截取" in x for x in flags)):
         status = "情景回测"
@@ -359,6 +498,8 @@ def study(rule, bars, options=None):
         status = "复现有差异"
     else:
         status = "汇总接近"
+    if status == "汇总接近" and not all(checks.values()):
+        status = "缺原文对照"
     if test["trades"] < 100:
         flags.append(f"测试期仅 {test['trades']} 笔完整交易，低于 100 笔观察线。")
     if test["trades"] and test["total"] <= 0:
@@ -371,10 +512,18 @@ def study(rule, bars, options=None):
         flags.append("单边成本从 0 提高到 20 bp 会抹去全部利润。")
     if test["drawdown"] < -.3:
         flags.append("按小时收盘估算的最大回撤超过 30%。")
+    if results["base"][2]["total"] > 0 >= test["total"] and test["trades"]:
+        flags.append("前段盈利但留后期不再盈利，存在过拟合或市场变化风险。")
+    if any(s.get("trades") and (s["total"] > 0) != (test["total"] > 0) for s in sensitivity) and test["trades"]:
+        flags.append("相邻参数使留后收益发生盈亏切换，结果依赖参数。")
+    if any("error" in s or not s.get("trades") for s in sensitivity):
+        flags.append("部分参数试算没有完整交易或无法执行，稳健性证据不足。")
+    score = diagnostics.score(status, rule, results, sensitivity)
     if len(results) > 1:
         counts = [rows[-1]["trades"] for rows in results.values()]
         if len(set(counts)) > 1:
             flags.append(f"改变分位窗口或边界后，测试期笔数在 {min(counts)} 到 {max(counts)} 之间变化。")
     verdict = "样本不足" if test["trades"] < 100 else "需复核" if flags else "待验证"
     return dict(rule=rule, results=results, test=test, flags=flags, verdict=verdict, status=status,
-                market=actual, delta=delta, count_delta=count_delta), ledger, curve
+                market=actual, delta=delta, count_delta=count_delta, probes=probes,
+                sensitivity=sensitivity, score=score), ledger, curve

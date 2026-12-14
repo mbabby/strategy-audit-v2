@@ -37,6 +37,11 @@ def chart(folder, number):
 def condition(c):
     n = c["period"]
     names = {"sma_gap": f"SMA({n}) / SMA({c['other']}) − 1",
+             "low_breakout": f"收盘价 / 前 {n} 根最低价 − 1",
+             "dema_gap": f"收盘价 / DEMA({n}) − 1",
+             "ema_atr": f"(收盘价 − EMA({n})) / ATR({c['other']})",
+             "wilder_min": f"最近 {c['other']} 根 Wilder RSI({n}) 最小值",
+             "wilder_max": f"最近 {c['other']} 根 Wilder RSI({n}) 最大值",
              "ema_gap": f"EMA({n}) / EMA({c['other']}) − 1",
              "return": f"{n} 根涨跌幅", "rsi": f"简单 RSI({n})", "wilder": f"Wilder RSI({n})",
              "funding": "最近结算费率", "funding_p95": f"费率 − 前 {n} 天 95 分位",
@@ -57,6 +62,64 @@ def outcome(row):
     return pct(row["total"]) if row["trades"] or row["marked"] else "无交易"
 
 
+def evidence(result):
+    score = result["score"]
+    points = score["points"]
+    if points is None:
+        return '<p class="notice">暂不评分 · '+esc(score["reason"])+'</p>'
+    rows = "".join(f"<li>{i['label']}　<b>{i['points']} / {i['maximum']}</b>　{esc(i['reason'])}</li>"
+                   for i in score["items"])
+    note = f"{score['reason']}，上限 {score['cap']} 分" if score["reason"] else "按各项得分相加"
+    return f"""<div class="rating"><div><small>证据与稳健性</small>
+    <strong class="number">{points} / 100</strong></div><div><b>{esc(note)}</b>
+    <p class="muted">检查表分数不能解释为盈利概率。收益与笔数引文只核对数字，仍需检查上下文。</p>
+    <details><summary>查看计分依据</summary><ul>{rows}</ul></details></div></div>"""
+
+
+def explain_change(change):
+    if not change:
+        return "无变化"
+    field = change["field"]
+    label = {"entry":"入场时间","exit":"退出时间","side":"方向","reason":"退出原因",
+             "entry_px":"入场价","exit_px":"退出价","net":"净收益"}[field]
+    def value(x):
+        if x is None:
+            return "无"
+        return pct(x) if field == "net" else esc(str(x))
+    return f"第 {change['number']} 笔 · {label}<br><small>{value(change['original'])} → {value(change['alternative'])}</small>"
+
+
+def explain(result):
+    probes = result["probes"]
+    lines = []
+    if probes:
+        rows = []
+        for p in probes:
+            if "error" in p:
+                rows.append(f"<tr><td>{esc(p['label'])}</td><td colspan='5'>{esc(p['error'])}</td></tr>")
+                continue
+            gap = "—" if p["gap_pp"] is None else f"{p['gap_pp']:+.2f}"
+            rows.append(f"""<tr><td>{esc(p['label'])}</td><td>{p['trades']}</td><td>{outcome(p)}</td>
+            <td>{p['effect_pp']:+.2f}</td><td>{gap}</td><td>{explain_change(p['first_change'])}</td></tr>""")
+        lines.append("""<h3>差异诊断 · 全期</h3><p class="muted">每行只改一个条件。变化以本次回测为基准，差距以原文为基准，单位为百分点。
+        首处变化比较本机两次模拟的逐笔记录。没有作者成交清单，不能据此确定作者采用了哪种口径。</p>""")
+        lines.extend(('<div class="scroll"><table><thead><tr><th>单项改动</th><th>闭合笔数</th><th>累计收益</th><th>变化</th><th>距原文</th><th>首处变化</th></tr></thead><tbody>',
+                      "".join(rows), "</tbody></table></div>"))
+        if result["count_delta"] and result["delta"] is not None:
+            for p in probes:
+                if p.get("count_gap") == 0 and abs(p["gap_pp"]) >= 1:
+                    lines.append(f"<p class='notice'>{esc(p['label'])}可使笔数一致，但收益仍差 {p['gap_pp']:+.2f} 个百分点。</p>")
+                    break
+    tests = result["sensitivity"]
+    if tests:
+        lines.append("<h3>相邻参数 · 留后期</h3><p class='muted'>单边 10 bp，永续计资金费。仅扰动首个可调整窗口，不选取最佳参数。</p>")
+        lines.append(items([t["label"]+"　"+(t["error"] if "error" in t else
+                     f"{t['trades']} 笔 · "+(pct(t["total"]) if t["trades"] else "无交易")) for t in tests]))
+    else:
+        lines.append("<p class='muted'>没有可用的相邻窗口，参数扰动项未计分。</p>")
+    return "".join(lines)
+
+
 def card(number, result, folder):
     r = result["rule"]
     name = esc(r["name"])
@@ -67,6 +130,8 @@ def card(number, result, folder):
     markets = {"spot":"现货", "perp":"永续", "unspecified":"原文未明示"}
     entry = " 且 ".join(map(condition, r["entry"])) or "按指定时间"
     if r["setup"]:
+        if r["rebound_pct"]:
+            entry = "从触发以来最低收盘价反弹 " + pct(r["rebound_pct"])
         entry = "先满足 " + " 且 ".join(map(condition, r["setup"])) + "，随后 " + entry
     if r["entry_hours"]:
         entry += " · UTC 入场小时 " + ", ".join(map(str,r["entry_hours"]))
@@ -80,6 +145,8 @@ def card(number, result, folder):
         exits.append(f"持有 {r['hold']} 根")
     if r["stop_pct"]:
         exits.append("入场价止损 " + pct(r["stop_pct"]))
+    if r["trailing_pct"]:
+        exits.append("按已完成小时最有利价格移动止损 " + pct(r["trailing_pct"]))
     claim = "未披露" if r["claim_pct"] == -999 else f"{r['claim_pct']:+g}%"
     diff = "—" if result["delta"] is None else f"{result['delta']:+.2f}"
     headline = metrics([("原文累计收益",claim), ("按提取条件",outcome(article)),
@@ -97,15 +164,20 @@ def card(number, result, folder):
     market = markets[result['market']]
     reported = markets[r["market"]]
     requested = r["start"]+" 至 "+r["end"]
-    return f"""<section><div class="row"><small>{r['symbol']} · {market} · {'做多' if r['side']=='long' else '做空'} · {r['interval']}</small>
+    direction = {"both":"双向反手","short":"做空","long":"做多"}[r["side"]]
+    first, second = ("转多","转空") if r["side"]=="both" else ("入场","退出")
+    quotes = ("<details><summary>查看收益与笔数引文</summary>"+items(r["claim_evidence"])+"</details>"
+              if r["claim_evidence"] else "")
+    return f"""<section><div class="row"><small>{r['symbol']} · {market} · {direction} · {r['interval']}</small>
     <span class="tag">{result['status']}</span></div><h2>{name}</h2>
     {headline}<p>闭合交易　原文 {original_count} / 重算 {article['trades']}　·　期末未平 {article['marked']}</p>
-    <blockquote>{esc(r['evidence'])}</blockquote>
-    <p>入场　{entry}</p><p>退出　{' 或 '.join(exits)}</p>
+    {evidence(result)}{quotes}<blockquote>{esc(r['evidence'])}</blockquote>
+    <p>{first}　{entry}</p><p>{second}　{' 或 '.join(exits)}</p>
     <p>原文　{reported} · {esc(requested)}</p>
     <p>执行　{market} · {article['start'][:10]} 至 {article['end'][:10]} · 仓位 {pct(r['size'])}</p>
     <p class="muted">提取条件采用单边 {article['bps']} bp · {'计入资金费' if article['funding_on'] else '无资金费'} · 统一成本为单边 10 bp，永续计资金费</p>
     <details><summary>查看提取假设</summary>{items(r['assumptions'])}</details>
+    {explain(result)}
     <h3>留后测试　{test['start'][:10]} 至 {test['end'][:10]} · {result['verdict']}</h3>
     {metrics([("累计净收益",outcome(test)),("最大回撤",pct(test['drawdown'])),("闭合交易",test['trades']),("胜率",pct(test['win_rate']))])}
     {chart(folder,number) if test['trades'] else ''}
@@ -128,7 +200,7 @@ def render(meta, plan, summaries, folder):
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>策略复核 · {meta['id']}</title><style>{STYLE}</style>
-    <header>{BRAND}<small>历史回测　/　{meta['created'][:10]} UTC</small></header><main>
+    <header>{BRAND}<small>V3　/　历史回测　/　{meta['created'][:10]} UTC</small></header><main>
     <div class="hero"><small>{source}　 /　 {esc(meta['parser'])}　 /　 {warming}</small>
     <h1>{title}</h1><p>{brief}</p></div>{cards}
     <section><h2>文章审阅 · AI 提示</h2>{items(plan['issues'])}</section>

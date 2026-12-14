@@ -28,7 +28,10 @@ def history():
         results = json.loads((path.parent/"results.json").read_text())
         title = " · ".join(r["rule"]["name"] for r in results) or "无可回测规则"
         yield dict(id=path.parent.name, created=info["created"], parser=info["parser"],
-                   title=info.get("title") or title, status=status(results))
+                   title=info.get("title") or title, status=status(results),
+                   closed=sum(1 for r in results if r.get("results") and r["results"]["base"][0]["trades"]),
+                   calculated=sum(1 for r in results if r.get("results")),
+                   scored=sum(1 for r in results if r.get("score",{}).get("points") is not None))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -94,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18766), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18767), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

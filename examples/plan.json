@@ -54,9 +54,30 @@
       "assumptions": [
         "按状态判断，50 根均线包含刚收盘的小时线。"
       ]
+    },
+    {
+      "name": "BTC 双向均线反手",
+      "symbol": "BTCUSDT",
+      "market": "perp",
+      "side": "both",
+      "interval": "1h",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "evidence": "9 小时 SMA 上穿 21 小时 SMA 转多，下穿转空。",
+      "entry": [{"indicator":"sma_gap","period":9,"other":21,"op":"cross_up","value":0}],
+      "exit": [{"indicator":"sma_gap","period":9,"other":21,"op":"cross_down","value":0}],
+      "exit_mode": "all",
+      "hold": 0,
+      "stop_pct": 0,
+      "size": 1,
+      "fee_bps": 10,
+      "funding": "include",
+      "claim_pct": -999,
+      "claim_trades": -1,
+      "assumptions": ["信号发生后下一小时开盘平旧仓并开新仓，分别计费。"]
     }
   ],
   "issues": [
-    "两个想法均没有提供成本、成交明细或样本外统计。"
+    "前两条规则缺少区间和成本，仅按默认情景试算。三条规则均没有提供原始成交明细。"
   ]
 }

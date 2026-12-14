@@ -15,7 +15,8 @@ from market import BASE, ROOT, load, sha
 from report import render
 
 RUNS = BASE / "runs"
-CODE = ["audit.py", "market.py", "engine.py", "extract.py", "report.py", "style.css", "webtext.py"]
+CODE = ["audit.py", "market.py", "engine.py", "extract.py", "report.py", "style.css",
+        "webtext.py", "diagnostics.py", "reconcile.py"]
 
 
 def dump(path, obj):
@@ -32,7 +33,7 @@ def table(path, fields, rows):
 def calculate(folder, plan, options=None):
     datasets = {}
     summaries = []
-    columns = "variant split entry exit entry_px exit_px gross cost funding size net equity reason".split()
+    columns = "variant split side entry exit entry_px exit_px gross cost funding size net equity reason".split()
     for number, rule in enumerate(plan["rules"], 1):
         symbol = rule["symbol"] + ("_spot" if settings(rule) == "spot" else "")
         if symbol not in datasets:
@@ -77,7 +78,7 @@ def publish(article, source, plan, parser, options=None):
         dump(folder / "options.json", options)
         summaries, datasets = calculate(folder, plan, options)
         title = " · ".join(r["name"] for r in plan["rules"][:2]) or article.strip().splitlines()[0][:100]
-        meta = dict(title=title, options=options, version=2, id=key, created=now.isoformat(), source=source, parser=parser,
+        meta = dict(title=title, options=options, version=3, id=key, created=now.isoformat(), source=source, parser=parser,
                     prompt_sha256=sha(PROMPT.encode()), python=platform.python_version(),
                     archive=ROOT, snapshots=datasets, code={f: sha((BASE/f).read_bytes()) for f in CODE})
         report = render(meta, plan, summaries, folder)
@@ -145,12 +146,19 @@ if __name__ == "__main__":
     cli.add_argument("--start", help="覆盖起始日 YYYY-MM-DD")
     cli.add_argument("--end", help="覆盖结束日 YYYY-MM-DD")
     cli.add_argument("--cold", action="store_true", help="从首日开始计算指标")
+    cli.add_argument("--reference", type=Path, help="复核后逐笔对照外部成交 CSV")
+    cli.add_argument("--rule-number", type=int, default=1, help="外部成交表对应的规则序号，从 1 起")
     args = cli.parse_args()
+    if args.reference and not args.verify:
+        cli.error("--reference 需要同时提供 --verify")
     options = {key: value for key,value in {"start": args.start, "end": args.end}.items() if value}
     if args.cold:
         options["warmup"] = "cold"
     if args.verify:
         verify(args.verify)
+        if args.reference:
+            from reconcile import compare
+            print(json.dumps(compare(args.verify, args.reference, args.rule_number), ensure_ascii=False, indent=2))
     elif args.demo:
         print(demo(options)/"report.html")
     else:

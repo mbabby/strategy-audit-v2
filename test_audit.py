@@ -138,8 +138,8 @@ class Research(unittest.TestCase):
 
     def test_daily_replay_with_funding(self):
         rule = extract.upgrade(self.plan["rules"][1])
-        rule.update(start="2021-01-21",end="2026-11-01",interval="1d",funding="exclude",
-                    claim_pct=365.1,claim_trades=61)
+        rule.update(start="2021-01-21",end="2026-11-01",interval="1d",funding="exclude",fee_bps=10,
+                    claim_pct=365.1,claim_trades=61,claim_evidence=["+365.1% / 61 trades"])
         rule["exit"][0]["op"]="<"
         result, _, _ = engine.study(rule, market.load("BTCUSDT")[0])
         self.assertEqual(result["status"],"汇总接近")

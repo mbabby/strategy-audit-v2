@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strategy Audit · 策略研究台</title>
+<title>Strategy Audit V3 · 策略研究台</title>
 <link rel="stylesheet" href="/style.css">
 <style>
 .workspace{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}
@@ -24,12 +24,14 @@ input,select{border:1px solid #bacac8;border-radius:7px;padding:7px 9px;backgrou
 .record{padding:20px 0}
 nav a{white-space:nowrap}
 input:focus,select:focus{outline:2px solid #007566}
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.filters input{flex:1 1 230px}.record nav{font-size:14px}
 </style>
-<header><span class="logo">Strategy Audit</span><nav><a href="#history">研究记录</a><small>本地研究台 · V2</small></nav></header>
+<header><span class="logo">Strategy Audit</span><nav><a href="#history">研究记录</a><small>本地研究台 · V3</small></nav></header>
 <main>
 <div class="hero"><small>BTCUSDT　 /　 ETHUSDT　　 ·　　 Binance 现货与永续</small>
 <h1>检验文章里的交易策略</h1>
-<p>对照作者公布的收益和交易笔数，检查成本、成交时间与样本外表现。</p></div>
+<p>核对作者的收益与笔数，定位改变回测结果的条件，检查策略对参数和交易成本有多敏感。</p></div>
 <div class="workspace">
 <section>
 <div class="row"><h2><label for="article">策略文章</label></h2><button class="link" id="sample">填入示例</button></div>
@@ -46,10 +48,14 @@ input:focus,select:focus{outline:2px solid #007566}
 <label class="field">指标预热<select id="warmup"><option value="history">使用此前行情</option><option value="cold">从区间首日计算</option></select></label>
 <dl><div class="row"><dt>周期</dt><dd>1 小时 / 4 小时 / 日线</dd></div>
 <div class="row"><dt>统一成本</dt><dd>单边 0.10%，永续另计资金费</dd></div></dl>
-<details><summary>可识别的交易信号</summary><p>支持 SMA、EMA、两种 RSI、布林带、ATR、VWAP、量价突破、资金费率、上穿下穿与定时退出。</p></details>
+<details><summary>可识别的交易信号</summary><p>支持 SMA、EMA、DEMA、RSI 及滚动极值、布林带、ATR 通道、VWAP、唐奇安突破和资金费率。可模拟永续双向反手、百分比移动止损、跟踪反弹入场。</p></details>
+<details><summary>如何解读评分</summary><p>查看来源引文、主结果对照、留后样本量、费用和参数变化。没有闭合交易时不评分。评分仅用于审阅证据，不能预测未来收益。</p></details>
 </section>
 </div>
 <section id="history"><div class="row"><h2>研究记录</h2><button id="demo" class="link">运行离线示例</button></div>
+<div class="filters"><input id="search" type="search" aria-label="搜索研究记录" placeholder="按策略名称或研究编号搜索">
+<select id="filter" aria-label="筛选研究记录"><option>全部记录</option><option>有平仓</option><option>汇总接近</option><option>复现有差异</option><option>情景回测</option><option>缺原文对照</option><option>仅审阅</option><option>无交易</option></select>
+<small id="num" aria-live="polite"></small></div>
 <div id="list"></div></section>
 <footer>可回测的研究附带行情、逐笔交易和复跑代码。仅审阅的记录保留原文与无法执行的原因。</footer>
 </main>
@@ -75,10 +81,16 @@ function link(path,text){
   a.textContent=text;
   return a;
 }
-async function historyList(){
+const searchField=document.querySelector('#search');
+const filter=document.querySelector('#filter');
+let historyRows=[];
+function renderHistory(){
   const list=document.querySelector('#list');
-  const runs=await (await fetch('/history')).json();
-  list.textContent=runs.length?'':'还没有记录，可以先运行离线示例。';
+  const query=searchField.value.trim().toLowerCase();
+  const runs=historyRows.filter(row=>(row.title+' '+row.id).toLowerCase().includes(query) &&
+    (filter.selectedIndex===0 || (filter.value==='有平仓'?row.closed>0:filter.value==='仅审阅'?row.calculated===0:row.status.includes(filter.value))));
+  document.querySelector('#num').textContent=runs.length+' / '+historyRows.length+' 份';
+  list.textContent=runs.length?'':historyRows.length?'没有匹配的研究记录。':'还没有记录，可以先运行离线示例。';
   for(const row of runs){
     const line=document.createElement('div');
     line.className='record row';
@@ -89,7 +101,7 @@ async function historyList(){
     title.textContent=row.title;
     const badge=document.createElement('div');
     badge.className='teal';
-    badge.textContent=row.status;
+    badge.textContent=row.status+(row.calculated?'　·　'+row.closed+' 组有平仓，'+row.scored+' 组已评分':'');
     info.append(date,title,badge);
     const nav=document.createElement('nav');
     nav.append(link('/'+row.id+'/report.html','查看报告 ↗'),link('/'+row.id+'/review.zip','下载复核包'));
@@ -97,9 +109,14 @@ async function historyList(){
     list.append(line);
   }
 }
+searchField.oninput=filter.onchange=renderHistory;
+async function historyList(){
+  historyRows=await (await fetch('/history')).json();
+  renderHistory();
+}
 async function run(offline){
   const options={};
-  const fields=document.querySelectorAll('input,select');
+  const fields=document.querySelectorAll('.workspace input,.workspace select');
   for(const item of fields){
     if(!item.reportValidity()) return;
     if(item.value && item.value!=='history') options[item.id]=item.value;
