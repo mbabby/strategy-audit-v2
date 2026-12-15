@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strategy Audit V3 · 策略研究台</title>
+<title>Strategy Audit V4 · 严格复核</title>
 <link rel="stylesheet" href="/style.css">
 <style>
 .workspace{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}
@@ -27,11 +27,11 @@ input:focus,select:focus{outline:2px solid #007566}
 .filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
 .filters input{flex:1 1 230px}.record nav{font-size:14px}
 </style>
-<header><span class="logo">Strategy Audit</span><nav><a href="#history">研究记录</a><small>本地研究台 · V3.0.1</small></nav></header>
+<header><span class="logo">Strategy Audit</span><nav><a href="#history">通过记录</a><small>本地研究台 · V4</small></nav></header>
 <main>
 <div class="hero"><small>BTCUSDT　 /　 ETHUSDT　　 ·　　 Binance 现货与永续</small>
-<h1>检验文章里的交易策略</h1>
-<p>核对作者的收益与笔数，定位改变回测结果的条件，检查策略对参数和交易成本有多敏感。</p></div>
+<h1>只保留能核对的策略</h1>
+<p>先核对原文和行情，再按作者条件回测。资料不全或结果对不上的规则自动跳过。</p></div>
 <div class="workspace">
 <section>
 <div class="row"><h2><label for="article">策略文章</label></h2><button class="link" id="sample">填入示例</button></div>
@@ -42,23 +42,22 @@ input:focus,select:focus{outline:2px solid #007566}
 <label><input type="checkbox" id="fresh"> 本次重新调用模型提取规则</label>
 </section>
 <section>
-<h2>回测设置</h2>
-<p class="muted">日期留空时采用原文区间。可用行情为 2020.07 至 2026.11，UTC。</p>
-<label class="field">起始日<input type="date" id="start" min="2020-07-01" max="2026-11-30"></label>
-<label class="field">结束日<input type="date" id="end" min="2020-07-01" max="2026-11-30"></label>
-<label class="field">指标预热<select id="warmup"><option value="history">使用此前行情</option><option value="cold">从区间首日计算</option></select></label>
+<div class="row"><h2>严格复核</h2><small class="teal">自动筛选已开启</small></div>
+<h3>01　规则和证据完整</h3><p class="muted">买卖条件、市场、周期、日期、费用与对照数字均需原文引证。</p>
+<h3>02　行情覆盖整个区间</h3><p class="muted">2020.07 至 2026.11，按 UTC 小时检查。遇到缺口不补价、不缩短区间。</p>
+<h3>03　汇总结果一致</h3><p class="muted">平仓笔数相同且累计净收益差小于 1 个百分点。通过后单独检查收益稳健性。</p>
 <dl><div class="row"><dt>周期</dt><dd>1 小时 / 4 小时 / 日线</dd></div>
 <div class="row"><dt>统一成本</dt><dd>单边 0.10%，永续另计资金费</dd></div></dl>
 <details><summary>可识别的交易信号</summary><p>支持 SMA、EMA、DEMA、RSI 及滚动极值、布林带、ATR 通道、VWAP、唐奇安突破和资金费率。可模拟永续双向反手、百分比移动止损、跟踪反弹入场。</p></details>
-<details><summary>如何解读评分</summary><p>查看来源引文、主结果对照、留后样本量、费用和参数变化。没有闭合交易时不评分。评分仅用于审阅证据，不能预测未来收益。</p></details>
+<details><summary>如何解读结果</summary><p>汇总接近仍需作者成交表逐笔核对。收益稳健性另查样本量、跨期表现、成本、收益集中度与参数变化，共五项。通过项数不能预测未来收益。</p></details>
 </section>
 </div>
-<section id="history"><div class="row"><h2>研究记录</h2><button id="demo" class="link">运行离线示例</button></div>
+<section id="history"><div class="row"><h2>通过记录</h2><button id="demo" class="link">运行离线自检</button></div>
 <div class="filters"><input id="search" type="search" aria-label="搜索研究记录" placeholder="按策略名称或研究编号搜索">
-<select id="filter" aria-label="筛选研究记录"><option>全部记录</option><option>有平仓</option><option>汇总接近</option><option>复现有差异</option><option>情景回测</option><option>缺原文对照</option><option>仅审阅</option><option>无交易</option></select>
+<select id="filter" aria-label="筛选研究记录"><option>全部记录</option><option>文章复核</option><option>离线自检</option></select>
 <small id="num" aria-live="polite"></small></div>
 <div id="list"></div></section>
-<footer>可回测的研究附带行情、逐笔交易和复跑代码。仅审阅的记录保留原文与无法执行的原因。</footer>
+<footer>通过的记录附带原文、行情、逐笔交易和复跑代码。整篇跳过时只记本地原因，不生成报告。</footer>
 </main>
 <script>
 const field = document.querySelector('#article');
@@ -89,7 +88,7 @@ function renderHistory(){
   const list=document.querySelector('#list');
   const query=searchField.value.trim().toLowerCase();
   const runs=historyRows.filter(row=>(row.title+' '+row.id).toLowerCase().includes(query) &&
-    (filter.selectedIndex===0 || (filter.value==='有平仓'?row.closed>0:filter.value==='仅审阅'?row.calculated===0:row.status.includes(filter.value))));
+    (filter.selectedIndex===0 || (filter.value==='离线自检')===(row.parser==='自检基准')));
   document.querySelector('#num').textContent=runs.length+' / '+historyRows.length+' 份';
   list.textContent=runs.length?'':historyRows.length?'没有匹配的研究记录。':'还没有记录，可以先运行离线示例。';
   for(const row of runs){
@@ -102,7 +101,7 @@ function renderHistory(){
     title.textContent=row.title;
     const badge=document.createElement('div');
     badge.className='teal';
-    badge.textContent=row.status+(row.calculated?'　·　'+row.closed+' 组有平仓，'+row.scored+' 组已评分':'');
+    badge.textContent=row.status+'　·　'+row.closed+' 组通过，'+row.scored+' 组已检查稳健性';
     info.append(date,title,badge);
     const nav=document.createElement('nav');
     nav.append(link('/'+row.id+'/report.html','查看报告 ↗'),link('/'+row.id+'/review.zip','下载复核包'));
@@ -116,16 +115,7 @@ async function historyList(){
   renderHistory();
 }
 async function run(offline){
-  const options={};
-  const fields=document.querySelectorAll('.workspace input,.workspace select');
-  for(const item of fields){
-    if(!item.reportValidity()) return;
-    if(item.type!=='checkbox' && item.value && item.value!=='history') options[item.id]=item.value;
-  }
-  if(options.start && options.end && options.start>options.end){
-    statusBox.textContent='结束日期早于起始日期';
-    return;
-  }
+  const fields=[document.querySelector('#fresh')];
   for(const item of fields) item.disabled=true;
   field.disabled=sample.disabled=demo.disabled=true;
   update();
@@ -133,11 +123,15 @@ async function run(offline){
   statusBox.textContent=offline?'正在按冻结规则重算…':'正在核对正文、读取规则并回测。若需提取，通常需要 1–3 分钟。';
   try{
     const fresh=document.querySelector('#fresh').checked;
-    const response=await fetch(offline?'/demo':'/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({article:field.value,options,fresh})});
+    const response=await fetch(offline?'/demo':'/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({article:field.value,fresh})});
     const result=await response.json();
     if(!response.ok) throw Error(result.error);
     if(!offline) document.querySelector('#fresh').checked=false;
-    statusBox.textContent=result.status+'　·　'+result.parser+'　';
+    if(!result.kept){
+      statusBox.textContent='已跳过　'+result.reasons[0].reason;
+      return;
+    }
+    statusBox.textContent=result.kept+' 组通过汇总核对　·　'+result.parser+'　';
     statusBox.append(link('/'+result.id+'/report.html','打开报告 ↗'));
     await historyList();
   }catch(e){statusBox.textContent=e.message}

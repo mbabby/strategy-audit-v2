@@ -11,13 +11,12 @@ from market import BASE
 
 LOCK = threading.Lock()
 STATIC = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
-          "/example": ("examples/article.txt", "text/plain")}
+          "/example": ("examples/demo.txt", "text/plain")}
 KEY = r"\d{8}-\d{6}-[a-f0-9]{8}"
 
 
 def status(results):
-    labels = list(dict.fromkeys(r.get("status", "旧版记录") for r in results))
-    return " · ".join(labels) or "仅审阅"
+    return "汇总接近" if any("results" in r for r in results) else "已跳过"
 
 
 def history():
@@ -25,13 +24,17 @@ def history():
         if not re.fullmatch(KEY, path.parent.name):
             continue
         info = json.loads(path.read_text())
+        if info.get("version") != 4:
+            continue
         results = json.loads((path.parent/"results.json").read_text())
+        if status(results)=="已跳过":
+            continue
         title = " · ".join(r["rule"]["name"] for r in results) or "无可回测规则"
         yield dict(id=path.parent.name, created=info["created"], parser=info["parser"],
                    title=info.get("title") or title, status=status(results),
                    closed=sum(1 for r in results if r.get("results") and r["results"]["base"][0]["trades"]),
                    calculated=sum(1 for r in results if r.get("results")),
-                   scored=sum(1 for r in results if r.get("score",{}).get("points") is not None))
+                   scored=sum(1 for r in results if r.get("robustness",{}).get("points") is not None))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -86,8 +89,8 @@ class Handler(BaseHTTPRequestHandler):
             if type(fresh) is not bool:
                 raise ValueError("重新提取选项无效")
             folder = audit.demo(options) if self.path == "/demo" else audit.run(data["article"], options, fresh=fresh)
-            result = {"id": folder.name, "status": status(json.loads((folder/"results.json").read_text())),
-                      "parser": json.loads((folder/"manifest.json").read_text())["parser"]}
+            result = audit.outcome(folder)
+            result.pop("report",None)
             code = 200
         except (OSError, subprocess.SubprocessError):
             result, code = {"error": "读取失败，请检查网络、Codex 登录和版本，或粘贴文章正文。"}, 502
@@ -101,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18767), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18768), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

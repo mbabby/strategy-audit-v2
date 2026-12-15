@@ -109,11 +109,12 @@ class V3Execution(unittest.TestCase):
 
 class Diagnostics(unittest.TestCase):
     def test_reuse_exact_text_and_settings_without_model(self):
-        article = "这是一篇没有完整买卖规则的测试文章。"
+        article = (audit.BASE/"examples/demo.txt").read_text().strip()
+        plan = json.loads((audit.BASE/"examples/demo.json").read_text())
         with tempfile.TemporaryDirectory() as d, patch("audit.RUNS", Path(d)):
-            with patch("audit.extract",return_value=dict(rules=[],issues=["条件不全"])) as parser:
+            with patch("audit.extract",return_value=plan) as parser:
                 first = audit.run(article)
-                second = audit.run(article, {"start":"2025-02-01"})
+                second = audit.run(article)
                 self.assertNotEqual(first,second)
                 self.assertEqual(parser.call_count,1)
                 self.assertIn(first.name,json.loads((second/"manifest.json").read_text())["parser"])
@@ -125,9 +126,10 @@ class Diagnostics(unittest.TestCase):
                 self.assertEqual(parser.call_count,3)
 
     def test_ignore_tampered_or_stale_prior_plan(self):
-        article = "同一篇测试正文用于检查能否复用规则。"
+        article = (audit.BASE/"examples/demo.txt").read_text().strip()
+        plan = json.loads((audit.BASE/"examples/demo.json").read_text())
         with tempfile.TemporaryDirectory() as d, patch("audit.RUNS",Path(d)):
-            with patch("audit.extract",return_value=dict(rules=[],issues=["条件不全"])) as parser:
+            with patch("audit.extract",return_value=plan) as parser:
                 first=audit.run(article)
                 with patch("audit.PROMPT","changed"):
                     self.assertIsNone(audit.prior_plan(article,"text"))
@@ -216,9 +218,13 @@ class Diagnostics(unittest.TestCase):
             r=example(evidence="移动止损示例", trailing_pct=.05, claim_pct=5, claim_trades=50,
                       claim_evidence=["5% <script> 50 trades"], start="2024-05-01", end="2024-06-01")
             folder=audit.publish("移动止损示例 5% <script> 50 trades","text",dict(rules=[r],issues=[]),"测试")
+            self.assertEqual(audit.outcome(folder)["status"],"已跳过")
+            plan=json.loads((audit.BASE/"examples/demo.json").read_text())
+            plan["issues"].append("<script>bad()</script>")
+            folder=audit.publish((audit.BASE/"examples/demo.txt").read_text(),"text",plan,"测试")
             html=(folder/"report.html").read_text()
             self.assertIn("差异诊断",html)
             self.assertNotIn("<script>",html)
-            self.assertIn("移动止损",html)
-            self.assertEqual(json.loads((folder/"manifest.json").read_text())["version"],3)
+            self.assertIn("收益稳健性",html)
+            self.assertEqual(json.loads((folder/"manifest.json").read_text())["version"],4)
             audit.verify(folder)

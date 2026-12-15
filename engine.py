@@ -392,10 +392,15 @@ def diagnose(rule, bars, frames, left, cut, right, fee, use_rate, perp, prepared
     return probes, sensitivity
 
 
-def study(rule, bars, options=None):
+def study(rule, bars, options=None, *, strict=False):
     from extract import upgrade
     rule = upgrade(rule)
     options = options or {}
+    if strict:
+        import screening
+        screening.require(not options, "dates", "严格复核不覆盖原文参数")
+        screening.eligibility(rule)
+        screening.coverage(rule, bars)
     start = options.get("start") or rule["start"]
     end = options.get("end") or rule["end"]
     dated = start != "-" and end != "-"
@@ -466,6 +471,8 @@ def study(rule, bars, options=None):
             stats, trades, points = simulate(bars, variant, **prepared, start=a, end=b, bps=bps,
                                               funding_on=charge, mark_end=whole, first_signal=whole)
             if split == "article":
+                if strict:
+                    screening.compare(rule, stats)
                 probes, sensitivity = diagnose(rule, bars, frames, left, cut, right, fee, use_rate,
                                                perp, prepared, stats, trades)
             rows.append(dict(split=split,bps=bps,funding_on=charge,**stats))
@@ -518,7 +525,7 @@ def study(rule, bars, options=None):
         flags.append("相邻参数使留后收益发生盈亏切换，结果依赖参数。")
     if any("error" in s or not s.get("trades") for s in sensitivity):
         flags.append("部分参数试算没有完整交易或无法执行，稳健性证据不足。")
-    score = diagnostics.score(status, rule, results, sensitivity)
+    score = diagnostics.robustness(results, sensitivity) if strict else diagnostics.score(status, rule, results, sensitivity)
     if len(results) > 1:
         counts = [rows[-1]["trades"] for rows in results.values()]
         if len(set(counts)) > 1:

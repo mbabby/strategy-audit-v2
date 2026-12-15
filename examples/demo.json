@@ -1,0 +1,75 @@
+{
+  "rules": [
+    {
+      "setup": [],
+      "entry_hours": [],
+      "exit_bars": 1,
+      "before_funding": false,
+      "trailing_pct": 0,
+      "rebound_pct": 0,
+      "claim_evidence": [
+        "累计净收益 −53.1016%，平仓 479 笔。"
+      ],
+      "inferred_dates": false,
+      "name": "离线自检 · BTC 双向均线反手",
+      "symbol": "BTCUSDT",
+      "market": "perp",
+      "side": "both",
+      "interval": "1h",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "evidence": "9 小时 SMA 上穿 21 小时 SMA 转多，下穿 21 小时 SMA 转空。",
+      "entry": [
+        {
+          "indicator": "sma_gap",
+          "period": 9,
+          "other": 21,
+          "op": "cross_up",
+          "value": 0
+        }
+      ],
+      "exit": [
+        {
+          "indicator": "sma_gap",
+          "period": 9,
+          "other": 21,
+          "op": "cross_down",
+          "value": 0
+        }
+      ],
+      "exit_mode": "all",
+      "hold": 0,
+      "stop_pct": 0,
+      "size": 1,
+      "fee_bps": 10,
+      "funding": "include",
+      "claim_pct": -53.1016,
+      "claim_trades": 479,
+      "assumptions": [
+        "信号发生后下一小时开盘平旧仓并开新仓，分别计费。"
+      ],
+      "proof": {
+        "entry": [
+          "9 小时 SMA 上穿 21 小时 SMA 转多，下穿 21 小时 SMA 转空。"
+        ],
+        "exit": [
+          "9 小时 SMA 上穿 21 小时 SMA 转多，下穿 21 小时 SMA 转空。"
+        ],
+        "market": [
+          "币安 BTCUSDT 永续合约，1 小时线，2024-01-01 至 2024-12-31，UTC 含首尾日。",
+          "使用此前行情预热，收盘确认后下一小时开盘执行，每次使用全部权益，反手时先平旧仓再开新仓。"
+        ],
+        "dates": [
+          "币安 BTCUSDT 永续合约，1 小时线，2024-01-01 至 2024-12-31，UTC 含首尾日。"
+        ],
+        "costs": [
+          "单边 10 bp，计入资金费。期末按收盘价估值，未平仓头寸不计入平仓笔数。"
+        ],
+        "blockers": []
+      }
+    }
+  ],
+  "issues": [
+    "离线自检基准 · 数值来自同一回测引擎，供检查软件流程使用。"
+  ]
+}

@@ -71,6 +71,27 @@ def probe(label, rule, base, base_trades, alt, trades):
                 first_change=difference(base_trades, trades))
 
 
+def robustness(results, sensitivity):
+    """Independent of direction and magnitude of the author's claims."""
+    base = results["base"]
+    train = base[2]
+    costs = {x["bps"]:x for x in base if x["split"]=="test"}
+    test = costs[10]
+    n = test["trades"]
+    if not n:
+        return dict(points=None,items=[],reason="留后期没有闭合交易")
+    positive = test["total"] > 0
+    stable = len(sensitivity)==2 and all(t.get("trades") and t["total"]>0 for t in sensitivity)
+    checks = [
+        ("留后样本", n>=100, f"至少 100 笔，实测 {n} 笔"),
+        ("跨期表现", positive and train["total"]>0, "前段和留后期都盈利"),
+        ("费用压力", positive and costs[20]["total"]>0, "留后单边 10 和 20 bp 均盈利"),
+        ("收益集中度", positive and n>1 and test["ex_best"]>0, "剔除最佳一笔后仍盈利"),
+        ("参数扰动", positive and stable, "主参数与相邻两组均盈利，无法测试时不计分")]
+    items = [dict(label=label,points=int(passed),maximum=1,reason=reason) for label,passed,reason in checks]
+    return dict(points=sum(i["points"] for i in items),items=items,reason="小样本" if n<100 else "")
+
+
 def score(status, rule, results, sensitivity):
     """An explicit checklist. It is not a probability or estimate of future returns."""
     article, _, train = results["base"][:3]

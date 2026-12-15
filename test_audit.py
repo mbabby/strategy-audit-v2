@@ -113,15 +113,13 @@ class Research(unittest.TestCase):
             _, article = extract.read_article("https://x.com/example/status/123?s=12")
         self.assertIn("sample.rule()", article)
 
-    def test_unsupported_rule_yields_report(self):
+    def test_unsupported_rule_skips_without_report(self):
         with tempfile.TemporaryDirectory() as tmp, patch("audit.RUNS", Path(tmp)):
             plan = dict(rules=[], issues=["<script>bad()</script>"])
             with patch("audit.extract", return_value=plan):
                 path = audit.run("这是无法回测的非交易文章。")
-            html = (path/"report.html").read_text()
-            self.assertIn("缺少可回测", html)
-            self.assertNotIn("<script>", html)
-            self.assertEqual(json.loads((path/"results.json").read_text()), [])
+            self.assertEqual([p.name for p in path.iterdir()],["skip.json"])
+            self.assertEqual(audit.outcome(path)["status"],"已跳过")
 
     def test_invalid_time_and_price(self):
         for utc, price in [("2021-01-01 01:00:00", "100"), ("2021-01-01 00:00:00", "nan")]:
@@ -158,13 +156,14 @@ class Research(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch("audit.RUNS", Path(tmp)):
             folder = audit.demo()
             results = json.loads((folder/"results.json").read_text())
-            self.assertEqual(results[0]["test"]["trades"], 0)
-            self.assertEqual(results[0]["results"]["365 天 >="][-1]["trades"], 9)
-            with (folder/"trades-2.csv").open() as fp:
+            funding, _, _=engine.study(self.plan["rules"][0],market.load("BTCUSDT")[0])
+            self.assertEqual(funding["test"]["trades"],0)
+            self.assertEqual(funding["results"]["365 天 >="][-1]["trades"],9)
+            with (folder/"trades-1.csv").open() as fp:
                 rows = [row for row in csv.DictReader(fp) if row["split"] == "test"]
             net = math.prod(1 + float(t["net"]) for t in rows) - 1
-            self.assertAlmostEqual(net, results[1]["test"]["total"])
-            self.assertAlmostEqual(net, -.7259618853)
+            self.assertAlmostEqual(net, results[0]["test"]["total"])
+            self.assertEqual(results[0]["results"]["base"][0]["trades"],479)
             with zipfile.ZipFile(folder/"review.zip") as bundle:
                 self.assertIsNone(bundle.testzip())
             audit.verify(folder)

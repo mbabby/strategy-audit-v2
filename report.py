@@ -63,16 +63,16 @@ def outcome(row):
 
 
 def evidence(result):
-    score = result["score"]
+    score = result["robustness"]
     points = score["points"]
     if points is None:
         return '<p class="notice">暂不评分 · '+esc(score["reason"])+'</p>'
     rows = "".join(f"<li>{i['label']}　<b>{i['points']} / {i['maximum']}</b>　{esc(i['reason'])}</li>"
                    for i in score["items"])
-    note = f"{score['reason']}，上限 {score['cap']} 分" if score["reason"] else "按各项得分相加"
-    return f"""<div class="rating"><div><small>证据与稳健性</small>
-    <strong class="number">{points} / 100</strong></div><div><b>{esc(note)}</b>
-    <p class="muted">检查表分数不能解释为盈利概率。收益与笔数引文只核对数字，仍需检查上下文。</p>
+    note = score["reason"] or "历史压力测试"
+    return f"""<div class="rating"><div><small>收益稳健性</small>
+    <strong class="number">{points} / 5</strong></div><div><b>{esc(note)}</b>
+    <p class="muted">只统计留后检查通过项。与原文复现程度分开计算，不能解释为盈利概率。</p>
     <details><summary>查看计分依据</summary><ul>{rows}</ul></details></div></div>"""
 
 
@@ -124,7 +124,7 @@ def card(number, result, folder):
     r = result["rule"]
     name = esc(r["name"])
     if "error" in result:
-        return f"<section><h2>{name} · 仅审阅</h2><p>{esc(result['error'])}</p></section>"
+        return ""
     test = result["test"]
     article, standard = result["results"]["base"][:2]
     markets = {"spot":"现货", "perp":"永续", "unspecified":"原文未明示"}
@@ -171,7 +171,9 @@ def card(number, result, folder):
     return f"""<section><div class="row"><small>{r['symbol']} · {market} · {direction} · {r['interval']}</small>
     <span class="tag">{result['status']}</span></div><h2>{name}</h2>
     {headline}<p>闭合交易　原文 {original_count} / 重算 {article['trades']}　·　期末未平 {article['marked']}</p>
+    <p class="notice">复现核对　累计收益与闭合笔数通过汇总校验。未核对作者的逐笔成交。</p>
     {evidence(result)}{quotes}<blockquote>{esc(r['evidence'])}</blockquote>
+    <details><summary>逐项查看原文证据</summary>{proof_html(r)}</details>
     <p>{first}　{entry}</p><p>{second}　{' 或 '.join(exits)}</p>
     <p>原文　{reported} · {esc(requested)}</p>
     <p>执行　{market} · {article['start'][:10]} 至 {article['end'][:10]} · 仓位 {pct(r['size'])}</p>
@@ -187,10 +189,17 @@ def card(number, result, folder):
     <tbody>{''.join(rows)}</tbody></table></div></section>"""
 
 
+def proof_html(rule):
+    labels={"entry":"入场", "exit":"退出", "market":"市场与周期","dates":"回测区间","costs":"交易成本"}
+    return "".join(f"<h3>{label}</h3>"+items(rule["proof"][key]) for key,label in labels.items())
+
+
 def render(meta, plan, summaries, folder):
     count = sum("results" in r for r in summaries)
-    title = f"已计算 {count} 条策略" if count else "仅审阅 · 缺少可回测的完整规则或数据"
-    brief = "　·　".join(esc(r["rule"]["name"]) + "　" + r["status"] for r in summaries)
+    title = f"{count} 条规则通过汇总核对"
+    brief = "　·　".join(esc(r["rule"]["name"]) for r in summaries if "results" in r)
+    if len(summaries)>count:
+        brief += f"　·　另跳过 {len(summaries)-count} 条候选"
     cards = "".join(card(i, r, folder) for i, r in enumerate(summaries, 1))
     hashes = "".join(f"<p><code>{name}　{value}</code></p>" for name, value in meta["snapshots"].items())
     source = esc(meta["source"])
@@ -200,14 +209,14 @@ def render(meta, plan, summaries, folder):
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>策略复核 · {meta['id']}</title><style>{STYLE}</style>
-    <header>{BRAND}<small>V3　/　历史回测　/　{meta['created'][:10]} UTC</small></header><main>
+    <header>{BRAND}<small>V4　/　严格复核　/　{meta['created'][:10]} UTC</small></header><main>
     <div class="hero"><small>{source}　 /　 {esc(meta['parser'])}　 /　 {warming}</small>
     <h1>{title}</h1><p>{brief}</p></div>{cards}
     <section><h2>文章审阅 · AI 提示</h2>{items(plan['issues'])}</section>
     <section><h2>复核口径</h2>
     <p>币安，UTC 收盘确认、下一根开盘成交。全期按末根收盘估值，未平仓不计入闭合笔数。前段和测试段约按 70/30 切分，分别空仓起步，末小时开盘平仓。1 bp = 0.01%。</p>
     <p>资金费以结算小时开盘价近似标记价。止损按小时高低触发，跳空按更差开盘价。回撤按小时收盘权益计算。未模拟强平和盘口。</p>
-    <p>汇总接近要求闭合笔数相同、累计收益差小于 1 个百分点。仍需核对原始成交。情景回测含推断或区间调整。重复选择参数会产生偏差。</p>
+    <p>汇总接近要求闭合笔数相同、累计收益差小于 1 个百分点。原文引文按字面和数字核对，含义仍需结合上下文。重复选择参数会产生偏差。</p>
     <details><summary>数据指纹与复跑方式</summary>{hashes}
-    <p>解压复核包，运行 <code>python3 audit.py --verify run</code>。仅审阅时只核对记录。</p></details>
+    <p>解压复核包，运行 <code>python3 audit.py --verify run</code>。使用原始成交表可另行逐笔对照。</p></details>
     </section><footer>{meta['id']} · Binance Public Data</footer></main></html>"""
