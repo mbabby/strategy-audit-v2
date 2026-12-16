@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>策略库 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/library.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/" aria-current="page">策略库</a><a href="/research">文章复核</a></nav>
+<small class="local"><i></i>本地研究台　/　V5</small>
+</div></header>
+<main class="wrap">
+<div class="intro bar">
+<div><h1>策略库</h1><p id="summary" aria-live="polite">正在重算并核对历史记录…</p></div>
+<div class="actions">
+<button id="download" disabled><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>导出 CSV</button>
+<a class="primary" href="/research"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>复核文章</a>
+</div>
+</div>
+<div id="errors" role="alert" hidden></div>
+<section class="panel">
+<div class="bar toolbar">
+<div id="tabs" role="group" aria-label="按研究状态筛选"></div>
+<div class="filters">
+<label class="one"><input id="one" type="checkbox"> 每系列一条</label>
+<label class="search"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input id="search" type="search" aria-label="搜索策略、标的或来源" placeholder="搜索策略、标的或来源"></label>
+<select id="sort" aria-label="排序方式"><option value="rank">稳健性优先</option><option value="trades">平仓笔数最多</option><option value="drawdown">最大回撤最小</option><option value="ex_best">剔除最佳后收益最高</option><option value="total">留后收益最高</option></select>
+</div>
+</div>
+<div class="overflow">
+<table id="table" hidden>
+<thead><tr><th>排名</th><th>策略 / 市场</th><th>分组</th><th>稳健性</th><th>平仓笔数</th><th>留后收益</th><th>最大回撤</th><th>剔除最佳后</th><th aria-label="选中"></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div id="empty" hidden></div>
+<details id="method">
+<summary>入库与排名规则<span>单边成本 0.10% · 永续计资金费 · UTC</span></summary>
+<p>只收录原文平仓笔数一致、累计收益差小于 1 个百分点，且能用本地快照重算的规则。未核对作者逐笔成交。稳健性五项全过才进优质池，其他进入观察池，无留后平仓的单列且不排名。</p>
+<p>默认按通过项数、留后平仓笔数、回撤较小、留后收益较高依次排序。切换排序或筛选会重排当前列表。同一规则取结束最晚、覆盖最长、生成最新的记录。系列按信号结构分组，同系列参数可能高度相关。勾选每系列一条时，只展示每个系列在当前排序下的第一条，净值图保留参数对比。</p>
+<p>指标使用原文区间末约 30% 的留后段。作者选参可能已用过该时段，不能视作独立样本外验证。区间不同的收益不可直接比较。研究排名不预测未来盈利。</p>
+</details>
+</section>
+<div id="focus" hidden>
+<div class="bar subhead"><h2 id="focusName"></h2><div id="links"></div></div>
+<div class="grid">
+<section class="panel plot">
+<div class="bar"><h3>留后期净值</h3><small id="range"></small></div>
+<div id="legend"></div>
+<div id="chart"></div>
+<small id="caption"></small>
+</section>
+<section class="panel review">
+<div class="bar"><h3>稳健性检查</h3><strong id="points"></strong></div>
+<div id="checks"></div>
+<div id="warning"></div>
+</section>
+</div>
+<details class="panel" id="history"><summary id="historyTitle">复核记录</summary><div id="trail"></div></details>
+</div>
+<footer>Strategy Audit　·　仅供历史研究　·　未连接交易账户</footer>
+</main>
+</body>
+</html>

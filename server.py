@@ -7,12 +7,15 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import audit
+import library
 from market import BASE
 
 LOCK = threading.Lock()
-STATIC = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
+STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "text/css"),
+          "/library.js": ("library.js", "text/javascript"),
+          "/research": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/example": ("examples/demo.txt", "text/plain")}
-KEY = r"\d{8}-\d{6}-[a-f0-9]{8}"
+KEY = library.KEY
 
 
 def status(results):
@@ -23,10 +26,20 @@ def history():
     for path in sorted(audit.RUNS.glob("*/manifest.json"), reverse=True):
         if not re.fullmatch(KEY, path.parent.name):
             continue
-        info = json.loads(path.read_text())
-        if info.get("version") != 4:
+        try:
+            info = json.loads(path.read_text())
+            results = json.loads((path.parent/"results.json").read_text())
+        except (OSError, ValueError):
             continue
-        results = json.loads((path.parent/"results.json").read_text())
+        if (not isinstance(info, dict) or info.get("version") != 4 or not isinstance(results, list)
+                or info.get("id") != path.parent.name or not info.get("created") or not info.get("parser")
+                or not all(isinstance(r, dict) and isinstance(r.get("rule"), dict)
+                           and isinstance(r["rule"].get("name"), str) for r in results)):
+            continue
+        try:
+            library.records(path.parent)
+        except Exception:
+            continue
         if status(results)=="已跳过":
             continue
         title = " · ".join(r["rule"]["name"] for r in results) or "无可回测规则"
@@ -60,6 +73,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in STATIC:
             file, kind = STATIC[self.path]
             return self.send((BASE/file).read_bytes(), kind)
+        if self.path == "/api/library":
+            return self.send(json.dumps(library.collect(), ensure_ascii=False, allow_nan=False).encode())
         if self.path == "/history":
             return self.send(json.dumps(list(history())).encode())
         match = re.fullmatch(f"/({KEY})/(report[.]html|review[.]zip)", self.path)
@@ -104,7 +119,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18768), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18769), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

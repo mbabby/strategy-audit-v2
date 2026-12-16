@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strategy Audit V4 · 严格复核</title>
+<title>文章复核 · Strategy Audit V5</title>
 <link rel="stylesheet" href="/style.css">
 <style>
 .workspace{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}
@@ -27,7 +27,7 @@ input:focus,select:focus{outline:2px solid #007566}
 .filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
 .filters input{flex:1 1 230px}.record nav{font-size:14px}
 </style>
-<header><span class="logo">Strategy Audit</span><nav><a href="#history">通过记录</a><small>本地研究台 · V4</small></nav></header>
+<header><span class="logo">Strategy Audit</span><nav><a href="/">← 策略库</a><a href="#history">通过记录</a><small>本地研究台 · V5</small></nav></header>
 <main>
 <div class="hero"><small>BTCUSDT　 /　 ETHUSDT　　 ·　　 Binance 现货与永续</small>
 <h1>只保留能核对的策略</h1>
@@ -35,10 +35,11 @@ input:focus,select:focus{outline:2px solid #007566}
 <div class="workspace">
 <section>
 <div class="row"><h2><label for="article">策略文章</label></h2><button class="link" id="sample">填入示例</button></div>
+<label><input type="checkbox" id="batch"> 批量网址，每行一个，自动去重</label>
 <textarea id="article" maxlength="60000" placeholder="粘贴公开网页、X 链接，或中英文策略全文…"></textarea>
 <div class="row"><small id="count">0 / 60,000</small><button id="submit" disabled>开始研究　↗</button></div>
 <div role="status" id="status"></div>
-<p class="muted" style="margin-top:16px">同一来源与正文默认复用上次校验过的规则，重新计算全部结果。新正文由本机 Codex 提取。X 链接由 FxTwitter 读取。原文与报告保存在本机。</p>
+<p class="muted" style="margin-top:16px">通过复核的文章将自动进入<a href="/">策略库</a>，示例和离线自检除外。新正文交给本机 Codex 提取，会消耗账号额度。批量处理时请保持本页打开。相同来源与正文默认复用规则并重算。X 链接由 FxTwitter 读取。原文与报告保存在本机。</p>
 <label><input type="checkbox" id="fresh"> 本次重新调用模型提取规则</label>
 </section>
 <section>
@@ -65,6 +66,15 @@ const submit = document.querySelector('#submit');
 const demo = document.querySelector('#demo');
 const statusBox = document.querySelector('#status');
 const sample = document.querySelector('#sample');
+const batch = document.querySelector('#batch');
+batch.onchange=()=>{
+  field.placeholder=batch.checked?'每行一个公开文章网址，按顺序复核…':'粘贴网址或文章全文…';
+  sample.disabled=batch.checked;
+};
+if(location.hash==='#seekalgo'){
+  field.value='https://www.seekalgo.com/blog/bitcoin-50-day-moving-average-filter';
+  update();
+}
 function update(){
   document.querySelector('#count').textContent = field.value.length.toLocaleString()+' / 60,000';
   submit.disabled = field.disabled || field.value.trim().length < 10;
@@ -114,8 +124,45 @@ async function historyList(){
   historyRows=await (await fetch('/history')).json();
   renderHistory();
 }
+async function requestAudit(article, fresh, offline=false){
+  const response=await fetch(offline?'/demo':'/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({article,fresh})});
+  const result=await response.json();
+  if(!response.ok) throw Error(result.error);
+  return result;
+}
+async function runBatch(fresh){
+  const urls=[...new Set(field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean))];
+  if(urls.some(u=>!/^https?:\/\/\S+$/i.test(u))) throw Error('请每行填写一个完整的 http 或 https 网址。');
+  let kept=0, skipped=0, failed=0;
+  const progress=document.createElement('strong');
+  statusBox.replaceChildren(progress);
+  for(const [i,url] of urls.entries()){
+    progress.textContent='正在复核第 '+(i+1)+' / '+urls.length+' 篇';
+    const line=document.createElement('div');
+    line.style.overflowWrap='anywhere';
+    line.textContent=(i+1)+' · '+url+'　';
+    try{
+      const result=await requestAudit(url,fresh);
+      if(result.kept){
+        kept++;
+        line.append(link('/'+result.id+'/report.html',result.kept+' 组通过 ↗'));
+      }else{
+        skipped++;
+        line.append('已跳过 · '+result.reasons[0].reason);
+      }
+    }catch(e){
+      failed++;
+      line.append('运行失败 · '+e.message);
+    }
+    statusBox.append(line);
+  }
+  progress.textContent='通过 '+kept+' 篇，跳过 '+skipped+' 篇，运行失败 '+failed+' 篇　';
+  progress.append(link('/','查看策略库 →'));
+  document.querySelector('#fresh').checked=false;
+  await historyList();
+}
 async function run(offline){
-  const fields=[document.querySelector('#fresh')];
+  const fields=[document.querySelector('#fresh'),batch];
   for(const item of fields) item.disabled=true;
   field.disabled=sample.disabled=demo.disabled=true;
   update();
@@ -123,9 +170,8 @@ async function run(offline){
   statusBox.textContent=offline?'正在按冻结规则重算…':'正在核对正文、读取规则并回测。若需提取，通常需要 1–3 分钟。';
   try{
     const fresh=document.querySelector('#fresh').checked;
-    const response=await fetch(offline?'/demo':'/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({article:field.value,fresh})});
-    const result=await response.json();
-    if(!response.ok) throw Error(result.error);
+    if(!offline && batch.checked) return await runBatch(fresh);
+    const result=await requestAudit(field.value,fresh,offline);
     if(!offline) document.querySelector('#fresh').checked=false;
     if(!result.kept){
       statusBox.textContent='已跳过　'+result.reasons[0].reason;
@@ -133,11 +179,13 @@ async function run(offline){
     }
     statusBox.textContent=result.kept+' 组通过汇总核对　·　'+result.parser+'　';
     statusBox.append(link('/'+result.id+'/report.html','打开报告 ↗'));
+    if(!offline) statusBox.append('　',link('/','查看策略库 →'));
     await historyList();
   }catch(e){statusBox.textContent=e.message}
   finally{
     for(const item of fields) item.disabled=false;
     field.disabled=sample.disabled=demo.disabled=false;
+    sample.disabled=batch.checked;
     statusBox.className='';
     update();
   }
