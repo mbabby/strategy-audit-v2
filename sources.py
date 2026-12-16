@@ -23,6 +23,14 @@ QUERIES = [
     'Binance ETHUSDT "funding" "total return" "trades" backtest in:readme',
     'Binance BTCUSDT "closed trades" "return" "strategy" in:readme',
 ]
+STOCK_QUERIES = {
+    "us": ['SPY backtest "total trades" "adjusted" in:readme',
+           'AAPL daily backtest "total return" "trades" in:readme',
+           'QQQ backtest "trades" "SMA" "return" in:readme'],
+    "cn": ['600519 回测 收益率 交易次数 in:readme', '510300 回测 前复权 策略 in:readme',
+           '000001 均线 回测 收益 in:readme']
+}
+UNIVERSES = ("crypto", "us", "cn", "daily")
 SIGNALS = (r"sma|ema|vwap|donchian|bollinger|breakout|rsi|moving-average|trend|momentum|"
            r"pullback|reversion|crossover|funding|macd|strategy|backtest|trade|trading|filter")
 ASSET = r"(?:bitcoin|ether(?:eum)?|btc|eth)(?:usdt)?"
@@ -33,7 +41,7 @@ def index(url):
     # Only called with fixed index hosts and internally constructed paths. No redirects.
     raw = subprocess.check_output(
         ["curl", "-q", "--silent", "--fail", "--globoff", "--proto", "=https",
-         "--max-time", "24", "--max-filesize", "5000000", "-A", "StrategyAudit/6.0",
+         "--max-time", "24", "--max-filesize", "5000000", "-A", "StrategyAudit/7.0",
          "--write-out", "\n%{http_code}", url], timeout=30)
     body, status = raw.rsplit(b"\n", 1)
     if status != b"200" or len(body) > 5000000:
@@ -41,7 +49,7 @@ def index(url):
     return body
 
 
-def website(host):
+def website(host, universe="crypto"):
     xml = index("https://" + host + "/sitemap.xml")
     if b"<!DOCTYPE" in xml.upper():
         raise ValueError("不支持 DTD")
@@ -56,7 +64,13 @@ def website(host):
         slug = parts.path.rstrip("/").split("/")[-1].lower()
         if not re.search(SIGNALS, slug) or re.search(r"\b(?:bnb|xrp|doge|ada|sol|ltc|avax|pepe)\b", slug):
             continue
-        if host in ("coinpred.com", "www.coinquant.ai", "ripbacktest.com") and not re.search(ASSET, slug):
+        if universe == "daily":
+            if not parts.path.startswith("/blog/") or re.search(r"\b(?:1h|4h|hourly|perp)\b",slug):
+                continue
+        elif universe == "us":
+            if not re.search(r"\b(spy|qqq|aapl|nvda|msft|tsla)\b",slug):
+                continue
+        elif host in ("coinpred.com", "www.coinquant.ai", "ripbacktest.com") and not re.search(ASSET, slug):
             continue
         if re.search(r"-(?!(?:1h|4h|1d)-)\d+[mhdw]-", slug):
             continue
@@ -83,10 +97,15 @@ def github(query, page):
                   for rx in [SIGNALS, ASSET, "sma|ema|rsi|breakout|momentum|crossover|donchian"]))
 
 
-def catalog(page=1):
+def catalog(page=1, universe="crypto"):
     """Interleave independent indexes so one large site cannot fill the entire batch."""
-    tasks = [("GitHub " + str(i), github, (q, page)) for i, q in enumerate(QUERIES, 1)]
-    tasks.extend((host, website, (host,)) for host in SITES)
+    tasks = [("GitHub " + str(i), github, (q, page)) for i, q in enumerate(STOCK_QUERIES.get(universe, QUERIES), 1)]
+    if universe == "daily":
+        tasks = [("CoinQuant 日线专题",website,("www.coinquant.ai","daily"))]
+    elif universe == "crypto":
+        tasks.extend((host, website, (host,)) for host in SITES)
+    elif universe == "us":
+        tasks.append(("ripbacktest.com", website, ("ripbacktest.com","us")))
     streams, issues = [], []
     with ThreadPoolExecutor(max_workers=4) as pool:
         pending = [(name, pool.submit(fn, *args)) for name, fn, args in tasks]
@@ -122,19 +141,26 @@ REQUIRED = {
 }
 
 
-def evidence(article):
+def evidence(article, universe="crypto"):
     """Check necessary literal anchors only. Never score a source by its stated profit."""
-    missing = [key for key, pattern in REQUIRED.items() if not re.search(pattern, article, re.I)]
+    required = REQUIRED.copy()
+    if universe in STOCK_QUERIES:
+        for key in ("币安", "BTC/ETH 对 USDT", "现货或永续"):
+            del required[key]
+        symbols = market.US if universe == "us" else market.CN
+        required["支持的股票代码"] = r"(?<![a-z0-9])(?:sh|sz)?(?:"+"|".join(symbols)+r")(?![a-z0-9])"
+        required["周期"] = r"\bdaily\b|\b1[- ]?d(?:ay)?\b|日线|每日|每天"
+    missing = [key for key, pattern in required.items() if not re.search(pattern, article, re.I)]
     if len(set(re.findall(DATE, article, re.I))) < 2:
         missing.append("两个完整日期")
-    if not re.search(r"\bspot\b|现货|funding|资金费", article, re.I):
+    if universe in ("crypto","daily") and not re.search(r"\bspot\b|现货|funding|资金费", article, re.I):
         missing.append("资金费口径")
     bonus = sum(bool(re.search(pattern, article, re.I)) for pattern in (
         r"closed trades?|trades? closed|\d+ closed|round trips?|平仓笔数",
         r"fees?|commission|slippage|cost|手续费|滑点", r"net (?:profit|return)|净收益|累计收益",
         r"next (?:bar|candle|open)|次日开盘|下一根", r"(?:trades?|fills?).*?\.csv|成交明细",
         r"\b(?:SMA|EMA|RSI|VWAP|Donchian|Bollinger)\d*\b|均线|布林"))
-    counted = re.search(r"\d[\d,]*\s*(?:closed\b|trades?\b|round trips?\b|笔)|(?:trades?|closed|交易数|平仓笔数|笔数)\s*[:：=]?\s*\d+", article, re.I)
+    counted = re.search(r"\d[\d,]*\s*(?:closed\b|trades?\b|round trips?\b|笔)|(?:trades?|closed|交易次数|交易数|平仓笔数|笔数)\s*[:：=]?\s*\d+", article, re.I)
     if not counted and "交易笔数" not in missing:
         missing.append("与交易笔数相邻的数字")
     split = re.search(r"\b\d+\s*(?:W|wins?)\s*[/,]\s*\d+\s*(?:L|losses)\b", article, re.I)
@@ -145,7 +171,7 @@ def evidence(article):
 
 @lru_cache(maxsize=4)
 def _spot(symbol, stamps):
-    return market.load(symbol + "_spot")[0]
+    return market.load(symbol + "_daily")[0]
 
 
 def coverage_gap(article):
@@ -164,7 +190,7 @@ def coverage_gap(article):
         return None
     for symbol, (start, end) in zip(symbols, periods):
         symbol = symbol.upper()
-        files = [market.BASE / "snapshots" / (symbol + "_spot.csv." + ext) for ext in ("gz", "sha256")]
+        files = [market.BASE / "snapshots" / (symbol + "_daily.csv." + ext) for ext in ("gz", "sha256")]
         bars = _spot(symbol, tuple(f.stat().st_mtime_ns for f in files))
         try:
             # Day coverage is the least restrictive check. Strict hourly checks still run later.
@@ -172,4 +198,4 @@ def coverage_gap(article):
             return None
         except screening.Skip:
             continue
-    return "表格列出的全部现货区间均无完整小时行情"
+    return "表格列出的全部现货区间均无完整原生日线"

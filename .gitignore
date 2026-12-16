@@ -1,6 +1,9 @@
 # Research inputs, caches and generated reports
 /data/
 /runs/
+/snapshots/cn_*
+/snapshots/us_*
+/snapshots/equities.json
 /reports/
 *.log
 *.zip

@@ -53,7 +53,8 @@ class DiscoveryTest(unittest.TestCase):
 
     def test_prefilter_rejects_only_fully_uncovered_tables(self):
         single = "BTCUSDT (spot, Binance)"
-        bad, good = "2020-01-01 to 2025-01-01", "2025-01-01 to 2025-03-01"
+        bad, good = "2016-01-01 to 2025-01-01", "2020-01-01 to 2025-03-01"
+        self.assertIsNone(sources.coverage_gap(f"Instrument {single}\nTested window {good}"))
         self.assertTrue(sources.coverage_gap(f"Instrument {single}\nTested window {bad}"))
         self.assertIsNone(sources.coverage_gap(f"Instrument {single} {single}\nTested window {bad} {good}"))
         self.assertIsNone(sources.coverage_gap(f"Instrument {single}\nTested window {bad} and another period"))

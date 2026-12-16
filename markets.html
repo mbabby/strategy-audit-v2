@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行情与重跑 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/markets.js"></script>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px}
+.cards div{padding:16px 20px}.cards strong{font-size:25px;display:block}.cards small{font-size:13px}
+section{margin:20px 0}.heading{padding:18px 22px}.heading p{color:var(--muted);margin-top:5px}
+td:last-child{font-size:13px;color:var(--ink);text-align:left;width:auto;white-space:normal;min-width:170px}
+td{font-size:14px}.loss{color:#af4935}.gain{color:var(--green)}.overflow{overflow-x:auto}
+.meter{width:120px;height:5px;background:#eef1f3;border-radius:10px;margin-top:4px}
+.meter i{display:block;background:#149575;height:100%;border-radius:10px}
+@media(max-width:570px){.cards{grid-template-columns:1fr 1fr}.cards div{padding:12px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/research">文章复核</a><a href="/markets" aria-current="page">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V7</small>
+</div></header>
+<main class="wrap">
+<div class="intro bar"><div><h1>行情与重跑</h1><p id="state" role="status">正在核对行情指纹、交易日及复算样本…</p></div><a class="primary" href="/discover">发现新策略 →</a></div>
+<div class="cards" id="cards"></div>
+<section class="panel" id="replaySection" hidden>
+<div class="heading"><h2>因行情跳过的旧规则</h2><p>同文重新提取仅确认正文指纹与候选数量。按原文核对累计净收益和笔数，留后期另按单边 10 bp 计算。无平仓不评分。</p></div>
+<div class="overflow" id="replay"></div></section>
+<section class="panel"><div class="bar heading"><div><h2>历史快照</h2><p>逐项校验 SHA-256 和时间序列。美股、A 股按基准交易日检查，现货日线独立于小时线。</p></div>
+<select id="venue" aria-label="按市场筛选"><option value="">全部市场</option><option>美股</option><option>A 股</option><option>现货日线</option><option>永续小时</option></select></div>
+<div class="overflow" id="feeds"></div></section>
+<section class="panel"><div class="bar heading"><div><h2>股票固定规则测试</h2><p id="stats"></p></div>
+<select id="rule" aria-label="按规则筛选"><option>SMA 20/50</option><option>SMA 200</option></select></div>
+<div class="overflow" id="controls"></div>
+<div class="heading"><p>2021 年初至 2026 年 11 月底，双均线交叉或收盘高于 200 日均线时持有，下一交易日开盘执行。单边 10 bp，空仓无利息，期末按收盘估值。对照为同期无成本买入持有。仅检查数据与计算，不入库。</p>
+<p>美股允许分股。A 股按 100 万元初始资金、原价整手、前复权收益估算。前复权会受后续分红影响，未还原历史现金流。疑似开盘受限直接跳过。固定标的池有选择偏差。</p></div>
+</section><footer>Strategy Audit　·　仅供历史研究　·　未连接交易账户</footer></main></body></html>

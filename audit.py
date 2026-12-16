@@ -13,7 +13,7 @@ from pathlib import Path
 import screening
 from engine import study
 from extract import MODEL, PROMPT, extract, read_article, validate, validated_candidates
-from market import BASE, ROOT, load, sha
+from market import BASE, ROOT, load, sha, dataset
 from report import render
 
 RUNS = BASE / "runs"
@@ -39,7 +39,7 @@ def calculate(folder, plan):
     for number, rule in enumerate(plan["rules"], 1):
         try:
             screening.eligibility(rule)
-            symbol = rule["symbol"] + ("_spot" if rule["market"] == "spot" else "")
+            symbol = dataset(rule)
             if symbol not in datasets:
                 try:
                     datasets[symbol] = load(symbol)
@@ -104,7 +104,9 @@ def publish(article, source, plan, parser, options=None):
         title = " · ".join([r["rule"]["name"] for r in summaries if "results" in r][:2])
         meta = dict(title=title, options={}, version=4, id=key, created=now.isoformat(), source=source, parser=parser,
                     prompt_sha256=sha(PROMPT.encode()), python=platform.python_version(),
-                    archive=ROOT, snapshots=datasets, code={f: sha((BASE/f).read_bytes()) for f in CODE})
+                    archive=" / ".join(sorted({"腾讯行情" if key.startswith("cn_") else
+                            "Yahoo Finance" if key.startswith("us_") else ROOT for key in datasets})),
+                    snapshots=datasets, code={f: sha((BASE/f).read_bytes()) for f in CODE})
         report = render(meta, plan, summaries, folder)
         (folder / "report.html").write_text(report, encoding="utf-8")
         meta["files"] = digest(folder)
@@ -173,7 +175,8 @@ def verify(folder, *, compatible=False):
     # The library can re-evaluate the exact V5 release with the extended engine.
     # The standalone --verify command still requires a byte-identical code set.
     legacy = "4ce1a6901088961c368eaf7c1769c49102a63df9359b1b5f2f9382e7cfdf4b74"
-    if not compatible or sha(json.dumps(meta["code"], sort_keys=True).encode()) != legacy:
+    legacy6 = "7fcef5b08eb30a44df3a84f1ac0b5a9d07dbeef1351d2acf0cc6f9a7845786f6"
+    if not compatible or sha(json.dumps(meta["code"], sort_keys=True).encode()) not in (legacy, legacy6):
         if {name: sha((BASE/name).read_bytes()) for name in CODE} != meta["code"]:
             raise ValueError("代码版本不同，请用原复核包运行")
     plan = validate(json.loads((folder/"plan.json").read_text()), (folder/"article.txt").read_text())

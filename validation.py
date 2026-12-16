@@ -22,18 +22,27 @@ def windows(start, end, step=24):
 
 def evaluate(rule, symbol, spans):
     spot = rule["market"] == "spot"
-    bars, digest = market.load(symbol + ("_spot" if spot else ""))
     alt = dict(rule, symbol=symbol)
+    key = market.dataset(alt) if hasattr(market,"dataset") else symbol + ("_spot" if spot else "")
+    bars, digest = market.load(key)
     screening.coverage(alt, bars)
-    step = engine.STEPS[rule["interval"]]
-    if spot and step < 24:
+    daily = is_daily(rule)
+    step = 1 if daily else engine.STEPS[rule["interval"]]
+    if spot and not daily and step < 24:
         bars = [b for b in bars if b.time >= "2023-03-25"]
     index = {bar.time: i for i, bar in enumerate(bars)}
+    if daily and symbol == rule["symbol"]:
+        start,end = spans[0]
+        left,right = index[start],index[end]+1
+        if right-left < 6:
+            raise ValueError("留后期不足三个双日窗口")
+        cuts = [left+(right-left)*j//3 for j in range(4)]
+        spans = [(bars[a].time,bars[b-1].time) for a,b in zip(cuts,cuts[1:])]
     prepared = engine.prepare(bars, alt, engine.aggregate(bars, step))
     results = []
     for start, end in spans:
         metrics, _, _ = engine.simulate(bars, alt, start=index[start], end=index[end]+1,
-                                        bps=10, funding_on=not spot, **prepared)
+                                        bps=10, funding_on=rule["market"]=="perp", **prepared)
         results.append(metrics)
     return dict(symbol=symbol, snapshot=digest, results=results)
 
@@ -42,13 +51,25 @@ def positive(stats):
     return stats["trades"] > 0 and stats["total"] > 0
 
 
+def is_daily(rule):
+    return rule.get("market") in ("spot","cn","us") and rule["interval"]=="1d"
+
+
+def peer_symbol(rule):
+    if rule.get("market")=="cn":
+        return "600036" if rule["symbol"]=="510300" else "510300"
+    if rule.get("market")=="us":
+        return "QQQ" if rule["symbol"]=="SPY" else "SPY"
+    return "ETHUSDT" if rule["symbol"]=="BTCUSDT" else "BTCUSDT"
+
+
 def check(rule, test):
-    peer = "ETHUSDT" if rule["symbol"] == "BTCUSDT" else "BTCUSDT"
+    peer = peer_symbol(rule)
     result = dict(passed=False, wins=0, errors=[])
     for key, symbol in [("segments", rule["symbol"]), ("peer", peer)]:
         try:
             spans = [(test["start"], test["end"])]
-            if key == "segments":
+            if key == "segments" and not is_daily(rule):
                 spans = windows(*spans[0], step=engine.STEPS[rule["interval"]])
             result[key] = evaluate(rule, symbol, spans)
         except (ValueError, OSError, EOFError, KeyError, csv.Error) as exc:
@@ -85,6 +106,8 @@ def study(folder, number, row):
                   if t["variant"] == "base" and t["split"] == "article" and t["reason"] != "mark"]
     result["notices"] = conflicts((folder / "article.txt").read_text(), row["rule"],
                                   trades[0]["entry"], trades[-1]["exit"])
+    if row["rule"].get("market")=="cn":
+        result["notices"].append("前复权行情可能因后续分红回溯变化，缺少逐日可得的复权因子，仅作观察。")
     if result["notices"]:
         result["passed"] = False
     return result

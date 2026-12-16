@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>文章复核 · Strategy Audit V6</title>
+<title>文章复核 · Strategy Audit V7</title>
 <link rel="stylesheet" href="/style.css">
 <style>
 .workspace{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}
@@ -27,9 +27,9 @@ input:focus,select:focus{outline:2px solid #007566}
 .filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
 .filters input{flex:1 1 230px}.record nav{font-size:14px}
 </style>
-<header><span class="logo">Strategy Audit</span><nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="#history">通过记录</a><small>本地研究台 · V6</small></nav></header>
+<header><span class="logo">Strategy Audit</span><nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="#history">通过记录</a><small>本地研究台 · V7</small><a href="/markets">行情与重跑</a></nav></header>
 <main>
-<div class="hero"><small>BTCUSDT　 /　 ETHUSDT　　 ·　　 Binance 现货与永续</small>
+<div class="hero"><small>美股　 /　 A 股　 /　 ETF　 /　 币安现货与永续</small>
 <h1>只保留能核对的策略</h1>
 <p>先核对原文和行情，再按作者条件回测。资料不全或结果对不上的规则自动跳过。</p></div>
 <div class="workspace">
@@ -45,7 +45,7 @@ input:focus,select:focus{outline:2px solid #007566}
 <section>
 <div class="row"><h2>严格复核</h2><small class="teal">自动筛选已开启</small></div>
 <h3>01　规则和证据完整</h3><p class="muted">买卖条件、市场、周期、日期、费用与对照数字均需原文引证。</p>
-<h3>02　行情覆盖整个区间</h3><p class="muted">2020.07 至 2026.11，按 UTC 小时检查。遇到缺口不补价、不缩短区间。</p>
+<h3>02　行情覆盖整个区间</h3><p class="muted">按交易日或 UTC 周期检查。遇到缺口不补价、不缩短区间。</p>
 <h3>03　汇总结果一致</h3><p class="muted">平仓笔数相同且累计净收益差小于 1 个百分点。通过后单独检查收益稳健性。</p>
 <dl><div class="row"><dt>周期</dt><dd>1 小时 / 4 小时 / 日线</dd></div>
 <div class="row"><dt>统一成本</dt><dd>单边 0.10%，永续另计资金费</dd></div></dl>

@@ -46,7 +46,7 @@ def overview(batches):
                 stage="done", issues=[], total=len(batches))
 
 
-def previous():
+def previous(universe="crypto"):
     excluded, fingerprints, retry, deferred = set(), set(), [], []
     prior = directory() / "prior.json"
     if prior.exists():
@@ -70,6 +70,8 @@ def previous():
                 excluded.add(url.rstrip("/"))
                 if row["status"] != "duplicate" and row.get("fingerprint"):
                     fingerprints.add(row["fingerprint"])
+            elif batch.get("universe","crypto") != universe:
+                continue
             elif row["status"] in ("queued", "extracting", "deferred"):
                 deferred.append(url)
             else:
@@ -91,10 +93,10 @@ def shortlist(links, limit, excluded, deferred, retry):
     return selected
 
 
-def fetch(url):
+def fetch(url, universe="crypto"):
     try:
         source, article = audit.read_article(url)
-        missing, priority = sources.evidence(article)
+        missing, priority = sources.evidence(article, universe)
         gap = None if missing else sources.coverage_gap(article)
         if gap:
             return dict(url=url, source=source, fingerprint=sha(article.encode()), status="skip",
@@ -106,14 +108,31 @@ def fetch(url):
                     reason=str(exc)[:120] if isinstance(exc, ValueError) else type(exc).__name__), None
 
 
-def process(row, article):
+def rule_digest(rule):
+    # Keep the executable specification and author targets identifiable without storing quotes.
+    fields = {k:v for k,v in rule.items() if k not in ("name","evidence","proof","claim_evidence","assumptions")}
+    return sha(json.dumps(fields,sort_keys=True,separators=(",",":")).encode())
+
+
+def process(row, article, universe="crypto"):
     try:
         plan = audit.extract(article)
         row["rules"] = len(plan["rules"])
+        venues = {"us":{"us"}, "cn":{"cn"}}.get(universe, {"spot","perp"})
+        if plan["rules"]:
+            plan["rules"] = [r for r in plan["rules"] if r.get("market") in venues
+                             and (universe!="daily" or r.get("interval")=="1d")]
+            if not plan["rules"]:
+                row.update(status="skip",phase="market",reason="规则与选定市场或周期不一致")
+                return
         folder = audit.publish(article, row["source"], plan, audit.MODEL)
         outcome = audit.outcome(folder)
         row["run"] = folder.name
         row["kept"] = outcome["kept"]
+        results = (json.loads((folder/"results.json").read_text()) if outcome["kept"]
+                   else outcome["reasons"])
+        row["data_skips"] = [rule_digest(rule) for rule,res in zip(plan["rules"],results)
+                             if res.get("phase")=="data"]
         if not outcome["kept"]:
             issue = outcome["reasons"][0]
             row.update(status="skip", phase=issue["phase"], reason=issue["reason"][:200])
@@ -148,14 +167,16 @@ def active():
     return False
 
 
-def validate_limits(limit, models, page):
+def validate_limits(limit, models, page, universe="crypto"):
+    if universe not in sources.UNIVERSES:
+        raise ValueError("市场无效")
     for value, low, high in [(limit, 1, 200), (models, 0, 30), (page, 1, 20)]:
         if type(value) is not int or not low <= value <= high:
             raise ValueError("批次参数越界")
 
 
-def run(limit=30, models=5, page=1, *, on_update=None):
-    validate_limits(limit, models, page)
+def run(limit=30, models=5, page=1, universe="crypto", *, on_update=None):
+    validate_limits(limit, models, page, universe)
     base = directory()
     base.mkdir(exist_ok=True, parents=True)
     with (base / "discovery.lock").open("a") as lock:
@@ -163,14 +184,14 @@ def run(limit=30, models=5, page=1, *, on_update=None):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise RuntimeError("已有自动发现任务运行中") from exc
-        return _scan(base, limit, models, page, on_update)
+        return _scan(base, limit, models, page, universe, on_update)
 
 
-def _scan(base, limit, models, page, on_update):
+def _scan(base, limit, models, page, universe, on_update):
     started = now()
     key = "batch-" + started.replace(":", "-") + "-" + uuid.uuid4().hex[:8]
     rows = []
-    batch = dict(id=key, started=started, requested=limit, models=models, page=page,
+    batch = dict(id=key, started=started, universe=universe, requested=limit, models=models, page=page,
                  rows=rows, issues=[], found=0, selected=0)
 
     def save(stage):
@@ -183,15 +204,15 @@ def _scan(base, limit, models, page, on_update):
 
     save("index")
     try:
-        excluded, fingerprints, deferred, retry = previous()
-        links, batch["issues"] = sources.catalog(page)
+        excluded, fingerprints, deferred, retry = previous(universe)
+        links, batch["issues"] = sources.catalog(page, universe)
         targets = shortlist(links, limit, excluded, deferred, retry)
         batch.update(found=len(links), selected=len(targets),
                      known=sum(u.rstrip("/") in excluded for u in links))
         save("reading")
         queue = []
         with ThreadPoolExecutor(max_workers=4) as pool:
-            for row, article in pool.map(fetch, targets):
+            for row, article in pool.map(lambda url: fetch(url, universe), targets):
                 rows.append(row)
                 if article is not None:
                     fingerprint = row["fingerprint"]
@@ -214,7 +235,7 @@ def _scan(base, limit, models, page, on_update):
                 for row, article in queue[offset:min(offset+2,models)]:
                     row.update(status="extracting")
                     copy = dict(row)
-                    pending[pool.submit(process, copy, article)] = (row, copy)
+                    pending[pool.submit(process, copy, article, universe)] = (row, copy)
                 save("research")
                 for task in as_completed(pending):
                     task.result()
@@ -233,11 +254,12 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, default=30)
     parser.add_argument("--models", type=int, default=5)
     parser.add_argument("--page", type=int, default=1)
+    parser.add_argument("--universe", choices=sources.UNIVERSES, default="crypto")
     args = parser.parse_args()
     def progress(b):
         if b["stage"] != "reading" or len(b["rows"]) % 10 == 0:
             print(b["stage"], len(b["rows"]), "/", b["selected"], b["summary"]["counts"], flush=True)
-    result = run(args.limit, args.models, args.page, on_update=progress)
+    result = run(args.limit, args.models, args.page, args.universe, on_update=progress)
     print(json.dumps(result["summary"], ensure_ascii=False))
     print(directory() / (result["id"] + ".json"))
     if result["stage"] == "failed" or result["summary"]["counts"].get("error"):

@@ -12,6 +12,7 @@ from pathlib import Path
 
 import audit
 import validation
+import market
 from market import BASE, sha
 
 KEY = r"\d{8}-\d{6}-[a-f0-9]{8}"
@@ -22,6 +23,11 @@ PARAMETERS = ("hold", "stop_pct", "size", "exit_bars", "rebound_pct", "trailing_
 def identity(rule, family=False):
     """Group on the standard test's executable logic, independent of paper and dates."""
     data = {k: rule[k] for k in ("symbol", "market", "interval", "side", "exit_mode", "before_funding")}
+    # A single exit condition has identical meaning under ANY and ALL.
+    if len(rule["exit"]) <= 1:
+        data["exit_mode"]="all"
+    if rule["market"]=="cn" and not family:
+        data["capital"]=market.capital(rule)
     hours = sorted(set(rule["entry_hours"]))
     data["entry_hours"] = bool(hours) if family else hours
     for key in PARAMETERS:
@@ -153,7 +159,7 @@ def collect(root=None):
 
 
 def complete_bundle(folder):
-    """Append V6 diagnostics to a copy. Keep the original engine and evidence intact."""
+    """Append current diagnostics to a copy. Keep the original engine and evidence intact."""
     entries = records(folder)
     if not entries:
         raise ValueError("该记录没有可发布的检验")
@@ -165,14 +171,14 @@ def complete_bundle(folder):
             peer = item["validation"].get("peer")
             if not peer:
                 continue
-            symbol = peer["symbol"] + ("_spot" if item["market"] == "spot" else "")
+            symbol = market.dataset(dict(item, symbol=peer["symbol"], start=item["original"]["start"][:10]))
             for suffix in (".csv.gz", ".csv.sha256"):
                 path = "snapshots/" + symbol + suffix
                 if path not in bundle.namelist():
                     bundle.write(BASE / path, path)
         bundle.writestr("validation.json", json.dumps(details, ensure_ascii=False, indent=2, allow_nan=False))
-        bundle.writestr("V6.txt", "核查代码来源后，解压并在此目录执行 python3 validation.py run validation.json\n"
-                        "先重算原报告，再对照分段、跨币种和原文差异。原报告与附加检验分别保留。\n")
+        bundle.writestr("V7.txt", "核查代码来源后，解压并在此目录执行 python3 validation.py run validation.json\n"
+                        "先重算原报告，再对照分段、跨标的和原文差异。原报告与附加检验分别保留。\n")
     return output.getvalue()
 
 

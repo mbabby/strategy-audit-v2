@@ -10,8 +10,8 @@
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
-<nav><a href="/" aria-current="page">策略库</a><a href="/discover">自动发现</a><a href="/research">文章复核</a></nav>
-<small class="local"><i></i>本地研究台　/　V6</small>
+<nav><a href="/" aria-current="page">策略库</a><a href="/discover">自动发现</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V7</small>
 </div></header>
 <main class="wrap">
 <div class="intro bar">
@@ -26,6 +26,7 @@
 <div class="bar toolbar">
 <div id="tabs" role="group" aria-label="按研究状态筛选"></div>
 <div class="filters">
+<select id="venue" aria-label="市场"><option value="">全部市场</option><option value="spot">现货</option><option value="perp">永续</option><option value="us">美股</option><option value="cn">A 股</option></select>
 <label class="one"><input id="one" type="checkbox"> 每系列一条</label>
 <label class="search"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input id="search" type="search" aria-label="搜索策略、标的或来源" placeholder="搜索策略、标的或来源"></label>
 <select id="sort" aria-label="排序方式"><option value="rank">稳健性优先</option><option value="trades">平仓笔数最多</option><option value="drawdown">最大回撤最小</option><option value="ex_best">剔除最佳后收益最高</option><option value="total">留后收益最高</option></select>
@@ -39,8 +40,8 @@
 </div>
 <div id="empty" hidden></div>
 <details id="method">
-<summary>入库与排名规则<span>单边成本 0.10% · 永续计资金费 · UTC</span></summary>
-<p>只收录原文平仓笔数一致、累计收益差小于 1 个百分点，且能用本地快照重算的规则。未核对作者逐笔成交。优质池要求稳健性五项全过，留后三段中至少两段盈利，换币同期也有平仓并盈利。其他进入观察池，无留后平仓的单列且不排名。</p>
+<summary>入库与排名规则<span>单边成本 0.10% · 永续计资金费 · 股票按本地交易日</span></summary>
+<p>只收录原文平仓笔数一致、累计收益差小于 1 个百分点，且能用本地快照重算的规则。未核对作者逐笔成交。优质池要求稳健性五项全过，留后三段中至少两段盈利，对照标的同期也有平仓并盈利。A 股因前复权可能回溯变化，暂限观察池。无留后平仓的单列且不排名。</p>
 <p>默认优质池在前，池内按通过项数、留后平仓笔数、回撤较小、留后收益较高依次排序。切换排序或筛选会重排当前列表。同一规则取结束最晚、覆盖最长、生成最新的记录。系列按信号结构分组，同系列参数可能高度相关。勾选每系列一条时，只展示每个系列在当前排序下的第一条，净值图保留参数对比。</p>
 <p>指标使用原文区间末约 30% 的留后段。作者选参可能已用过该时段，不能视作独立样本外验证。区间不同的收益不可直接比较。研究排名不预测未来盈利。</p>
 </details>
@@ -60,8 +61,8 @@
 <div id="warning"></div>
 </section>
 </div>
-<section class="panel tests"><div class="bar"><h3>分段与跨币种检验</h3><small id="testStatus"></small></div><div id="tests"></div>
-<small>原参数不变，三段分别空仓起步。换币使用相同市场和完整留后区间。BTC 和 ETH 可能高度相关。附加检验使用 V6 本地快照。</small></section>
+<section class="panel tests"><div class="bar"><h3>分段与跨标的检验</h3><small id="testStatus"></small></div><div id="tests"></div>
+<small>原参数不变，三段分别空仓起步。对照标的使用相同市场和完整留后区间。BTC 和 ETH 可能高度相关。附加检验使用 V7 本地快照。</small></section>
 <section class="panel tests"><div class="bar"><h3>原文复核</h3><a id="complete" href="/">下载含附加检验的复核包 ↓</a></div>
 <p id="outcome"></p><div id="conflicts" hidden></div>
 <small>核对原文的累计收益与平仓笔数。时间戳和 K 线数量仅对可识别的明确表述提示差异。未核对作者逐笔成交。</small></section>

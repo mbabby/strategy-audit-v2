@@ -35,14 +35,15 @@ select{max-width:260px}#list a{color:var(--ink);font-weight:600;overflow-wrap:an
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
-<nav><a href="/">策略库</a><a href="/discover" aria-current="page">自动发现</a><a href="/research">文章复核</a></nav>
-<small class="local"><i></i>本地研究台　/　V6</small>
+<nav><a href="/">策略库</a><a href="/discover" aria-current="page">自动发现</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V7</small>
 </div></header>
 <main class="wrap">
 <div class="intro bar"><div><h1>自动发现</h1><p>搜索公开策略文章与 GitHub 项目，按证据完整度安排复核。</p></div>
 <a href="/">查看策略库 →</a></div>
 <form id="settings" class="settings panel">
 <div><h3>新一轮筛选</h3><p>读取公开网页和项目说明，不执行外部代码。模型提取会消耗本机 Codex 额度。启动后可以离开页面，请保持本地服务运行。</p></div>
+<label>目标市场<select id="universe"><option value="crypto">加密资产</option><option value="daily">加密日线专题</option><option value="us">美股与 ETF</option><option value="cn">A 股与 ETF</option></select></label>
 <label>读取链接上限<input type="number" id="limit" value="30" min="1" max="200" required></label>
 <label>模型调用上限<input type="number" id="models" value="5" min="0" max="30" required></label>
 <label>GitHub 页码<input type="number" id="page" value="1" min="1" max="20" required></label>
@@ -57,9 +58,9 @@ select{max-width:260px}#list a{color:var(--ink);font-weight:600;overflow-wrap:an
 <p id="context"></p><div id="list"></div>
 </section>
 <details id="notes" class="panel"><summary>筛选方法与统计口径</summary>
-<p>读取 GitHub 公开仓库 README 和六个研究站的索引。索引数仅表示主题匹配的链接。已处理的地址和相同正文会去重。已达模型上限的条目留至下批，失败条目排在新链接之后重试。</p>
+<p>加密资产读取 GitHub 和六个研究站，日线专题读取 CoinQuant 博客。股票从公开 GitHub README 筛选，美股另读取 RIP Backtest。索引数仅表示主题匹配的链接。已处理的地址和相同正文会去重。已达模型上限的条目留至下批，失败条目排在新链接之后重试。</p>
 <p>先检查交易所、标的、市场、周期、回测区间和交易统计。优先复核能找到平仓、净收益、成本、成交时点等证据的来源。模型额度填 0 只初筛。通过初筛仍可能遇到规则无法表达、引文不足或数据不一致。</p>
-<p>通过复核与优质池按本批不同规则统计，其他数量按链接统计。历史批次保留当时结果。每批通过复核的规则在策略库按最新有效记录合并，分段与换币测试不改变作者回测数字。</p>
+<p>通过复核与优质池按本批不同规则统计，其他数量按链接统计。历史批次保留当时结果。每批通过复核的规则在策略库按最新有效记录合并，分段与跨标的测试不改变作者回测数字。</p>
 </details>
 <footer>Strategy Audit　·　仅供历史研究　·　未连接交易账户</footer>
 </main>

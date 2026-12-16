@@ -130,7 +130,7 @@ def card(number, result, folder):
         return ""
     test = result["test"]
     article, standard = result["results"]["base"][:2]
-    markets = {"spot":"现货", "perp":"永续", "unspecified":"原文未明示"}
+    markets = {"spot":"现货", "perp":"永续", "us":"美股复权", "cn":"A 股前复权", "unspecified":"原文未明示"}
     entry = " 且 ".join(map(condition, r["entry"])) or "按指定时间"
     if r["setup"]:
         if r["rebound_pct"]:
@@ -212,14 +212,14 @@ def render(meta, plan, summaries, folder):
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>策略复核 · {meta['id']}</title><style>{STYLE}</style>
-    <header>{BRAND}<small>V6　/　严格复核　/　{meta['created'][:10]} UTC</small></header><main>
+    <header>{BRAND}<small>V7　/　严格复核　/　{meta['created'][:10]} UTC</small></header><main>
     <div class="hero"><small>{source}　 /　 {esc(meta['parser'])}　 /　 {warming}</small>
     <h1>{title}</h1><p>{brief}</p></div>{cards}
     <section><h2>文章审阅 · AI 提示</h2>{items(plan['issues'])}</section>
     <section><h2>复核口径</h2>
-    <p>币安，UTC 收盘确认、下一根开盘成交。全期按末根收盘估值，未平仓不计入闭合笔数。前段和测试段约按 70/30 切分，分别空仓起步，末小时开盘平仓。1 bp = 0.01%。</p>
-    <p>资金费以结算小时开盘价近似标记价。止损按小时高低触发，跳空按更差开盘价。回撤按小时收盘权益计算。未模拟强平和盘口。</p>
+    <p>收盘确认，下一根开盘成交。全期按末根收盘估值，未平仓不计入闭合笔数。前段和测试段约按 70/30 切分，分别空仓起步，末根数据开盘平仓。1 bp = 0.01%。</p>
+    <p>币安行情用 UTC，现货日线采用原生日档。美股按复权价，A 股按前复权收益与未复权开盘价核算整手。股票日期为交易所本地交易日。回撤按底层日线或小时收盘权益估算。未模拟盘口或强平。</p>
     <p>汇总接近要求闭合笔数相同、累计收益差小于 1 个百分点。原文引文按字面和数字核对，含义仍需结合上下文。重复选择参数会产生偏差。</p>
     <details><summary>数据指纹与复跑方式</summary>{hashes}
     <p>解压复核包，运行 <code>python3 audit.py --verify run</code>。使用原始成交表可另行逐笔对照。</p></details>
-    </section><footer>{meta['id']} · Binance Public Data</footer></main></html>"""
+    </section><footer>{meta['id']} · {esc(meta['archive'])}</footer></main></html>"""

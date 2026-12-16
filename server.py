@@ -8,21 +8,23 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import audit
 import discovery
+import coverage_report
 import library
 from market import BASE
 
 LOCK = threading.Lock()
 STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "text/css"),
           "/discover": ("discover.html", "text/html"), "/discover.js": ("discover.js", "text/javascript"),
+          "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
           "/research": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/example": ("examples/demo.txt", "text/plain")}
 KEY = library.KEY
 
 
-def launch(limit, models, page):
+def launch(limit, models, page, universe):
     try:
-        discovery.run(limit, models, page)
+        discovery.run(limit, models, page, universe)
     finally:
         LOCK.release()
 
@@ -83,6 +85,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in STATIC:
             file, kind = STATIC[self.path]
             return self.send((BASE/file).read_bytes(), kind)
+        if self.path == "/api/markets":
+            data = coverage_report.collect()
+            path = audit.RUNS/"replay.json"
+            data["replay"] = json.loads(path.read_text()) if path.exists() else []
+            return self.send(json.dumps(data, ensure_ascii=False, allow_nan=False).encode())
         if self.path == "/api/library":
             return self.send(json.dumps(library.collect(), ensure_ascii=False, allow_nan=False).encode())
         if self.path == "/api/discovery":
@@ -120,7 +127,7 @@ class Handler(BaseHTTPRequestHandler):
             self.connection.settimeout(15)
             data = json.loads(self.rfile.read(int(size)))
             if self.path == "/api/discovery" and isinstance(data, dict):
-                args = (data.get("limit",30), data.get("models",5), data.get("page",1))
+                args = (data.get("limit",30), data.get("models",5), data.get("page",1), data.get("universe","crypto"))
                 discovery.validate_limits(*args)
                 if discovery.active():
                     raise ValueError("已有自动发现任务运行中")
@@ -150,7 +157,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18770), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18771), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

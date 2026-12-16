@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const pools = {all:'全部', quality:'优质池', watch:'观察池', unrated:'未评分'};
-const market = r => r.symbol+' · '+(r.market==='perp'?'永续':'现货')+' · '+r.interval+' · '+({long:'做多',short:'做空',both:'双向'})[r.side];
+const market = r => r.symbol+' · '+({perp:'永续',spot:'现货',us:'美股',cn:'A 股'})[r.market]+' · '+r.interval+' · '+({long:'做多',short:'做空',both:'双向'})[r.side];
 const pct = x => Number.isFinite(x) ? (x>0?'+':'')+(x*100).toFixed(2)+'%' : '—';
 const day = t => t.slice(0,10);
 const label = r => r.name.match(/\b(?:SMA|EMA|RSI|DEMA)\s*\d+\b/i)?.[0] || r.name.slice(0,18);
@@ -29,7 +29,7 @@ function chooseFilter(next){
 }
 function render(){
   const q=$('search').value.trim().toLowerCase(), by=$('sort').value;
-  const hits=items.filter(r=>[r.name,market(r),...r.history.map(e=>e.source)].join(' ').toLowerCase().includes(q));
+  const hits=items.filter(r=>(!$('venue').value||r.market===$('venue').value)&&[r.name,market(r),...r.history.map(e=>e.source)].join(' ').toLowerCase().includes(q));
   const groups=Object.keys(pools).filter(k=>k!=='unrated'||pool===k||items.some(r=>r.pool===k));
   $('tabs').innerHTML=groups.map(k=>'<button data-group="'+k+'" aria-pressed="'+(k===pool)+'">'+pools[k]+'<b>'+
     hits.filter(r=>k==='all'||r.pool===k).length+'</b></button>').join('');
@@ -53,7 +53,7 @@ function render(){
     redraw=null;
     $('empty').innerHTML=!items.length?
       '<h3>还没有通过复核的策略</h3>粘贴策略文章后，研究台会自动复核并归档。离线自检不会入库。<br><a href="/research#seekalgo">载入一篇公开均线文章 →</a>':
-      pool==='quality'&&!q?'<h3>暂无策略通过全部检查</h3>需要通过五项稳健性检查和分段、跨币种检验。<br><a href="/discover">发现新策略 →</a>':
+      pool==='quality'&&!q?'<h3>暂无策略通过全部检查</h3>需要通过五项稳健性检查和分段、跨标的检验。<br><a href="/discover">发现新策略 →</a>':
       '<h3>没有匹配的策略</h3>请调整搜索或筛选条件。';
   }
   const different=new Set(visible.map(r=>r.test.start+r.test.end)).size>1;
@@ -104,7 +104,7 @@ function detail(r){
   series.push({name:'持有基准',color:'#8d9da7',dash:true,values:r.curve.map(v=>v[2])});
   $('legend').innerHTML=series.map(s=>'<span class="key"><i style="border-color:'+s.color+(s.dash?';border-top-style:dashed':'')+
     '"></i>'+escapeHTML(s.name)+' <b>'+pct(s.values[s.values.length-1]-1)+'</b></span>').join('');
-  $('caption').textContent='初始净值 1.00 · '+(peers.length?'对比当前列表同系列、同区间的 '+compare.length+' 组参数':'当前策略与同期标的对比')+' · 回撤按小时计算';
+  $('caption').textContent='初始净值 1.00 · '+(peers.length?'对比当前列表同系列、同区间的 '+compare.length+' 组参数':'当前策略与同期标的对比')+' · 回撤按底层 K 线收盘计算';
   redraw=()=>draw(r.curve.map(v=>v[0]),series);
   redraw();
 }
@@ -142,7 +142,7 @@ function draw(dates, series){
     for(const k of ['x1','x2']) line.setAttribute(k,x(i));
     line.setAttribute('visibility','visible');
     tip.hidden=false;
-    tip.textContent=dates[i].slice(0,16)+' UTC\n'+series.map(s=>s.name.slice(0,18)+'   '+s.values[i].toFixed(4)).join('\n');
+    tip.textContent=dates[i].slice(0,16)+'\n'+series.map(s=>s.name.slice(0,18)+'   '+s.values[i].toFixed(4)).join('\n');
     tip.style.left=Math.max(0,x(i)+tip.offsetWidth+12>w?x(i)-tip.offsetWidth-10:x(i)+10)+'px';
   };
   box.onpointerleave=()=>{tip.hidden=true;line.setAttribute('visibility','hidden')};
@@ -160,9 +160,9 @@ $('rows').onclick=e=>{
   if(e.detail===0) $('rows').querySelector('.active button').focus();
   if(innerWidth<750) $('focus').scrollIntoView({block:'start'});
 };
-$('one').onchange=$('sort').onchange=$('search').oninput=()=>chooseFilter(pool);
+$('venue').onchange=$('one').onchange=$('sort').onchange=$('search').oninput=()=>chooseFilter(pool);
 $('download').onclick=()=>{
-  const columns=['当前排名','分组','策略','系列 ID','规则 ID','市场','留后起点 UTC','留后终点 UTC','稳健性','平仓笔数','留后收益','最大回撤','剔除最佳后','原文','复核编号','规则序号','盈利段数','对照标的','换币收益','换币笔数','附加检验'];
+  const columns=['当前排名','分组','策略','系列 ID','规则 ID','市场','留后起点','留后终点','稳健性','平仓笔数','留后收益','最大回撤','剔除最佳后','原文','复核编号','规则序号','盈利段数','对照标的','对照收益','对照笔数','附加检验'];
   const rows=visible.map((r,i)=>[r.rank===null?'':i+1,pools[r.pool],r.name,r.family,r.id,market(r),r.test.start,r.test.end,r.checks.points,
     r.test.trades,r.test.total,r.test.drawdown,r.test.ex_best,r.evidence.source,r.evidence.run,r.evidence.number,
     r.validation.wins,r.validation.peer?.symbol,r.validation.peer?.results[0].total,r.validation.peer?.results[0].trades,r.validation.passed]);

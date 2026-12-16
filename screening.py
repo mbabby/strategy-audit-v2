@@ -4,6 +4,7 @@ import re
 from datetime import date
 
 import diagnostics
+from market import DailyBar, capital
 
 
 class Skip(ValueError):
@@ -50,7 +51,7 @@ def primary_claim(rule):
         # same strategy column, never copy the neighboring benchmark's number.
         totals = re.search(r"total trades\s*[:|]?\s*(\d+(?:[ \t|]+\d+)*)", normal)
         profits = re.search(r"total return\s*[:|]?\s*((?:[+-]?\d+(?:\.\d+)?%[ \t|]*)+)", normal)
-        pairs = re.findall(r"(\d+)\s*(?:w|wins?)\s*[/,]\s*(\d+)\s*(?:l|losses)\b", normal)
+        pairs = re.findall(r"(\d+)\s*(?:won|wins?|w)\s*[/,]\s*(\d+)\s*(?:lost|losses|l)\b", normal)
         require(totals and profits and pairs, "claims", "总交易数缺少同列净收益与胜负笔数")
         for n, pct, (wins, losses) in zip(re.findall(r"\d+",totals[1]),
                 re.findall(r"[+-]?\d+(?:\.\d+)?",profits[1]),pairs):
@@ -58,7 +59,7 @@ def primary_claim(rule):
                 table_match = True
         require(table_match, "claims", "同列胜负笔数之和或收益与声称值不匹配")
     require(table_match or re.search(rf"(?<![\d.,+-]){count}\s*(?:笔|trades?\b|closed\b|round trips?\b)",normal)
-            or re.search(rf"(?:trades?|closed|交易数|平仓笔数|笔数)\s*[:：=]?\s*{count}(?![\d.]|\s*%)",normal),
+            or re.search(rf"(?:trades?|closed|交易次数|交易数|平仓笔数|笔数)\s*[:：=]?\s*{count}(?![\d.]|\s*%)",normal),
             "claims","交易笔数缺少可对应的文字或列标题")
     # A matching number alone can also be a win rate, drawdown or annualized return.
     amounts = list(re.finditer(r"(?<![\d.+-])([+-]?\d+(?:\.\d+)?)\s*%", quotes))
@@ -78,7 +79,7 @@ def eligibility(rule):
     require(not proof["blockers"],"rules","原文有未解决的关键缺口")
     require(not rule["inferred_dates"] and "-" not in (rule["start"],rule["end"])
             and rule["start"]<=rule["end"],"dates","起止日期缺失、依靠推断或顺序无效")
-    require(rule["market"] in ("spot","perp") and rule["fee_bps"]>=0, "market","市场或单边成本未明确")
+    require(rule["market"] in ("spot","perp","us","cn") and rule["fee_bps"]>=0, "market","市场或单边成本未明确")
     require(rule["market"]!="perp" or rule["funding"]!="unknown","market","永续资金费口径未说明")
     require(not rule["trailing_pct"] and not rule["rebound_pct"], "rules","小时跟踪假设无法核对原文成交路径")
     primary_claim(rule)
@@ -95,9 +96,22 @@ def eligibility(rule):
             "1d":r"\bdaily\b|\b1[- ]?d(?:ay)?\b|日线|每日|每天"}[rule["interval"]]
     segment=r"\bspot\b|现货" if rule["market"]=="spot" else r"\bperp(?:etual)?s?\b|永续"
     asset=rule["symbol"][:3].lower()
-    require(re.search(r"binance|币安",market) and re.search(segment,market)
-            and re.search(asset+r"[\s/_-]*usdt",market) and re.search(period,market),
-            "evidence","市场引文无法同时核对交易所、标的、市场类型和周期")
+    if rule["market"] in ("cn","us"):
+        cn = rule["market"]=="cn"
+        code = re.escape(rule["symbol"].lower())
+        adjusted = r"前复权|\bqfq\b" if cn else r"\badjusted\b|adj[ .]+close|auto_adjust\s*=\s*true|复权"
+        require(rule["side"]=="long" and rule["interval"]=="1d" and re.search(period, market)
+                and re.search(rf"(?<![a-z0-9])(?:sh|sz)?{code}(?![a-z0-9])", market)
+                and re.search(adjusted, market) and not re.search(r"不复权|未复权|unadjusted|非复权", market),
+                "evidence","股票代码、交易周期或复权口径未获证实")
+        if cn:
+            if rule["symbol"]=="000001":
+                require(re.search(r"平安银行|sz[. ]?000001|000001\.sz",market),"market","000001 标的不明确")
+            capital(rule)
+    else:
+        require(re.search(r"binance|币安",market) and re.search(segment,market)
+                and re.search(asset+r"[\s/_-]*usdt",market) and re.search(period,market),
+                "evidence","市场引文无法同时核对交易所、标的、市场类型和周期")
     require(all(cited_date(rule[k],text["dates"]) for k in ("start","end")),
             "dates","日期引文未覆盖两个完整日期")
     require(cited_cost(rule["fee_bps"],text["costs"]), "evidence","未找到与原文一致的单边成本")
@@ -118,6 +132,19 @@ def eligibility(rule):
 
 def coverage(rule, bars):
     start, end = rule["start"],rule["end"]
+    if bars and isinstance(bars[0], DailyBar):
+        require(rule["interval"]=="1d" and rule["market"] in ("spot","us","cn"),
+                "data","日线不能代替小时数据")
+        earliest = bars[0].time[:10]
+        if earliest=="2020-01-02" and rule["market"]=="cn":
+            earliest="2020-01-01"
+        require(earliest<=start<=end<=bars[-1].time[:10], "data","日线未覆盖整个研究区间")
+        selected = [b for b in bars if start<=b.time[:10]<=end]
+        require(len(selected)>=3,"data","交易日不足")
+        if rule["market"]=="spot":
+            require(len(selected)==(date.fromisoformat(end)-date.fromisoformat(start)).days+1,
+                    "data","原生日线不连续")
+        return
     hours = 24*((date.fromisoformat(end)-date.fromisoformat(start)).days+1)
     require(bars and bars[0].time[:10]<=start and bars[-1].time[:10]>=end,
             "data","快照不覆盖完整原文区间")

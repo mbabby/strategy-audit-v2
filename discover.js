@@ -32,7 +32,7 @@ function render(){
   const combined=batches.length>0 && (selected==='all'||(!selected&&!busy));
   const b=combined?overall:(batches.find(r=>r.id===selected)||batches[0]);
   $('batches').hidden=!b;
-  $('batches').innerHTML='<option value="all">全部批次 · 链接去重</option>'+batches.map(r=>'<option value="'+esc(r.id)+'">'+new Date(r.started).toLocaleString('zh-CN',{hour12:false})+' · '+r.selected+' 条</option>').join('');
+  $('batches').innerHTML='<option value="all">全部批次 · 链接去重</option>'+batches.map(r=>'<option value="'+esc(r.id)+'">'+({cn:'A 股',us:'美股',crypto:'加密',daily:'日线专题'}[r.universe]||'加密')+' · '+new Date(r.started).toLocaleString('zh-CN',{hour12:false})+' · '+r.selected+' 条</option>').join('');
   if(!b){
     $('context').textContent='开始发现后，页面会显示筛选进度和每条来源的处理依据。';
     $('progress').firstChild.style.width='0%';
@@ -81,7 +81,7 @@ $('settings').onsubmit=async e=>{
   $('errors').hidden=true;
   const args=Object.fromEntries(['limit','models','page'].map(k=>[k,Number($(k).value)]));
   try{
-    const res=await fetch('/api/discovery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)});
+    const res=await fetch('/api/discovery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...args,universe:$('universe').value})});
     const result=await res.json();
     if(!res.ok) throw Error(result.error||'启动失败');
     selected='';filter='all';$('query').value='';

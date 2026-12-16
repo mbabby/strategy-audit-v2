@@ -8,7 +8,7 @@ from itertools import accumulate, groupby
 from statistics import fmean
 
 import diagnostics
-from market import Bar
+from market import Bar, DailyBar, capital
 
 OPS = {">": operator.gt, "<": operator.lt, ">=": operator.ge, "<=": operator.le}
 FEES = (0, 5, 10, 20)
@@ -237,10 +237,27 @@ def simulate(bars, rule, entries, exits, start, end, bps, *, funding_on=True, ma
     trades, curve = [], []
     position = None
     funding = 0.
-    hold = rule["hold"] * STEPS[rule.get("interval", "1h")]
+    daily = isinstance(bars[0], DailyBar)
+    cn = rule.get("market") == "cn"
+    initial = capital(rule) if cn else None
+    target = size
+    hold = rule["hold"] * (1 if daily else STEPS[rule.get("interval", "1h")])
+
+    def check_open(buying):
+        if not cn:
+            return
+        # Conservative veto at an apparent locked open. Daily data cannot establish queue fills.
+        prev = bars[i-1].raw_close
+        tick = 0.001 if rule["symbol"]=="510300" else 0.01
+        if bar.volume <= 0 or (bar.raw_open >= 1.1*prev-tick if buying else bar.raw_open <= .9*prev+tick):
+            raise ValueError("A 股开盘疑似触及交易限制，无法确认成交 " + bar.time[:10])
 
     def settle(px, reason):
         nonlocal equity, position
+        if cn and reason!="mark":
+            if position == i:
+                raise ValueError("A 股当日买入不可当日卖出")
+            check_open(False)
         gross = side * (px/price - 1)
         cost = fee * (1 + (0 if reason == "mark" else px/price))
         net = size * (gross - cost - funding)
@@ -280,6 +297,13 @@ def simulate(bars, rule, entries, exits, start, end, bps, *, funding_on=True, ma
                 elif setup[i-1]:
                     trough = observed
             if enter:
+                if cn:
+                    check_open(True)
+                    cash = initial*equity
+                    lots = int(cash*target/(100*bar.raw_open*(1+fee)))
+                    if not lots:
+                        raise ValueError("资金不足一手，无法复核该买入")
+                    size = lots*100*bar.raw_open/cash
                 if both:
                     side = direction
                 position, price, funding, best = i, bar.open, 0., bar.open
@@ -310,7 +334,7 @@ def simulate(bars, rule, entries, exits, start, end, bps, *, funding_on=True, ma
         drawdown = min(drawdown, marked/peak - 1)
         if marked <= 0:
             raise ValueError("权益耗尽，无法估算强平")
-        if bar.time[11:13] == "23" or i in (start, end-1):
+        if daily or bar.time[11:13] == "23" or i in (start, end-1):
             benchmark = bar.open if i == end-1 and not mark_end else bar.close
             curve.append([bar.time, marked, benchmark / bars[start].open])
     returns = [t["net"] for t in trades if t["reason"] != "mark"]
@@ -378,7 +402,7 @@ def diagnose(rule, bars, frames, left, cut, right, fee, use_rate, perp, prepared
         try:
             data = prepared
             if series is not bars or alt is not rule:
-                buckets = frames if series is bars else aggregate(series, STEPS[rule["interval"]])
+                buckets = frames if series is bars else aggregate(series, 1 if isinstance(series[0], DailyBar) else STEPS[rule["interval"]])
                 data = prepare(series, alt, buckets)
             stats, trades, _ = simulate(series, alt, **data, start=start, end=end, bps=bps,
                                          funding_on=charge, mark_end=True, first_signal=True,
@@ -397,7 +421,7 @@ def diagnose(rule, bars, frames, left, cut, right, fee, use_rate, perp, prepared
         before = right-1
         while before > left and bars[before-1].time[:10] == rule["end"]:
             before -= 1
-        if before-left >= 2*STEPS[rule["interval"]]:
+        if before-left >= 2*(1 if isinstance(bars[0],DailyBar) else STEPS[rule["interval"]]):
             attempt("不含结束日", end=before)
     alt = diagnostics.alternate_rsi(rule)
     if alt:
@@ -434,11 +458,17 @@ def study(rule, bars, options=None, *, strict=False):
         flags.append("移动止损按已完成小时更新，入场小时从开仓价起算。")
     if rule["fee_bps"] < 0:
         flags.append("未给出单边成本，按 10 bp 试算。")
-    if start < bars[0].time[:10] or end > bars[-1].time[:10]:
+    daily = isinstance(bars[0], DailyBar)
+    calendar_start = "2020-01-01" if daily and rule["market"]=="cn" else bars[0].time[:10]
+    if start < calendar_start or end > bars[-1].time[:10]:
         flags.append("请求区间超出快照，已按可用行情截取。")
-    step = STEPS[rule["interval"]]
+    step = 1 if daily else STEPS[rule["interval"]]
     actual = settings(rule)
-    if actual == "spot" and step < 24:
+    if daily and actual=="cn":
+        flags.append("前复权收益，原价核算整手。单边成本为合计假设，未拆分印花税、最低佣金或排队成交。")
+    if daily and actual=="us":
+        flags.append("按含分派的复权价格计算，允许分股，不模拟税费差异。")
+    if actual == "spot" and not daily and step < 24:
         if start <= "2023-03-24":
             flags.append("现货小时前段有缺口，小时和四小时试算从 2023-04-01 起。")
             start = "2023-04-01"
@@ -461,7 +491,7 @@ def study(rule, bars, options=None, *, strict=False):
     if not boundaries:
         raise ValueError("样本无法切分")
     cut = boundaries[max(0, int((len(boundaries)+1)*.7)-1)]
-    if start == "2021-01-01" and end == "2026-11-30":
+    if not daily and start == "2021-01-01" and end == "2026-11-30":
         cut = next(i for i,b in enumerate(bars) if b.time.startswith("2025-02-21"))
     if not left < cut < right or right-cut < 2:
         raise ValueError("样本无法切分")
@@ -531,7 +561,7 @@ def study(rule, bars, options=None, *, strict=False):
     if by_fee[0]["total"] > 0 >= by_fee[20]["total"]:
         flags.append("单边成本从 0 提高到 20 bp 会抹去全部利润。")
     if test["drawdown"] < -.3:
-        flags.append("按小时收盘估算的最大回撤超过 30%。")
+        flags.append("按日收盘估算的最大回撤超过 30%。" if daily else "按小时收盘估算的最大回撤超过 30%。")
     if results["base"][2]["total"] > 0 >= test["total"] and test["trades"]:
         flags.append("前段盈利但留后期不再盈利，存在过拟合或市场变化风险。")
     if any(s.get("trades") and (s["total"] > 0) != (test["total"] > 0) for s in sensitivity) and test["trades"]:
