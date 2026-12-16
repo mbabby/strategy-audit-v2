@@ -1,6 +1,7 @@
 """Read-only strategy index over verified V4 evidence. No model calls or live data."""
 import argparse
 import csv
+import io
 import json
 import re
 import shutil
@@ -10,6 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import audit
+import validation
 from market import BASE, sha
 
 KEY = r"\d{8}-\d{6}-[a-f0-9]{8}"
@@ -50,10 +52,15 @@ def candidate(row, folder, number, meta):
     evidence = dict(run=folder.name, number=number, created=meta["created"], source=meta["source"],
                     start=test["start"], end=test["end"], difference=row["delta"])
     stress = next(r for r in row["results"]["base"] if r["split"] == "test" and r["bps"] == 20)
+    extra = validation.study(folder, number, row)
+    pool = classify(checks, test["trades"])
+    if pool == "quality" and not extra["passed"]:
+        pool = "watch"
     return dict(id=identity(rule), family=identity(rule, True), name=rule["name"], symbol=rule["symbol"],
                 market=rule["market"], side=rule["side"], interval=rule["interval"], checks=checks,
-                pool=classify(checks, test["trades"]), test=test, stress=stress["total"],
+                pool=pool, validation=extra, test=test, stress=stress["total"],
                 train=row["results"]["base"][2]["total"], sensitivity=row["sensitivity"],
+                original=row["results"]["base"][0], claimed=rule["claim_pct"],
                 flags=row["flags"], evidence=evidence, curve=curve)
 
 
@@ -71,7 +78,7 @@ def rank(rows):
     def priority(r):
         n = r["checks"]["points"]
         t = r["test"]
-        return (r["pool"] == "unrated", -n if n is not None else 1, -t["trades"],
+        return ({"quality": 0, "watch": 1, "unrated": 2}[r["pool"]], -n if n is not None else 1, -t["trades"],
                 -t["drawdown"], -t["total"], r["id"])
 
     ordered = sorted(unique.values(), key=priority)
@@ -93,7 +100,11 @@ def check_bundle(folder, meta):
         if len(names) != len(members) + 1 or set(names) != set(members) | {"README.txt"}:
             raise ValueError("复核包目录不一致")
         for name, path in members.items():
-            if archive.read(name) != path.read_bytes():
+            data = archive.read(name)
+            if name in audit.CODE:
+                if sha(data) != meta["code"][name]:
+                    raise ValueError("复核包代码不一致")
+            elif data != path.read_bytes():
                 raise ValueError("复核包内容不一致")
 
 
@@ -108,7 +119,7 @@ def verified(folder, stamps):
     demo = (BASE / "examples/demo.txt").read_text().strip()
     if demo.splitlines()[0] in article:
         return []
-    audit.verify(folder)
+    audit.verify(folder, compatible=True)
     check_bundle(folder, meta)
     results = json.loads((folder / "results.json").read_text())
     return [candidate(r, folder, i, meta) for i, r in enumerate(results, 1)
@@ -116,7 +127,7 @@ def verified(folder, stamps):
 
 
 def records(folder):
-    paths = [*folder.iterdir(), *(BASE / k for k in audit.CODE), BASE / "examples/demo.txt",
+    paths = [*folder.iterdir(), *(BASE / k for k in audit.CODE), BASE / "examples/demo.txt", BASE / "validation.py",
              *(BASE / "snapshots").glob("*.csv.*")]
     stamps = []
     for path in sorted(paths):
@@ -139,6 +150,30 @@ def collect(root=None):
             # Isolate corrupt runs. Never substitute old metrics on a verification error.
             rejected.append(dict(run=folder.name, error=type(exc).__name__))
     return dict(items=rank(rows), rejected=rejected)
+
+
+def complete_bundle(folder):
+    """Append V6 diagnostics to a copy. Keep the original engine and evidence intact."""
+    entries = records(folder)
+    if not entries:
+        raise ValueError("该记录没有可发布的检验")
+    output = io.BytesIO((folder / "review.zip").read_bytes())
+    details = {str(e["evidence"]["number"]): e["validation"] for e in entries}
+    with zipfile.ZipFile(output, "a", zipfile.ZIP_DEFLATED) as bundle:
+        bundle.write(BASE / "validation.py", "validation.py")
+        for item in entries:
+            peer = item["validation"].get("peer")
+            if not peer:
+                continue
+            symbol = peer["symbol"] + ("_spot" if item["market"] == "spot" else "")
+            for suffix in (".csv.gz", ".csv.sha256"):
+                path = "snapshots/" + symbol + suffix
+                if path not in bundle.namelist():
+                    bundle.write(BASE / path, path)
+        bundle.writestr("validation.json", json.dumps(details, ensure_ascii=False, indent=2, allow_nan=False))
+        bundle.writestr("V6.txt", "核查代码来源后，解压并在此目录执行 python3 validation.py run validation.json\n"
+                        "先重算原报告，再对照分段、跨币种和原文差异。原报告与附加检验分别保留。\n")
+    return output.getvalue()
 
 
 def migrate(root):
@@ -171,3 +206,4 @@ if __name__ == "__main__":
     print("策略", len(data["items"]), "校验异常", len(data["rejected"]))
     for item in data["items"]:
         print(item["rank"] or "—", item["pool"], item["name"], item["checks"]["points"], item["test"]["trades"])
+        print(json.dumps(item["validation"], ensure_ascii=False, allow_nan=False))

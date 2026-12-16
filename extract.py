@@ -12,6 +12,7 @@ MODEL = "gpt-6.3-astra"
 INDICATORS = ["sma_gap", "ema_gap", "return", "rsi", "wilder", "funding", "funding_p95", "breakout", "bb_z", "atr", "volume_breakout", "high_breakout", "utc_hour", "vwap_gap"]
 INDICATORS += ["low_breakout", "dema_gap", "ema_atr", "wilder_min", "wilder_max"]
 PAIRS = {"sma_gap", "ema_gap", "ema_atr", "wilder_min", "wilder_max"}
+INDICATORS += ["rma_gap", "volume_sma_gap", "cmo"]
 OPS = [">", ">=", "<", "<="]
 
 
@@ -106,10 +107,13 @@ proof.blockers 列出仍存在的无法复现的关键缺口，若无填 []。�
 每条 evidence 必须是正文逐字连续短片段（代码也可）。assumptions 写出全部解释或缺失参数。
 按原文用 1h、4h、1d 的收盘信号，下一根开盘成交。周期不明跳过。
 start/end 是作者起止日 YYYY-MM-DD，均含当日。日期不完整跳过。
+如作者给的是全日K线的开盘时间戳范围，1h截至23:00、4h截至20:00、日线截至00:00 UTC 都是该日最后一根K线。明确截短的区间仍跳过。
 但凡起止日非精确原文日历日或明确指定非整天时段，inferred_dates=true 并说明，其他填 false。
 按次使用权益比例 size 0~1。fee_bps 单边合计基点（0.1% 填10，未给跳过）。
 funding 为作者是否纳入资金费，缺失 unknown。claim_pct 为该规则声称的累计净回报百分数，
 +15.84% 填15.84，缺失填-999；claim_trades 为已平仓笔数，缺失填-1；不能拿胜率或基准收益代替。
+仅有 Total Trades 不能认定平仓。若同一列明确列出盈利、亏损笔数且两者之和等于总笔数，
+可作为完成交易的佐证，必须同时引用总笔数、胜负笔数、该策略的净收益。若明确有未平仓混在总数中则拒绝。
 claim_evidence 中用最多4个原文逐字连续短片段引证累计收益和笔数，保留正负号、数字和上下文。都缺填 []。年化、浮盈或仅有金额不能代替累计回报率。
 entry 同时成立，exit 按 exit_mode 组合，hold 为持有K线根数（7天4h为42），0 表示不用。
 可选固定止损 stop_pct 为相对入场价小数（3% 为0.03，无为0）。entry_hours 为允许开仓成交的 UTC 整点列表，不限填 []。1h 策略若明确在资金费结算前一小时交易并在该小时末收盘退出，则 before_funding=true、hold=1、entry_hours=[7,15,23]，可只给 BTC 和 ETH 版本，其他情况 before_funding=false。
@@ -120,6 +124,8 @@ rebound_pct 默认为0。若做多需要先满足setup再从跟踪最低价反�
 exit_bars 默认为1，若要求连续N根满足exit才退出则为N。
 触发上穿、下穿用 cross_up/cross_down，持续条件用 > >= < <=。指标值均用小数，RSI 用0~100。
 sma_gap/ema_gap = 均线(period)/均线(other)-1，收盘价用period=1。
+rma_gap = 收盘价/Wilder 平滑均线(period)-1。volume_sma_gap = 成交量/含当前的成交量SMA(period)-1。
+cmo = 传统滚动 Chande Momentum Oscillator，取值 -100 至 100，非 Wilder 平滑。三者 other=0。
 ema_atr=(收盘价-EMA(period))/Wilder ATR(other)，例如收盘高于EMA200加1倍ATR10填200、10、>、1。
 wilder_min/wilder_max 为含当前在内最近 other 根 Wilder RSI(period) 最小/最大值。
 其余指标 other=0。dema_gap 为收盘价/DEMA(period)-1，low_breakout 为收盘价/此前period根最低价-1。

@@ -7,15 +7,24 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import audit
+import discovery
 import library
 from market import BASE
 
 LOCK = threading.Lock()
 STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "text/css"),
+          "/discover": ("discover.html", "text/html"), "/discover.js": ("discover.js", "text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
           "/research": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/example": ("examples/demo.txt", "text/plain")}
 KEY = library.KEY
+
+
+def launch(limit, models, page):
+    try:
+        discovery.run(limit, models, page)
+    finally:
+        LOCK.release()
 
 
 def status(results):
@@ -59,7 +68,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         if kind == "application/zip":
-            self.send_header("Content-Disposition", f'attachment; filename="review-{self.path.split("/")[1]}.zip"')
+            title = "validation" if self.path.endswith("validation.zip") else "review"
+            self.send_header("Content-Disposition", f'attachment; filename="{title}-{self.path.split("/")[1]}.zip"')
         self.end_headers()
         self.wfile.write(content)
 
@@ -75,11 +85,22 @@ class Handler(BaseHTTPRequestHandler):
             return self.send((BASE/file).read_bytes(), kind)
         if self.path == "/api/library":
             return self.send(json.dumps(library.collect(), ensure_ascii=False, allow_nan=False).encode())
+        if self.path == "/api/discovery":
+            batches = list(discovery.history())
+            return self.send(json.dumps(dict(active=discovery.active(), batches=batches[:20],
+                                             overall=discovery.overview(batches)),
+                                        ensure_ascii=False).encode())
         if self.path == "/history":
             return self.send(json.dumps(list(history())).encode())
-        match = re.fullmatch(f"/({KEY})/(report[.]html|review[.]zip)", self.path)
+        match = re.fullmatch(f"/({KEY})/(report[.]html|review[.]zip|validation[.]zip)", self.path)
         if match:
             file = audit.RUNS / match[1] / match[2]
+            if match[2] == "validation.zip":
+                try:
+                    data = library.complete_bundle(file.parent)
+                except Exception:
+                    return self.send_error(404)
+                return self.send(data,"application/zip")
             if file.is_file():
                 return self.send(file.read_bytes(), "text/html" if file.suffix == ".html" else "application/zip")
         self.send_error(404)
@@ -87,16 +108,25 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.allowed() or self.headers.get("Content-Type") != "application/json":
             return self.send_error(403)
-        if self.path not in ("/demo", "/audit"):
+        if self.path not in ("/demo", "/audit", "/api/discovery"):
             return self.send_error(404)
         size = self.headers.get("Content-Length", "")
         if not size.isdigit() or not 1 <= int(size) <= 400000:
             return self.send_error(413)
         if not LOCK.acquire(blocking=False):
             return self.send(json.dumps({"error": "已有研究运行中"}).encode(), status=409)
+        background = False
         try:
             self.connection.settimeout(15)
             data = json.loads(self.rfile.read(int(size)))
+            if self.path == "/api/discovery" and isinstance(data, dict):
+                args = (data.get("limit",30), data.get("models",5), data.get("page",1))
+                discovery.validate_limits(*args)
+                if discovery.active():
+                    raise ValueError("已有自动发现任务运行中")
+                threading.Thread(target=launch, args=args, daemon=True).start()
+                background = True
+                return self.send(b'{"started":true}', status=202)
             if not isinstance(data, dict) or not isinstance(data.get("article"), str):
                 raise ValueError("文章格式错误")
             options = data.get("options", {})
@@ -112,14 +142,15 @@ class Handler(BaseHTTPRequestHandler):
         except (KeyError, TypeError, ValueError, RuntimeError) as error:
             result, code = {"error": str(error)}, 400
         finally:
-            LOCK.release()
+            if not background:
+                LOCK.release()
         self.send(json.dumps(result).encode(), status=code)
 
 
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18769), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18770), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

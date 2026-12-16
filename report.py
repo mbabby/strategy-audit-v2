@@ -38,6 +38,9 @@ def condition(c):
     n = c["period"]
     names = {"sma_gap": f"SMA({n}) / SMA({c['other']}) − 1",
              "low_breakout": f"收盘价 / 前 {n} 根最低价 − 1",
+             "volume_sma_gap": f"成交量 / 成交量 SMA({n}) − 1",
+             "rma_gap": f"收盘价 / RMA({n}) − 1",
+             "cmo": f"CMO({n})",
              "dema_gap": f"收盘价 / DEMA({n}) − 1",
              "ema_atr": f"(收盘价 − EMA({n})) / ATR({c['other']})",
              "wilder_min": f"最近 {c['other']} 根 Wilder RSI({n}) 最小值",
@@ -209,7 +212,7 @@ def render(meta, plan, summaries, folder):
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>策略复核 · {meta['id']}</title><style>{STYLE}</style>
-    <header>{BRAND}<small>V4　/　严格复核　/　{meta['created'][:10]} UTC</small></header><main>
+    <header>{BRAND}<small>V6　/　严格复核　/　{meta['created'][:10]} UTC</small></header><main>
     <div class="hero"><small>{source}　 /　 {esc(meta['parser'])}　 /　 {warming}</small>
     <h1>{title}</h1><p>{brief}</p></div>{cards}
     <section><h2>文章审阅 · AI 提示</h2>{items(plan['issues'])}</section>

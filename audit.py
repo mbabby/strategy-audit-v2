@@ -162,7 +162,7 @@ def run(text, options=None, *, fresh=False):
     return publish(article, source, extract(article), MODEL, options)
 
 
-def verify(folder):
+def verify(folder, *, compatible=False):
     if (folder/"skip.json").exists():
         raise ValueError("此输入已跳过，没有可复核的研究报告")
     meta = json.loads((folder/"manifest.json").read_text())
@@ -170,8 +170,11 @@ def verify(folder):
         raise ValueError("复核版本或参数不匹配，请使用原复核包")
     if digest(folder) != meta["files"]:
         raise ValueError("报告输入或输出文件发生变化")
-    for name in CODE:
-        if sha((BASE/name).read_bytes()) != meta["code"][name]:
+    # The library can re-evaluate the exact V5 release with the extended engine.
+    # The standalone --verify command still requires a byte-identical code set.
+    legacy = "4ce1a6901088961c368eaf7c1769c49102a63df9359b1b5f2f9382e7cfdf4b74"
+    if not compatible or sha(json.dumps(meta["code"], sort_keys=True).encode()) != legacy:
+        if {name: sha((BASE/name).read_bytes()) for name in CODE} != meta["code"]:
             raise ValueError("代码版本不同，请用原复核包运行")
     plan = validate(json.loads((folder/"plan.json").read_text()), (folder/"article.txt").read_text())
     with tempfile.TemporaryDirectory() as tmp:

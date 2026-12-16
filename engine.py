@@ -87,6 +87,16 @@ def indicator(bars, cond):
         yield from rate_gap(bars, n)
         return
     close = [bar.close for bar in bars]
+    if kind == "rma_gap":
+        for price, mean in zip(close, smooth(close, n, 1/n)):
+            yield round(price/mean - 1, 12) if mean else None
+        return
+    if kind == "volume_sma_gap":
+        volumes = list(accumulate((b.volume for b in bars), initial=0.))
+        for i, bar in enumerate(bars, 1):
+            value = volumes[i] - volumes[i-n] if i >= n else 0
+            yield round(n*bar.volume/value - 1, 12) if value else None
+        return
     if kind in ("wilder_min", "wilder_max"):
         values = indicator(bars, dict(cond, indicator="wilder", other=0))
         yield from rolling_extreme(values, other, kind == "wilder_min")
@@ -163,10 +173,13 @@ def indicator(bars, cond):
             value = round(a/b - 1, 12)
         elif kind == "return" and i >= n:
             value = round(close[i]/close[i-n] - 1, 12)
-        elif kind == "rsi" and i >= n:
+        elif kind in ("rsi", "cmo") and i >= n:
             up = gains[i] - gains[i-n]
             down = up - (close[i] - close[i-n])
-            value = 100*up/(up+down) if up+down > 0 else 50.
+            if kind == "cmo":
+                value = 100*(close[i]-close[i-n])/(up+down) if up+down > 0 else None
+            else:
+                value = 100*up/(up+down) if up+down > 0 else 50.
         elif kind in ("breakout", "high_breakout", "volume_breakout"):
             current = bar.volume if kind == "volume_breakout" else bar.close
             if i >= n and highs[0][1]:

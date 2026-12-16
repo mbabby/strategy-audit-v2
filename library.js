@@ -53,7 +53,7 @@ function render(){
     redraw=null;
     $('empty').innerHTML=!items.length?
       '<h3>还没有通过复核的策略</h3>粘贴策略文章后，研究台会自动复核并归档。离线自检不会入库。<br><a href="/research#seekalgo">载入一篇公开均线文章 →</a>':
-      pool==='quality'&&!q?'<h3>暂无策略通过全部五项检查</h3>至少需要 100 笔留后平仓，还要通过跨期、成本、收益集中度和参数测试。':
+      pool==='quality'&&!q?'<h3>暂无策略通过全部检查</h3>需要通过五项稳健性检查和分段、跨币种检验。<br><a href="/discover">发现新策略 →</a>':
       '<h3>没有匹配的策略</h3>请调整搜索或筛选条件。';
   }
   const different=new Set(visible.map(r=>r.test.start+r.test.end)).size>1;
@@ -72,6 +72,18 @@ function render(){
 
 function detail(r){
   const t=r.test, e=r.evidence;
+  const extra=r.validation;
+  $('outcome').textContent='原文全期 '+pct(r.claimed/100)+'　·　本机全期 '+pct(r.original.total)+'　·　双方平仓 '+r.original.trades+' 笔';
+  $('complete').href='/'+e.run+'/validation.zip';
+  $('conflicts').hidden=!extra.notices.length;
+  $('conflicts').textContent=extra.notices.join('\n');
+  $('testStatus').textContent=extra.errors.length?extra.errors.join(' · '):
+    extra.wins+' / 3 段盈利 · '+(extra.notices.length?'原文有待核对项':extra.passed?'通过附加检验':'未通过附加检验');
+  const metric=(title,v)=>'<div><small>'+escapeHTML(title)+'</small><strong class="'+sign(v.total)+'">'+pct(v.total)+
+    '</strong><span>'+v.trades+' 笔 · 回撤 '+pct(v.drawdown)+'</span></div>';
+  const boundary=ts=>r.interval==='1d'?day(ts):ts.slice(0,16);
+  $('tests').innerHTML=(extra.segments?.results||[]).map(v=>metric(boundary(v.start)+' 至 '+boundary(v.end),v)).join('')+
+    (extra.peer?metric(extra.peer.symbol+' · 同期',extra.peer.results[0]):'');
   $('focusName').textContent=r.name;
   $('links').innerHTML=links(e);
   $('range').textContent=day(t.start)+' — '+day(t.end);
@@ -150,9 +162,10 @@ $('rows').onclick=e=>{
 };
 $('one').onchange=$('sort').onchange=$('search').oninput=()=>chooseFilter(pool);
 $('download').onclick=()=>{
-  const columns=['当前排名','分组','策略','系列 ID','规则 ID','市场','留后起点 UTC','留后终点 UTC','稳健性','平仓笔数','留后收益','最大回撤','剔除最佳后','原文','复核编号','规则序号'];
+  const columns=['当前排名','分组','策略','系列 ID','规则 ID','市场','留后起点 UTC','留后终点 UTC','稳健性','平仓笔数','留后收益','最大回撤','剔除最佳后','原文','复核编号','规则序号','盈利段数','对照标的','换币收益','换币笔数','附加检验'];
   const rows=visible.map((r,i)=>[r.rank===null?'':i+1,pools[r.pool],r.name,r.family,r.id,market(r),r.test.start,r.test.end,r.checks.points,
-    r.test.trades,r.test.total,r.test.drawdown,r.test.ex_best,r.evidence.source,r.evidence.run,r.evidence.number]);
+    r.test.trades,r.test.total,r.test.drawdown,r.test.ex_best,r.evidence.source,r.evidence.run,r.evidence.number,
+    r.validation.wins,r.validation.peer?.symbol,r.validation.peer?.results[0].total,r.validation.peer?.results[0].trades,r.validation.passed]);
   const quote=v=>'"'+(typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'":'')+String(v??'').replaceAll('"','""')+'"';
   const csv=[columns,...rows].map(row=>row.map(quote).join(',')).join('\r\n');
   const link=document.createElement('a');
@@ -167,11 +180,14 @@ async function load(){
     if(!response.ok) throw Error();
     const data=await response.json();
     items=data.items;
+    if(!selected) selected=items.find(r=>r.history.some(e=>e.run===location.hash.slice(1)))?.id;
     $('summary').textContent=new Set(items.map(r=>r.family)).size+' 个策略系列　·　'+items.length+' 组规则　·　'+
       items.filter(r=>r.pool==='quality').length+' 组进入优质池';
     $('errors').hidden=!data.rejected.length;
     $('errors').textContent='以下记录未通过文件或重算校验，已排除　'+data.rejected.map(e=>e.run).join('、');
     render();
+    if(location.hash && items.some(r=>r.history.some(e=>e.run===location.hash.slice(1))))
+      $('focus').scrollIntoView({block:'start'});
   }catch{
     $('summary').textContent='策略库加载失败，请检查本地服务并刷新。';
   }

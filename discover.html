@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自动发现 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/discover.js"></script>
+<style>
+.settings{padding:22px 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.settings>div{flex:1 1 285px}.settings p,.intro p{font-size:13px}
+.settings p{margin-top:5px;color:var(--muted)}
+.settings label{font-size:13px;display:grid;gap:6px}
+.settings input{padding:6px 10px;width:96px}
+.settings button{gap:8px;height:42px}
+#stage{color:var(--green);font-size:13px}
+#progress{height:5px;border-radius:6px;background:var(--line);margin:16px 0;overflow:hidden}
+#progress div{background:#119277;height:100%;transition:width .25s}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(6,1fr);margin-bottom:18px}
+.stat{padding:14px 18px}.stat b{display:block;font-size:25px;letter-spacing:-.5px;margin-top:4px}
+select{max-width:260px}#list a{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+#list a:hover{color:var(--green)}#list small{display:block;overflow-wrap:anywhere}
+.item{display:grid;grid-template-columns:110px 1fr 1.25fr;gap:16px;align-items:center;padding:15px 22px;border-top:1px solid var(--line)}
+.item .badge{justify-self:start}.reason{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.item .reason a{color:var(--green)}.error{color:#af3b23;background:#ffefeb}
+#context{padding:0 21px 15px;color:var(--muted);font-size:13px}
+#filters{display:flex;flex-wrap:wrap;gap:5px}
+#filters button{height:31px;padding:0 10px;border:0;font-size:13px}
+#filters [aria-pressed=true]{background:var(--wash);color:var(--green);font-weight:600}
+#notes{margin-top:16px}.explain{border-top:1px solid var(--line);padding:15px 22px;color:var(--muted)}
+@media(max-width:850px){.stats{grid-template-columns:repeat(3,1fr)}.settings{gap:14px}.settings>div{flex-basis:100%}}
+@media(max-width:600px){.item{grid-template-columns:80px 1fr;gap:9px;padding:14px}.reason{grid-column:2}.stat{padding:10px}.stat b{font-size:21px}.settings{padding:14px;gap:11px}.settings input{width:82px}.settings label{font-size:12px}.stats{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/">策略库</a><a href="/discover" aria-current="page">自动发现</a><a href="/research">文章复核</a></nav>
+<small class="local"><i></i>本地研究台　/　V6</small>
+</div></header>
+<main class="wrap">
+<div class="intro bar"><div><h1>自动发现</h1><p>搜索公开策略文章与 GitHub 项目，按证据完整度安排复核。</p></div>
+<a href="/">查看策略库 →</a></div>
+<form id="settings" class="settings panel">
+<div><h3>新一轮筛选</h3><p>读取公开网页和项目说明，不执行外部代码。模型提取会消耗本机 Codex 额度。启动后可以离开页面，请保持本地服务运行。</p></div>
+<label>读取链接上限<input type="number" id="limit" value="30" min="1" max="200" required></label>
+<label>模型调用上限<input type="number" id="models" value="5" min="0" max="30" required></label>
+<label>GitHub 页码<input type="number" id="page" value="1" min="1" max="20" required></label>
+<button class="primary" id="start" disabled>开始发现 →</button>
+</form>
+<div id="errors" role="alert" hidden></div>
+<div class="bar subhead"><h2>批次结果</h2><span id="stage" role="status"></span><select id="batches" aria-label="选择历史批次" hidden></select></div>
+<div id="progress"><div></div></div>
+<div class="stats" id="stats"></div>
+<section class="panel">
+<div class="bar toolbar"><div id="filters"></div><label class="search"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input type="search" id="query" placeholder="搜索来源、规则或原因" aria-label="搜索来源、规则或原因"></label></div>
+<p id="context"></p><div id="list"></div>
+</section>
+<details id="notes" class="panel"><summary>筛选方法与统计口径</summary>
+<p>读取 GitHub 公开仓库 README 和六个研究站的索引。索引数仅表示主题匹配的链接。已处理的地址和相同正文会去重。已达模型上限的条目留至下批，失败条目排在新链接之后重试。</p>
+<p>先检查交易所、标的、市场、周期、回测区间和交易统计。优先复核能找到平仓、净收益、成本、成交时点等证据的来源。模型额度填 0 只初筛。通过初筛仍可能遇到规则无法表达、引文不足或数据不一致。</p>
+<p>通过复核与优质池按本批不同规则统计，其他数量按链接统计。历史批次保留当时结果。每批通过复核的规则在策略库按最新有效记录合并，分段与换币测试不改变作者回测数字。</p>
+</details>
+<footer>Strategy Audit　·　仅供历史研究　·　未连接交易账户</footer>
+</main>
+</body>
+</html>

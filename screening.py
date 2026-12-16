@@ -44,7 +44,20 @@ def primary_claim(rule):
             "claims", "对照引文未说明收益与交易笔数的含义")
     count = str(rule["claim_trades"])
     normal = re.sub(r"(?<=\d),(?=\d{3}\b)", "", quotes)
-    require(re.search(rf"(?<![\d.,+-]){count}\s*(?:笔|trades?\b|closed\b|round trips?\b)",normal)
+    table_match = False
+    if "total trades" in normal and not re.search(r"closed trades|\d+\s+closed\b|round trips?", normal):
+        # Plain 'Total Trades' can include open trades. Check W/L counts in the
+        # same strategy column, never copy the neighboring benchmark's number.
+        totals = re.search(r"total trades\s*[:|]?\s*(\d+(?:[ \t|]+\d+)*)", normal)
+        profits = re.search(r"total return\s*[:|]?\s*((?:[+-]?\d+(?:\.\d+)?%[ \t|]*)+)", normal)
+        pairs = re.findall(r"(\d+)\s*(?:w|wins?)\s*[/,]\s*(\d+)\s*(?:l|losses)\b", normal)
+        require(totals and profits and pairs, "claims", "总交易数缺少同列净收益与胜负笔数")
+        for n, pct, (wins, losses) in zip(re.findall(r"\d+",totals[1]),
+                re.findall(r"[+-]?\d+(?:\.\d+)?",profits[1]),pairs):
+            if n == count and int(n) == int(wins)+int(losses) and float(pct) == rule["claim_pct"]:
+                table_match = True
+        require(table_match, "claims", "同列胜负笔数之和或收益与声称值不匹配")
+    require(table_match or re.search(rf"(?<![\d.,+-]){count}\s*(?:笔|trades?\b|closed\b|round trips?\b)",normal)
             or re.search(rf"(?:trades?|closed|交易数|平仓笔数|笔数)\s*[:：=]?\s*{count}(?![\d.]|\s*%)",normal),
             "claims","交易笔数缺少可对应的文字或列标题")
     # A matching number alone can also be a win rate, drawdown or annualized return.
