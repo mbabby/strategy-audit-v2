@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="五次大跌后，V17 前五天收益全部落后 V16">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="141" fill="#77e4c2" font-size="17" letter-spacing="2">V17　/　DRAWDOWN RECOVERY</text>
+<g font-size="42" font-weight="700"><text x="46" y="205">少跌了，</text><text x="46" y="266">赶上反弹了吗？</text></g>
+<text x="48" y="330" font-size="20" fill="#cae0eb">十轮回测　·　五次大跌　·　双基金前瞻</text>
+<text x="48" y="371" font-size="17" fill="#8fb4c7">2016 — 2025　 /　仅模拟研究</text>
+<rect x="586" y="42" width="568" height="338" rx="19" fill="#ffffff" opacity=".05"/>
+<text x="620" y="86" font-size="20" font-weight="600">谷底后 5 个交易日的收益差　 V17 − V16</text>
+<g font-size="17" fill="#cce2ed"><text x="622" y="133">2018-02-08</text><rect x="1012.0" y="118" width="20.0" height="16" rx="3" fill="#6eb2cb"/><text x="1056" y="133">-0.42 pp</text>
+<text x="622" y="184">2018-12-24</text><rect x="962.6" y="169" width="69.4" height="16" rx="3" fill="#6eb2cb"/><text x="1056" y="184">-1.48 pp</text>
+<text x="622" y="235">2020-03-23</text><rect x="726.7" y="220" width="305.3" height="16" rx="3" fill="#ffb47c"/><text x="1056" y="235">-6.50 pp</text>
+<text x="622" y="286">2022-10-12</text><rect x="976.8" y="271" width="55.2" height="16" rx="3" fill="#6eb2cb"/><text x="1056" y="286">-1.17 pp</text>
+<text x="622" y="337">2025-04-08</text><rect x="865.1" y="322" width="166.9" height="16" rx="3" fill="#6eb2cb"/><text x="1056" y="337">-3.55 pp</text></g></g></svg>

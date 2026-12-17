@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双基金观察 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/recovery.js"></script>
+<link rel="stylesheet" href="/fund.css"><style>
+.lead{align-items:center}.lead p{margin-top:10px}.lead b{font-variant-numeric:tabular-nums}
+#book{background:#ffffff0f;border-radius:14px;padding:14px 20px}#book .bar{padding:7px 0;border-bottom:1px solid #ffffff22}
+#book .bar:last-child{border:0}.pad h2{font-size:18px}.pad .bar{gap:6px}
+#chart{width:100%;min-width:540px}#event{min-width:540px;width:100%}
+#inspect b{font-size:21px;color:#0c604d}#inspect p{margin-top:13px}
+main tr{cursor:default}main tr.focus{background:#eff9f6} .legend{display:inline-block;margin-right:18px}
+#message{padding:20px}.lead .bar{gap:2px}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/recovery" aria-current="page">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V17</small>
+</div></header>
+<main class="wrap">
+<p role="status" id="message">正在核对两份独立的模拟账本…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>STRATEGY AUDIT　/　17</small><h1>双基金观察</h1></div><span class="hint">前瞻模拟　·　美元净值　·　未接实盘</span></div>
+<section class="lead"><div><span id="window"></span><h2 id="title"></h2><div id="numbers"></div><p id="notice"></p></div><div id="book"></div></section>
+<section class="panel pad">
+<div class="bar"><div><h2>谷底之后，何时恢复仓位？</h2><p>2016–2025 年 SPY 回撤至少 10% 的独立区间，谷底仅用于事后评分。</p></div>
+<select id="days" aria-label="谷底后的交易日数"><option value="5">最初 5 个交易日</option><option value="21">前 21 个交易日</option><option value="63">前 63 个交易日</option></select></div>
+<div class="pair"><div class="overflow"><svg id="event" role="img" aria-label="各次下跌后两只基金的净收益比较" viewBox="0 0 650 220"></svg></div>
+<div id="inspect"><small>REBOUND　/　反弹窗口</small><h2 id="pick"></h2><b id="point"></b><p id="why"></p></div></div></section>
+<section class="panel pad"><div class="bar"><div><h2>历史净值与风险对照</h2><p id="legend"></p></div><select id="period" aria-label="对照区间"><option value="main">十轮 · 2016–2025</option><option value="follow">延伸 · 2026 至 12 月 15 日</option></select></div>
+<div class="overflow"><svg viewBox="0 0 1060 215" id="chart" role="img" aria-label="从净值一开始的月末净值曲线"></svg></div>
+<div class="overflow"><table id="matrix"></table></div><p id="test"></p></section>
+<section class="panel pad" id="mentors"><h2>机构披露研究　/　独立观察</h2><p id="learn"></p><div class="overflow"><table id="profiles"></table></div><p>按申报主体统计，未归因给个人。持仓变化包括价格漂移。披露不完整的报告不参加收益对照。两只基金都不使用这些信号。</p></section>
+<footer id="hash"></footer></div></main></body></html>

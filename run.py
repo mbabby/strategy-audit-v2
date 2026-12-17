@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    sub.add_parser("recovery",help="V17 风险恢复与公开披露研究").add_argument(
+        "task",choices=("run","verify","audit","download","learn","recheck","release","export"))
+    sub.add_parser("challenger",help="V17 独立模拟基金").add_argument(
+        "task",choices=("register","tick","status","audit","race"))
     mandate=sub.add_parser("mandate",help="V16 主动投资判断与七组对照")
     mandate.add_argument("task",choices=("run","verify","audit","sensitivity","stocks"))
     paper=sub.add_parser("paper",help="V16 独立前瞻模拟基金")
@@ -40,6 +44,35 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="recovery":
+        from recovery import study
+        if args.task=="audit":
+            from recovery.contest import audit
+            audit()
+        elif args.task=="release":
+            from recovery.release import run
+            run()
+        elif args.task=="export":
+            from recovery.export import publish
+            publish()
+        elif args.task=="download":
+            from recovery.disclosure_data import manifest
+            print(manifest(True))
+        elif args.task in ("learn","recheck"):
+            from recovery.mentors import run
+            run(args.task=="recheck")
+        else:
+            study.run(args.task=="verify")
+        return
+    if action=="challenger":
+        if args.task=="race":
+            import json
+            from recovery.contest import race
+            print(json.dumps(race()))
+        else:
+            from recovery import paper
+            paper.run(args.task)
+        return
     if action=="mandate":
         if args.task=="stocks":
             from mandate.stocks import run

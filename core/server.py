@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/recovery": ("recovery.html","text/html"),
+          "/recovery.js": ("recovery.js","text/javascript"),
           "/mandate": ("mandate.html","text/html"),
           "/mandate.js": ("mandate.js","text/javascript"),
           "/frontier": ("frontier.html","text/html"),
@@ -112,6 +114,17 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/recovery":
+            from recovery import contest, paper, study
+            try:
+                result=study.snapshot()
+                result["paper"]=paper.summary()
+                result["race"]=contest.race()
+                if result["signature"]==study.snapshot(True)["signature"]:
+                    result["evidence"]=study.read(study.PUBLIC.with_name("v17-evidence.json"))
+                return self.send(json.dumps(result,ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError):
+                return self.send(b'{"error":"invalid recovery archive"}',status=409)
         if self.path == "/api/mandate":
             from mandate import paper, study
             try:
@@ -251,7 +264,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18780), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18781), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:
