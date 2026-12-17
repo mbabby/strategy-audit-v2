@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盈利预测 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<link rel="stylesheet" href="/fund.css">
+<script defer src="/earning.js"></script>
+<style>
+#message{padding:24px}#period button[aria-pressed=true]{background:#103932;color:white}
+#period{display:flex;gap:6px;flex-wrap:wrap}.lead{align-items:center}
+#bars{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+#bars i{height:12px;border-radius:3px;background:#82b9da}#bars b{font-size:16px;text-align:right}
+#bars i:last-of-type{background:#7be5ba}.pad .bar{margin-bottom:12px}
+main tr{cursor:default}main tr:last-child{background:#ecf7f3}
+#timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0 8px}
+#timeline button{height:auto;display:block;padding:9px 1px;font-size:12px}
+#timeline button b{display:block;font-size:14px}
+#timeline [aria-pressed=true]{color:#006448;background:#e0f4eb;border-color:#87bca8}
+#case{max-width:100%}.facts,#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.facts div,#cards article{border-radius:10px;padding:14px 16px;background:#f2f6f7}
+.facts b{display:block;font-size:19px;color:#16445a}.facts span{font-size:12px;color:#536b75}
+#company{margin:12px 0}#reason,#round{padding:12px 15px;background:#edf6f4;color:#154f41;border-radius:8px}
+#cards article{padding:17px}#cards h3{margin:8px 0}#cards a{font-size:12px}
+@media(max-width:850px){.lead{grid-template-columns:1fr;gap:18px}.facts,#cards{grid-template-columns:1fr 1fr}#timeline{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){#cards{grid-template-columns:1fr}.facts b{font-size:15px}.facts div{padding:9px}.lead{padding:20px}.pad{padding:15px}.lead h2{font-size:21px}#period button{padding:0 9px}#bars{gap:10px}}
+#risk{display:grid;gap:18px}#risk b{color:#7be5ba;font-size:20px}#risk i{display:block;height:9px;margin-top:6px;border-radius:6px;background:#7be5ba}#risk div:first-child i{background:#ffc493}#risk div:first-child b{color:#ffc493}
+#lookup input{max-width:150px}#lookup .bar{justify-content:flex-start}#lookup button{background:#103932;color:white}#details{padding:13px 0}#period{margin-left:auto}
+#signals{margin-top:12px}#times{max-width:100%}#cases tr:last-child{background:transparent}#cases td,#cases th{white-space:nowrap}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/earning" aria-current="page">盈利预测</a><a href="/value">企业估值</a><a href="/intelligence">机构研究</a><a href="/recovery">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V20</small>
+</div></header>
+<main class="wrap">
+<p id="message" role="status">核验研究档案…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>STRATEGY AUDIT　/　20</small><h1>企业盈利与投资机会成本</h1></div><span class="hint">历史回测　·　不连接实盘</span></div>
+<section class="lead">
+<div><small id="window">下一财年　/　自由现金流</small><h2>预警能识别现金流恶化吗？</h2>
+<div id="numbers"></div>
+<p>恶化指下一年自由现金流为负，或下降超过 40% 且降幅超过当期资产的 2%。同一份年报仅评估一次。</p></div>
+<div id="risk"></div></section>
+<section class="panel pad">
+<h2>预测与上一年相比</h2><div id="signals" class="facts"></div>
+<p id="prediction"></p>
+<p>报表中的盈利能力与现金流稳定性只能间接反映护城河。误差按当前资产归一，越小越好。预警分数未经概率校准。</p>
+</section>
+<section class="panel pad">
+<div class="bar"><h2>持有多久，结果会变吗？</h2><div id="period" role="group" aria-label="投资周期"></div></div>
+<div class="overflow"><table id="results"></table></div>
+<p>120 个起点的平均累计净收益，未年化。主动比例按起投时买入个股的预算计算，排除 SPY。最差一批指到期收益。全损列假设无法确认的退出全部损失。</p>
+<p id="reason" aria-live="polite"></p>
+<div id="timeline"></div><p id="round"></p>
+<p>规则先看现金流收益率能否达到门槛，剩余资金持有 SPY。过去已到期的批次足够且平均未跑赢 SPY 时，下一轮只持有 SPY。</p>
+</section>
+<section id="lookup" class="panel pad" hidden>
+<div class="bar"><h2>企业历史查询</h2><form id="search" class="bar">
+<input required id="ticker" aria-label="历史股票代码" maxlength="20" value="AAPL">
+<input type="date" required id="asof" aria-label="查询截止日" min="2013-11-29" max="2023-10-31" value="2023-10-31">
+<button type="submit">查看当时判断</button></form></div>
+<h3 id="company" aria-live="polite"></h3><div class="facts" id="details"></div><p id="evidence"></p>
+</section>
+<section class="panel pad"><h2>失败与退市案例</h2><p id="caption"></p>
+<div class="overflow"><table id="cases"></table></div>
+<p>检查日为所列事件的 180 天前，有些检查日已在危机之后。破产、停牌、退市通知和旧股注销是不同事件。同行为同一行业内资产规模最接近的至多五家企业。</p></section>
+<footer id="hash" class="hint"></footer></div></main></body></html>

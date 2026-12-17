@@ -1,0 +1,106 @@
+[
+  {
+    "ticker": "ADT-201604",
+    "date": "2016-05-02",
+    "cash": 42,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/1546640/000119312516582209/d177489d8k.htm"
+  },
+  {
+    "ticker": "NLSN",
+    "date": "2022-10-11",
+    "cash": 28,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/1492633/000119312522260583/d407513d8k.htm"
+  },
+  {
+    "ticker": "CSRA-201804",
+    "date": "2018-04-03",
+    "cash": 41.25,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/40533/000119312518106365/d512528d8k.htm"
+  },
+  {
+    "ticker": "JOY-201704",
+    "date": "2017-04-05",
+    "cash": 28.3,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/801898/000114420417019159/v463567_8k.htm"
+  },
+  {
+    "ticker": "CVC-201606",
+    "date": "2016-06-21",
+    "cash": 34.9,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/1053112/000094787116001286/ss1506472_8k.htm"
+  },
+  {
+    "ticker": "EVHC-201810",
+    "date": "2018-10-11",
+    "cash": 46,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/1678531/000119312518297466/d637722d8k.htm"
+  },
+  {
+    "ticker": "SEE",
+    "date": "2026-04-09",
+    "cash": 42.15,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666126000345/ruleprovisionnotice.htm"
+  },
+  {
+    "ticker": "ESRX-201812",
+    "date": "2018-12-20",
+    "cash": 48.75,
+    "stock": "CI",
+    "ratio": 0.2434,
+    "source": "https://www.sec.gov/Archives/edgar/data/1532063/000114036118045477/form8k.htm"
+  },
+  {
+    "ticker": "SNDK-201605",
+    "date": "2016-05-12",
+    "cash": 67.5,
+    "stock": "WDC",
+    "ratio": 0.2387,
+    "source": "https://www.sec.gov/Archives/edgar/data/106040/000119312516588382/d154176d8k.htm"
+  },
+  {
+    "ticker": "WRK",
+    "date": "2024-07-05",
+    "cash": 5,
+    "stock": "SW",
+    "ratio": 1,
+    "source": "https://www.sec.gov/Archives/edgar/data/2005951/000110465924099502/tm2423860d1_ex99-9.htm"
+  },
+  {
+    "ticker": "MRO",
+    "date": "2024-11-22",
+    "cash": 0,
+    "stock": "COP",
+    "ratio": 0.255,
+    "source": "https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F101778%2F000110465924122113%2Ftm2428994d1_8k.htm"
+  },
+  {
+    "ticker": "AGN",
+    "date": "2020-05-08",
+    "cash": 120.3,
+    "stock": "ABBV",
+    "ratio": 0.866,
+    "source": "https://www.sec.gov/Archives/edgar/data/1578845/000119312520137717/d927229d8k.htm"
+  },
+  {
+    "ticker": "IPG",
+    "date": "2025-11-26",
+    "cash": 0,
+    "stock": "OMC",
+    "ratio": 0.344,
+    "source": "https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm"
+  }
+]

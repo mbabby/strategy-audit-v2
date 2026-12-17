@@ -1,8 +1,24 @@
-<p><img src="assets/v19.svg" width="100%" alt="V19 企业估值，36 个月自适应组平均累计 32.65%，同期 SPY 为 47.78%"></p>
+<p><img src="assets/v20.svg" width="100%" alt="V20 企业盈利预测，36 个月自适应组平均累计 42.38%，同期 SPY 为 47.78%"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v19.0.0"><b>V19.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v20.0.0"><b>V20.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## 能提前识别现金流恶化，就能跑赢指数吗？
+
+**十轮实验中，四个期限都没有通过检验。** 用历史年报训练下一财年现金流和恶化风险模型。预警组的现金流恶化比例为 40.92%，未预警组为 12.54%。但在最新自由现金流收益率至少 8% 的便宜股中，两组分别是 22.62% 和 22.98%。模型对这类价值陷阱的辨别能力仍然不足。
+
+| 组合 | 1 个月 | 3 个月 | 12 个月 | 36 个月 |
+|---|---:|---:|---:|---:|
+| SPY | 0.83% | 2.91% | 13.25% | 47.78% |
+| V19 质量与估值排序 | 0.99% | 3.37% | 14.53% | 47.43% |
+| V20 预测现金流排序 | 0.86% | 2.80% | 10.93% | 31.60% |
+| V20 护城河与风险筛选 | 0.85% | 2.74% | 12.23% | 36.68% |
+| V20 自适应配置 | 1.00% | 2.96% | 13.23% | 42.38% |
+
+每组 120 批平均累计净收益，未年化，持有期重叠。可用股票月占比从 26.0% 增至 57.4%。三年期后六轮全部持有指数。对无法确认的退出做全损处理后，三年期自适应组降至 39.96%。
+
+[方法和全部对照](docs/v20.md) · [现金流预测核对](docs/v20-forecast-test.csv) · [退市与失败案例](docs/v20-cases.csv) · [十轮决策](docs/v20-rounds.csv) · [事后诊断](docs/v20-diagnostics.csv)
 
 ## 等到足够便宜，值得吗？
 
@@ -151,15 +167,17 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v19.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v20.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
-python3 run.py value audit
+python3 run.py earning audit
 python3 run.py serve --offline --open
 ```
 
-打开[企业估值](http://127.0.0.1:18783/value)、[机构研究](http://127.0.0.1:18783/intelligence)或[基准前沿](http://127.0.0.1:18783/frontier)查看已发布的匿名实验快照。生成本机实验后优先展示本机结果。
+打开[企业盈利预测](http://127.0.0.1:18784/earning)、[企业估值](http://127.0.0.1:18784/value)、[机构研究](http://127.0.0.1:18784/intelligence)或[基准前沿](http://127.0.0.1:18784/frontier)查看已发布的匿名实验快照。生成本机实验后优先展示本机结果。
+
+[V20 企业历史查询与复算](docs/v20.md#replay)
 
 [V19 估值查询与完整复算](docs/v19.md#replay)
 
@@ -210,7 +228,7 @@ python3 run.py fund verify
 python3 tests/replay_portfolio.py
 ```
 
-启动研究台后打开[本机组合研究](http://127.0.0.1:18783/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+启动研究台后打开[本机组合研究](http://127.0.0.1:18784/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
 
 </details>
 
@@ -226,7 +244,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18783/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18784/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -243,7 +261,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18783/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18784/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
@@ -269,6 +287,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 盈利预测 | [双目标回归](earning/model.py) · [机会成本](earning/policy.py) · [风险验证](earning/validation.py) · [十轮检验](earning/study.py) |
 | 企业估值 | [认知库](value/library.py) · [现金流折现](value/engine.py) · [等待与成交](value/portfolio.py) · [跨周期对照](value/study.py) |
 | 机构研究 | [长期行为库](intelligence/database.py) · [因子面板](intelligence/panel.py) · [假设生成](intelligence/learn.py) · [六组实验](intelligence/study.py) |
 | 风险恢复 | [风险规则](recovery/risk.py) · [九组对照](recovery/study.py) · [双基金比较](recovery/contest.py) · [机构研究](recovery/mentors.py) |

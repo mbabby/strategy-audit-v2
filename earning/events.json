@@ -1,0 +1,137 @@
+[
+  {
+    "ticker": "BBBY-202305",
+    "cik": 886158,
+    "event": "2023-05-03",
+    "kind": "Nasdaq suspension",
+    "source": "https://www.sec.gov/Archives/edgar/data/1354457/000135445723000478/bbbydelistreason.txt",
+    "cancel": "2023-09-29",
+    "terms": "https://www.sec.gov/Archives/edgar/data/886158/000119312523247428/d579010d8k.htm"
+  },
+  {
+    "ticker": "JCP",
+    "cik": 1166126,
+    "event": "2020-05-15",
+    "kind": "Chapter 11 / NYSE Form 25",
+    "source": "https://www.sec.gov/Archives/edgar/data/1166126/000116612620000074/jcpenney8-k7312020.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "SHLD-201810",
+    "cik": 1310067,
+    "event": "2018-10-15",
+    "kind": "Chapter 11 / Nasdaq notice",
+    "source": "https://www.sec.gov/Archives/edgar/data/1310067/000119312518299298/d622556d8k.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "ENDP",
+    "cik": 1593034,
+    "event": "2022-08-16",
+    "kind": "Chapter 11 / Nasdaq suspension",
+    "source": "https://www.sec.gov/Archives/edgar/data/1593034/000159303423000007/endp-20221231.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "FTR",
+    "cik": 20520,
+    "event": "2020-04-14",
+    "kind": "Chapter 11",
+    "source": "https://www.sec.gov/Archives/edgar/data/20520/000114036121015250/brhc10023633_1512b.htm",
+    "cancel": "2021-04-30",
+    "terms": "https://www.sec.gov/Archives/edgar/data/20520/000114036121015250/brhc10023633_1512b.htm"
+  },
+  {
+    "ticker": "BTUUQ-201704",
+    "cik": 1064728,
+    "event": "2017-04-03",
+    "kind": "old common cancelled",
+    "source": "https://www.sec.gov/Archives/edgar/data/1064728/000106472817000036/march2017exhibit991.htm",
+    "cancel": "2017-04-03",
+    "terms": "https://www.sec.gov/Archives/edgar/data/1064728/000106472817000086/a424b3prospectussupplemend.htm"
+  },
+  {
+    "ticker": "MNK",
+    "cik": 1567892,
+    "event": "2022-06-16",
+    "kind": "old common cancelled",
+    "source": "https://www.sec.gov/Archives/edgar/data/1567892/000089924322023449/doc4.xml",
+    "cancel": "2022-06-16",
+    "terms": "https://www.sec.gov/Archives/edgar/data/1567892/000089924322023449/doc4.xml"
+  },
+  {
+    "ticker": "CHK",
+    "cik": 895126,
+    "event": "2020-06-28",
+    "kind": "NYSE delisting notice",
+    "source": "https://www.sec.gov/Archives/edgar/data/895126/000089512620000131/a8-k2020x06x298xkreini.htm",
+    "cancel": "2021-02-09",
+    "terms": "https://www.sec.gov/Archives/edgar/data/1141203/000110465921068268/tm2116312-1_s3.htm"
+  },
+  {
+    "ticker": "WFT",
+    "cik": 1603923,
+    "event": "2019-12-13",
+    "kind": "reorganization / warrants",
+    "source": "https://www.sec.gov/Archives/edgar/data/1603923/000160392320000017/wft201910-k12x31x2019r.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "DNR",
+    "cik": 945764,
+    "event": "2020-09-18",
+    "kind": "reorganization / exchange",
+    "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576420000191/den-20201203.pdf#page=2",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "TUP",
+    "cik": 1008654,
+    "event": "2024-09-18",
+    "kind": "NYSE determination",
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666124000918/ruleprovisionnotice.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "RAD",
+    "cik": 84129,
+    "event": "2023-10-16",
+    "kind": "NYSE determination",
+    "source": "https://www.sec.gov/Archives/edgar/data/84129/000114331323000135/ruleprovisionnotice.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "ANRZQ-201607",
+    "cik": 1301063,
+    "event": "2015-08-03",
+    "kind": "Chapter 11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1301063/000130106315000052/anr8-k08x03x2015.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "SUNEQ-201712",
+    "cik": 945436,
+    "event": "2016-04-21",
+    "kind": "NYSE suspension",
+    "source": "https://www.sec.gov/Archives/edgar/data/945436/000094543616000382/sunedison-1231201511xk.htm",
+    "cancel": null,
+    "terms": null
+  },
+  {
+    "ticker": "SIVB",
+    "cik": 719739,
+    "event": "2023-03-17",
+    "kind": "Chapter 11 / Nasdaq notice",
+    "source": "https://www.sec.gov/Archives/edgar/data/719739/000119312523073665/d485308d8k.htm",
+    "cancel": null,
+    "terms": null
+  }
+]
