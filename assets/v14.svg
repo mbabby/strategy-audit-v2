@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="组合研究 V14，2016 至 2025 年，SPY 年化 14.94%，最大回撤 33.70%。AI 组合管理年化 6.88%，最大回撤 16.70%。">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="144" font-size="17" font-weight="700" fill="#75e6c0" letter-spacing="2">V14　/　PORTFOLIO LAB</text>
+<g font-size="41" font-weight="700"><text x="46" y="209">AI 降低回撤，</text><text x="46" y="270">靠选行业还是降仓位？</text></g>
+<text x="48" y="351" fill="#bfcee0" font-size="19">5 组对照　·　10 轮滚动　·　300 个提案</text>
+<path d="M543 46V376" stroke="#436075"/>
+<text x="586" y="46" font-size="17" font-weight="600">年化净复合收益 ↑</text><text x="1144" y="46" font-size="16" text-anchor="end" fill="#c6d7e6">2016 – 2025</text>
+<path d="M620 72H1140 M620 136H1140 M620 200H1140 M620 264H1140 M620 328H1140 M620 72V328 M742 72V328 M864 72V328 M986 72V328 M1108 72V328" stroke="#355167" fill="none"/>
+<g font-size="13" fill="#b8cbdc" text-anchor="end"><text x="609" y="77">16%</text><text x="609" y="141">12%</text><text x="609" y="205">8%</text><text x="609" y="269">4%</text><text x="609" y="333">0%</text></g>
+<g font-size="13" fill="#b8cbdc" text-anchor="middle"><text x="620" y="348">0%</text><text x="742" y="348">10%</text><text x="864" y="348">20%</text><text x="986" y="348">30%</text><text x="1108" y="348">40%</text></g>
+<polyline points="620,292 641,281 664,271 686,260 708,250 730,239 751,229 773,219 794,208 815,198 835,188 856,178 876,168 896,158 916,148 936,138 955,128 975,118 994,108 1012,99 1031,89" stroke="#a8c2d7" stroke-dasharray="6 4" stroke-width="2.5" fill="none"/>
+<g font-size="16" font-weight="600">
+<circle cx="1031" cy="89" r="6" fill="#fff"/><text x="1046" y="95">A　SPY</text>
+<circle cx="1025" cy="133" r="6" fill="#ffc580"/><text x="1012" y="138" text-anchor="end" fill="#ffc580">B　固定动量</text>
+<circle cx="1098" cy="185" r="6" fill="#7cb9ff"/><text x="1109" y="210" text-anchor="end" fill="#7cb9ff">C　无记忆</text>
+<circle cx="1072" cy="165" r="6" fill="#c5a3ff"/><text x="1058" y="170" text-anchor="end" fill="#c5a3ff">D　有记忆</text>
+<circle cx="824" cy="218" r="8" fill="#51e7bc"/><text x="841" y="224" fill="#51e7bc">E　AI 组合管理</text></g>
+<line x1="612" x2="652" y1="382" y2="382" stroke="#a8c2d7" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="664" y="387" fill="#c6d7e6" font-size="15">SPY 与现金的固定比例组合</text><text x="1140" y="387" text-anchor="end" fill="#c6d7e6" font-size="15">最大回撤 →</text></g></svg>

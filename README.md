@@ -1,8 +1,27 @@
-<p><img src="assets/v13.svg" width="100%" alt="V13 失败反馈实验。学习组每月多于对照组 13.07 基点，落后固定原始因子 5.59 基点。"></p>
+<p><img src="assets/v14.svg" width="100%" alt="Strategy Audit V14。五组组合对照，观察年化净收益、最大回撤和尾部损失。"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v13.0.0"><b>V13.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v14.0.0"><b>V14.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## AI 降低回撤，靠选行业还是降仓位？
+
+连续十轮，每轮先看过去四年，再持有下一年选定的策略。三个 AI 组共提交 300 个提案，按执行规则去重后为 128 种。标普 500 ETF 持有和固定动量作为两个对照。
+
+| 2016–2025 年 | 年化净复合收益 | 最大回撤 | 日尾部损失 | 平均股票仓位 |
+|---|---:|---:|---:|---:|
+| A　持有 SPY | 14.94% | 33.70% | 2.76% | 100% |
+| B　固定动量 | 12.17% | 33.21% | 2.73% | 100% |
+| C　AI 无记忆 | 8.96% | 39.19% | 2.67% | 100% |
+| D　AI 有记忆 | 10.17% | 37.04% | 2.59% | 100% |
+| E　AI 组合管理 | 6.88% | 16.70% | 1.48% | 65.94% |
+| 辅助对照　SPY 跟随 E 的目标仓位 | 9.58% | 17.05% | 1.61% | 65.98% |
+
+**减少股票仓位就能复现大部分回撤改善。** 同样的仓位决策投向 SPY，年化净收益高 2.70 个百分点，最大回撤仅多 0.35 个百分点。2026 年至 12 月 15 日的封存复测中，E 组累计收益 4.15%，同仓位 SPY 为 2.26%。短期结果方向发生变化，仍需前瞻检验。
+
+[方法与限制](docs/v14.md) · [评价指标](docs/v14-metrics.csv) · [逐年收益](docs/v14-annual.csv) · [月度对照](docs/v14-monthly.csv) · [匿名候选](docs/v14-candidates.csv) · [固定仓位测试](docs/v14-passive.csv)
+
+<details><summary>前几版的实验结论</summary>
 
 ## 把失败记录交给 AI，下一轮会更好吗？
 
@@ -47,17 +66,35 @@
 - **核心池**　27 个标的另核对最近 20 日收盘价。股票和 ETF 对照 Nasdaq 或新浪，现货对照 OKX。日更失败保留上一份通过的快照。其余标的只有一个日线来源。
 - **前瞻观察**　登记后只追加新交易日，固定信号、成本和观察起点。历史记录不能回填为模拟业绩。
 
+</details>
+
 <h2 id="start">快速开始</h2>
 
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v13.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v14.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
 python3 run.py serve --open
 ```
+
+<details open><summary><b>运行 V14 组合实验</b></summary>
+
+Python 3.9 至 3.13、curl 和可用网络。本机需要已登录的 Codex CLI 和模型额度。首次建库下载公开行情和利率。首次搜索共发起 30 次请求。运行时只向模型提供研究规则及允许的历史汇总。
+
+```sh
+python3 -m pip install --target core/data/pydeps duckdb==1.3.2
+python3 run.py fund build
+python3 run.py fund run
+python3 run.py fund verify
+python3 tests/replay_portfolio.py
+```
+
+启动研究台后打开[本机组合研究](http://127.0.0.1:18778/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+
+</details>
 
 <details><summary><b>运行 V13 失败反馈实验</b></summary>
 
@@ -71,7 +108,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18777/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18778/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -88,7 +125,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18777/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18778/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
@@ -114,6 +151,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 组合研究 | [报价](portfolio/data.py) · [净值账本](portfolio/engine.py) · [AI 提案](portfolio/search.py) · [前沿与选择](portfolio/study.py) · [报告](portfolio/report.py) |
 | 因子进化 | [历史财报](evolution/financials.py) · [交易与退市](evolution/panel.py) · [模型反馈](evolution/learning.py) · [配对检验](evolution/evaluate.py) |
 | 因子研究 | [历史成分](factors/data.py) · [申报日期](factors/filings.py) · [因子提案](factors/ideas.py) · [组合检验](factors/evaluate.py) |
 | 维护行情 | [下载](foundation/ingest.py) · [核对](foundation/evidence.py) · [监控](foundation/monitor.py) |

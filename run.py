@@ -23,6 +23,8 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    fund=sub.add_parser("fund",help="V14 组合前沿与五组逐年实验")
+    fund.add_argument("task",choices=("build","run","report","verify"))
     evolve=sub.add_parser("evolve",help="V13 历史成分与失败反馈对照")
     evolve.add_argument("task",choices=("build","run","verify"))
     factors=sub.add_parser("factors",help="V12 历史成分、财报与 AI 因子")
@@ -32,6 +34,12 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="fund":
+        from portfolio import report, diagnostics
+        report.run(args.task)
+        if args.task!="build":
+            diagnostics.compare()
+        return
     if action=="evolve":
         from evolution.study import run
         run(args.task)

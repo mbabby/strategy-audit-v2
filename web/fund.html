@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>组合研究 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/fund.js"></script>
+<link rel="stylesheet" href="/fund.css"></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/fund" aria-current="page">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V14</small>
+</div></header>
+<main class="wrap">
+<p id="status" role="status">正在核对组合档案…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>PORTFOLIO LAB　/　14</small>
+<h1>组合研究</h1></div>
+<select id="sample" aria-label="选择研究样本">
+<option value="main">主样本 · 2016–2025</option><option value="main_final">主样本 · 2026 封存复测</option>
+<option value="transfer">替代 ETF · 2016–2025</option><option value="transfer_final">替代 ETF · 2026 封存复测</option></select></div>
+<section class="lead"><div><span id="window"></span><h2 id="title"></h2>
+<div id="numbers"></div><p id="summary"></p></div>
+<div><div class="bar"><strong>每投入 1 元的月末净值</strong><span id="range"></span></div>
+<svg id="navs" viewBox="0 0 560 174" role="img" aria-label="五组月末净值曲线"></svg><div id="keys"></div></div></section>
+<section class="panel">
+<div class="pad bar"><div><h2>五组对照</h2><p>选择一行查看持仓、成本和恢复时间。回撤及尾部损失按日计算。</p></div>
+<button type="button" id="more" aria-pressed="false">显示辅助对照</button></div>
+<div class="overflow"><table id="matrix"><thead><tr><th>方案</th><th>累计净收益</th><th>年化复合</th><th>最大回撤</th><th>尾部损失</th><th>夏普</th><th>平均仓位</th><th>双倍成本年化</th></tr></thead><tbody></tbody></table></div>
+<div class="pad" id="detail" aria-live="polite"></div></section>
+<section id="passive" class="panel pad" hidden>
+<div class="bar"><h2>只调股票仓位，会比 E 组好吗？</h2><label>SPY 比例　<input id="ratio" type="range" min="0" max="100" step="5" value="45">　<output id="ratioValue"></output></label></div>
+<p>事后敏感性分析，每月按固定比例持有 SPY，余额按现金计算。拖动查看相同费用下的差异。</p>
+<div class="overflow"><table id="passiveTable"></table></div><p id="passiveText"></p></section>
+<section class="panel pad">
+<div class="bar"><div><h2>收益风险前沿</h2><p>同一批 300 个名额在主样本 2026 年区间的事后复测，不参与选优。此图独立于上方样本切换。</p></div>
+<div class="controls"><select id="group" aria-label="图中分组"><option value="">全部 AI 组</option><option value="C">C · 无记忆</option><option value="D">D · 有记忆</option><option value="E">E · 组合管理</option></select>
+<select id="vintage" aria-label="候选年份"><option value="">全部轮次</option></select></div></div>
+<div class="pair"><div><svg id="map" viewBox="0 0 730 325" role="img" aria-label="收益、回撤与尾部损失散点图"></svg><p class="hint">轮廓圈标记全样本三维前沿。横轴为最大回撤，纵轴为区间净收益，点越大表示最差 5% 交易日的平均损失越大。</p></div>
+<div id="inspect"><small id="count"></small><select id="pick" aria-label="选择候选"></select><div id="point" aria-live="polite"></div></div></div>
+</section>
+<div class="pair bottom">
+<section class="panel pad"><h2>逐年净收益</h2><div class="overflow"><table id="years"></table></div></section>
+<section class="panel pad"><h2>市场环境</h2><p>按 SPY 当月净收益分组，±2% 内为震荡。表中为月均收益，分组仅用于事后分析。</p><div class="overflow"><table id="regimes"></table></div><p id="uncertainty"></p></section>
+</div>
+<footer id="proof"></footer></div></main></body></html>
