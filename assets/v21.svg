@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V21 财报深读，36 个月平均累计净收益为 48.15%，SPY 为 47.78%">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="132" fill="#88e9cd" font-size="17" letter-spacing="3">V21　 /　 FILING RESEARCH</text>
+<text x="45" y="204" font-size="48" font-weight="700">读完财报，</text>
+<text x="45" y="263" font-size="48" font-weight="700">能比简单模型强吗？</text>
+<text x="48" y="330" font-size="20" fill="#c2d5e7">10 组对照　 /　 4 个周期　 /　 10 轮</text>
+<text x="48" y="371" font-size="16" fill="#97b1ca">2013.12 — 2026.11　 ·　 历史研究</text>
+<rect x="550" y="42" width="605" height="340" rx="18" fill="#0b1c30" opacity=".8"/>
+<text x="582" y="87" font-size="20" font-weight="600">36 个月　·　平均累计净收益</text>
+<text x="1125" y="87" text-anchor="end" fill="#a9bfd1" font-size="16">120 个起点</text>
+<g transform="translate(582 145)"><text font-size="18">SPY</text><rect x="150" y="-16" width="286.68" height="18" rx="4" fill="#85b8dc"/><text x="543" font-size="20" font-weight="600" text-anchor="end">47.78%</text></g>
+<g transform="translate(582 199)"><text font-size="18">V19 质量估值</text><rect x="150" y="-16" width="284.58" height="18" rx="4" fill="#85b8dc"/><text x="543" font-size="20" font-weight="600" text-anchor="end">47.43%</text></g>
+<g transform="translate(582 253)"><text font-size="18">V21 财报深读</text><rect x="150" y="-16" width="288.90" height="18" rx="4" fill="#78ebc6"/><text x="543" font-size="20" font-weight="600" text-anchor="end">48.15%</text></g>
+<g transform="translate(582 307)"><text font-size="18">错位对照</text><rect x="150" y="-16" width="283.74" height="18" rx="4" fill="#85b8dc"/><text x="543" font-size="20" font-weight="600" text-anchor="end">47.29%</text></g>
+<text x="582" y="352" font-size="16" fill="#a9bfd1">已扣双边费用　 ·　 持有期重叠　 ·　 未年化</text>
+</g></svg>

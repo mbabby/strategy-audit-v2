@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深度研究 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<link rel="stylesheet" href="/fund.css">
+<script defer src="/reading.js"></script>
+<style>
+#message{padding:24px}#period button[aria-pressed=true]{background:#103932;color:white}
+#period{display:flex;gap:6px;flex-wrap:wrap}.lead{align-items:center}
+#bars{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+#bars i{height:12px;border-radius:3px;background:#82b9da}#bars b{font-size:16px;text-align:right}
+#bars i:last-of-type{background:#7be5ba}.pad .bar{margin-bottom:12px}
+main tr{cursor:default}main tr:last-child{background:#ecf7f3}
+#timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0 8px}
+#timeline button{height:auto;display:block;padding:9px 1px;font-size:12px}
+#timeline button b{display:block;font-size:14px}
+#timeline [aria-pressed=true]{color:#006448;background:#e0f4eb;border-color:#87bca8}
+#case{max-width:100%}.facts,#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.facts div,#cards article{border-radius:10px;padding:14px 16px;background:#f2f6f7}
+.facts b{display:block;font-size:19px;color:#16445a}.facts span{font-size:12px;color:#536b75}
+#company{margin:12px 0}#reason,#round{padding:12px 15px;background:#edf6f4;color:#154f41;border-radius:8px}
+#cards article{padding:17px}#cards h3{margin:8px 0}#cards a{font-size:12px}
+@media(max-width:850px){.lead{grid-template-columns:1fr;gap:18px}.facts,#cards{grid-template-columns:1fr 1fr}#timeline{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){#cards{grid-template-columns:1fr}.facts b{font-size:15px}.facts div{padding:9px}.lead{padding:20px}.pad{padding:15px}.lead h2{font-size:21px}#period button{padding:0 9px}#bars{gap:10px}}
+#risk{display:grid;gap:18px}#risk b{color:#7be5ba;font-size:20px}#risk i{display:block;height:9px;margin-top:6px;border-radius:6px;background:#7be5ba}#risk div:first-child i{background:#ffc493}#risk div:first-child b{color:#ffc493}
+#lookup input{max-width:150px}#lookup .bar{justify-content:flex-start}#lookup button{background:#103932;color:white}#details{padding:13px 0}#period{margin-left:auto}
+#signals{margin-top:12px}#times{max-width:100%}#cases tr:last-child{background:transparent}#cases td,#cases th{white-space:nowrap}
+#debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+#debate article{background:#ecf7f4;border-radius:12px;padding:15px;min-width:0}#debate article+article{background:#fcf1e7}
+#debate p,#extract{overflow-wrap:anywhere}#debate article p:last-child{max-height:140px;overflow:auto}
+#case{max-width:100%}#peers tr:last-child{background:none}#barplot{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}#barplot i{height:13px;border-radius:3px;background:#86bad8}#barplot i:last-of-type{background:#80e7c8}
+#barplot b{font-size:17px}#claim{font-size:18px}#caseBox .bar{margin-bottom:12px}
+#lookup{margin:15px 0 4px}#extract{white-space:pre-wrap}summary{cursor:pointer;color:#006553}
+@media(max-width:640px){#debate{grid-template-columns:1fr}#barplot{gap:7px}.lead{padding:15px}.lead h2{font-size:21px}}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/reading" aria-current="page">深度研究</a><a href="/earning">盈利预测</a><a href="/value">企业估值</a><a href="/intelligence">机构研究</a><a href="/recovery">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V21</small>
+</div></header>
+<main class="wrap">
+<p id="message" role="status">正在核验研究记录…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>STRATEGY AUDIT　/　21</small><h1>财报深读与投资反证</h1></div>
+<div id="period" role="group" aria-label="持有周期"></div></div>
+<section class="lead">
+<div><small id="window"></small><h2 id="headline"></h2><div id="numbers"></div>
+<p>固定 V19 每月选出的 20 只股票，仅调整各自权重。120 批平均累计净收益，持有期重叠，未年化。</p></div>
+<div id="barplot"></div></section>
+<section class="panel pad" id="caseBox">
+<div class="bar"><h2>研究档案</h2><select id="case" aria-label="查看案例"></select></div>
+<div hidden id="lookup"><form class="bar" id="form"><input id="ticker" required aria-label="历史股票代码" value="WDC" maxlength="20">
+<input id="date" required type="date" aria-label="截止日" value="2015-11-30" min="2013-11-29" max="2023-10-31">
+<button type="submit">查阅原文证据</button></form></div>
+<p id="notice" role="status"></p><h3 id="claim"></h3><p id="origin"></p>
+<div id="debate"><article id="for"></article><article id="against"></article></div>
+<p id="reason"></p><p id="changes"></p><p id="rival"></p>
+<details id="extra" hidden><summary>查看竞争段落与技术替代线索</summary><p id="extract"></p></details>
+<h3>同行对照</h3><div class="overflow"><table id="peers"></table></div>
+<p>按历史行业和业务词相似度选择同行，可能与实际竞争者不同。竞争段落中的名称匹配也需要核读原文。所有判断只反映当时信息。</p>
+</section>
+<section class="panel pad"><h2>逐步增加研究信息</h2>
+<div class="overflow"><table id="results"></table></div>
+<p>每个研究组在上一组基础上增加一项信息。错位组将最终权重在有文本的公司间轮换。全损列把无法确认的退出按零回收处理。最差一批为到期收益。</p>
+<p id="interval"></p><div id="timeline"></div><p id="round"></p>
+</section>
+<section class="panel pad"><h2>预测能经受反证吗？</h2><div class="facts" id="signals"></div>
+<p id="validation"></p><p id="sources"></p></section>
+<footer id="hash" class="hint"></footer>
+</div></main></body></html>

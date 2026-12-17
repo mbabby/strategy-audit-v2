@@ -1,0 +1,17 @@
+{
+  "train-00000-of-00003.parquet": {
+    "sha": "843ca246c7a3d0a6c31a0be6799d11fd0f6030bc8dfc2077cc9b1bcd643993a2",
+    "size": 173831097,
+    "url": "https://huggingface.co/datasets/hfmlsoc/sp500_dataset_sec_10q/resolve/81dd97326828395f9f9ceeacca779cb07b74ce51/data/train-00000-of-00003.parquet"
+  },
+  "train-00001-of-00003.parquet": {
+    "sha": "7b35ab3bca521f662839d2dfd44fd20ea01f5e60e6c96201d62f2dd0bdac64d3",
+    "size": 159813076,
+    "url": "https://huggingface.co/datasets/hfmlsoc/sp500_dataset_sec_10q/resolve/81dd97326828395f9f9ceeacca779cb07b74ce51/data/train-00001-of-00003.parquet"
+  },
+  "train-00002-of-00003.parquet": {
+    "sha": "1f6c284ca5cae6c2782dc472e79ed42f66365cf75b0b3f84450a43fd0342981a",
+    "size": 153896530,
+    "url": "https://huggingface.co/datasets/hfmlsoc/sp500_dataset_sec_10q/resolve/81dd97326828395f9f9ceeacca779cb07b74ce51/data/train-00002-of-00003.parquet"
+  }
+}

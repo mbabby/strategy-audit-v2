@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/reading": ("reading.html","text/html"),
+          "/reading.js": ("reading.js","text/javascript"),
           "/earning": ("earning.html","text/html"),
           "/earning.js": ("earning.js","text/javascript"),
           "/value": ("value.html","text/html"),
@@ -120,6 +122,19 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/reading":
+            from reading.report import snapshot
+            try:
+                return self.send(json.dumps(snapshot(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError):
+                return self.send(b'{"error":"invalid V21 archive"}',status=409)
+        lookup=re.fullmatch(r"/api/reading/([A-Z0-9.-]{1,20})/(\d{4}-\d{2}-\d{2})",self.path)
+        if lookup:
+            from reading.report import inspect
+            try:
+                return self.send(json.dumps(inspect(*lookup.groups()),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError):
+                return self.send(b'{"error":"not in V21 archive"}',status=400)
         if self.path == "/api/earning":
             from earning.report import snapshot
             try:
@@ -299,7 +314,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18784), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18785), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

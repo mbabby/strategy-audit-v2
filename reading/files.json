@@ -1,0 +1,52 @@
+{
+  "2013.parquet": {
+    "sha": "aa99ba66d281863603b1c6a532fdaf14f1f5128200af34dfcab866e89d4e2605",
+    "size": 71629245,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2013.parquet"
+  },
+  "2014.parquet": {
+    "sha": "c924eb56f1208b06dea75d08d2ed607aaf9c33fa1440c917f19270ca88c09f8e",
+    "size": 72853608,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2014.parquet"
+  },
+  "2015.parquet": {
+    "sha": "c996675ee8f9edffb4c6d0b27ed22c122d08276af4fbe70eced9f0e08d37ca01",
+    "size": 72213557,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2015.parquet"
+  },
+  "2016.parquet": {
+    "sha": "cc2a4ea7d0b125ba080298cb54b12ec2ff3f7a96f1e6e70deb040fd25f86f78c",
+    "size": 74637187,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2016.parquet"
+  },
+  "2017.parquet": {
+    "sha": "ad8d78617d41b61840be9d954ffc41021bdd321ba7c285de428a43e80616cd27",
+    "size": 74841666,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2017.parquet"
+  },
+  "2018.parquet": {
+    "sha": "5b7c3628ec28b962748652a91c990541991e6fbb720e003997c2453869d230ca",
+    "size": 76674401,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2018.parquet"
+  },
+  "2019.parquet": {
+    "sha": "aa96b48b5ab0f62476bf1d0ff789628bd757ecd2c1016b7e7f071b6e62c42baa",
+    "size": 76943408,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2019.parquet"
+  },
+  "2020.parquet": {
+    "sha": "d1598db8a8a8529d7e2fefb10f9f144fed564cc6a325bf328e70cb40d36dcf87",
+    "size": 75553054,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2020.parquet"
+  },
+  "2021.parquet": {
+    "sha": "124a06670c402126c92d4b550494d9e6d706031b54a22f39c32b649030a14d6f",
+    "size": 80239872,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2021.parquet"
+  },
+  "2022.parquet": {
+    "sha": "cf2e93a65a1bd7b8a8f85b3ded385eac547a8cc700d4ab4f37c9567ec9ff1558",
+    "size": 79216780,
+    "url": "https://huggingface.co/datasets/jlohding/sp500-edgar-10k/resolve/93e3b9fdb866c3cc1455b7a4a298648661b34bc5/data/2022.parquet"
+  }
+}

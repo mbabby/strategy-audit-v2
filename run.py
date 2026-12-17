@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    read=sub.add_parser("reading",help="V21 企业深度研究与论点反证")
+    read.add_argument("task",choices=("download","build","rebuild","run","verify","audit","export","inspect"))
+    read.add_argument("--ticker",default="AAPL")
+    read.add_argument("--as-of",default="2022-12-30")
     earn=sub.add_parser("earning",help="V20 企业盈利预测、风险预警与投资机会成本")
     earn.add_argument("task",choices=("download","build","rebuild","run","verify","audit","export","inspect"))
     earn.add_argument("--ticker",default="AAPL")
@@ -56,6 +60,40 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="reading":
+        import json
+        from reading import sources,mirror,index,study
+        if args.task=="download":
+            from evolution.sources import archive
+            from foundation import ingest
+            from portfolio.data import FRED
+            from value.panel import RATES
+            archive(True)
+            if not RATES.exists():
+                RATES.parent.mkdir(parents=True,exist_ok=True)
+                ingest.market.atomic_save(RATES,ingest.get(FRED))
+            sources.annual(True)
+            mirror.archive()
+        elif args.task in ("build","rebuild"):
+            from earning import accounts,panel
+            from value import accounts as prev,panel as archive
+            verify=args.task=="rebuild"
+            if not (prev.HOME/"panel.json").exists():
+                prev.build(verify)
+                archive.build(verify)
+            if not (accounts.HOME/"predictions.json").exists():
+                accounts.build(verify)
+                panel.build(verify)
+            index.build(verify)
+        elif args.task in ("run","verify"):
+            study.run(args.task=="verify")
+        else:
+            from reading import report
+            if args.task=="inspect":
+                print(json.dumps(report.inspect(args.ticker.upper(),args.as_of),ensure_ascii=False,indent=2))
+            else:
+                getattr(report,args.task)()
+        return
     if action=="earning" and args.task!="download":
         from earning import accounts,panel,study
         if args.task in ("build","rebuild"):
