@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因子进化 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/evolve.js"></script>
+<style>
+header .bar{gap:23px}header nav{gap:15px}
+main{padding:26px 0 80px}section,.panel{margin-bottom:18px}#intro{display:grid;grid-template-columns:1fr .95fr;gap:35px;color:white;background:linear-gradient(125deg,#0a1a2d,#153a51);border-radius:18px;padding:27px 32px}#intro h1{margin:9px 0 5px}#intro p{color:#becee1}#intro small,#intro strong{color:#86edcf;letter-spacing:1px}#intro small{display:block;margin-bottom:10px}#intro b{display:block;font-size:27px;color:#8ff0ce}#intro span{color:#bdd3e0;font-size:12px}#effect{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:18px}#chart{display:grid;gap:8px;align-content:center}.line{display:grid;grid-template-columns:54px auto 73px;gap:10px;align-items:center}.line i{display:block;position:relative;height:17px;background:#ffffff14;border-radius:3px}.line i:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #ccdae6}.line em{position:absolute;display:block;height:100%;border-radius:2px}.line output{text-align:right}#chart p{font-size:12px}
+.pad{padding:18px 23px}.hint,footer{color:#566c75;font-size:13px;overflow-wrap:anywhere}.pad p{margin:5px 0}.pad select{max-width:195px}.choices{display:flex;gap:8px;flex-wrap:wrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair section{padding:20px 22px}.pair p{margin:7px 0}.pair h3{font-size:17px}.pair strong{color:var(--green)}#table td,#table th{font-size:13px;text-align:right;width:auto;padding:10px 14px}#table td:nth-child(2),#table th:nth-child(2){text-align:left}#table button{min-width:174px}#table .good{color:#00715b}#table .bad{color:#a64429}.record{margin:12px 0 4px;color:#984a22;background:#fff2de;border-radius:6px;padding:10px 14px}#numbers{display:flex;gap:25px;align-items:center;flex-wrap:wrap;margin:12px 0}#numbers b{display:block;font-size:23px}.fields{color:#155655;background:#edf7f4;padding:8px 12px;border-radius:8px;margin:8px 0}
+@media(max-width:860px){#intro,.pair{grid-template-columns:1fr;gap:10px}#intro,.pad,.pair section{padding:16px}#intro h1{font-size:24px}#intro b{font-size:22px}#numbers{gap:12px}#numbers b{font-size:20px}#effect{gap:15px}.pair{gap:0}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve" aria-current="page">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V13</small>
+</div></header>
+<main class="wrap">
+<div id="status" role="status">正在核对实验档案…</div>
+<div id="work" hidden>
+<section id="intro">
+<div><strong>FACTOR EVOLUTION　/　13</strong>
+<h1>知道失败原因，下一轮会更好吗？</h1>
+<p>两组从相同公式出发，每轮各提交四个变体。只有学习组能看到过去的失败原因和收益差。</p><div id="effect"></div></div>
+<div id="chart"></div>
+</section>
+<section class="panel">
+<div class="bar pad"><div><h2>逐轮比较</h2><p class="hint">月均收益差，单位为基点。选择条目查看 AI 的修改和检验记录。</p></div>
+<div class="choices"><select id="stage" aria-label="选择代数"><option value="1">第 1 轮　2017–18</option><option value="2">第 2 轮　2019–20</option><option value="3" selected>第 3 轮　2021–22</option></select>
+<select id="arm" aria-label="分组"><option value="both">两组</option><option value="control">对照组</option><option value="learning">学习组</option></select></div></div>
+<div class="overflow"><table id="table"><thead><tr><th>分组</th><th>因子组合</th><th>当轮验证</th><th>留出期</th><th>相对父代</th><th>相对强单因子</th><th>行业与风险对照</th><th>双倍成本</th><th>判定</th></tr></thead><tbody></tbody></table></div></section>
+<div class="pair"><section class="panel" id="detail" aria-live="polite"></section>
+<section class="panel"><h3>历史股票池与财报</h3><div id="numbers"></div><p id="quality"></p><p id="issues"></p><p class="hint">同一公司在不同月份会重复计入。持仓到期缺少卖价且无法确认现金对价时，只用最后收盘价估值，并另测全损。缺失行情和公司身份仍可能导致选择偏差。</p></section></div>
+<footer id="proof"></footer></div></main></body></html>

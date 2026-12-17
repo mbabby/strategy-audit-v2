@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-label="Strategy Audit V13。学习组比对照组月均多 13.07 基点，却比不变的父代少 5.59 基点。">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="410" rx="22" fill="url(#bg)"/><rect width="1200" height="410" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="139" font-size="17" font-weight="700" fill="#75e6c0" letter-spacing="2">V13　/　FACTOR EVOLUTION</text>
+<g font-size="44" font-weight="700"><text x="46" y="210">把失败告诉 AI，</text><text x="46" y="273">下一轮会更好吗？</text></g>
+<text x="48" y="354" fill="#bfcee0" font-size="19">三轮对照实验　·　24 次提案　·　0 项通过</text>
+<path d="M558 48V362" stroke="#436075"/>
+<text x="610" y="70" font-size="21" font-weight="600">相对同池等权的月均收益差</text>
+<text x="1148" y="70" text-anchor="end" fill="#bfcee0" font-size="16">基点 / 月</text>
+<path d="M1050 107 V304" stroke="#a7bfd2" stroke-width="1.4"/>
+<g font-size="18"><text x="610" y="145">原始因子</text><text x="610" y="214" fill="#7bf0c9">学习组</text><text x="610" y="283">对照组</text></g>
+<rect x="939" y="124" width="111" height="25" rx="4" fill="#c6d8e7"/>
+<rect x="877.4" y="193" width="172.6" height="25" rx="4" fill="#6be4ba"/>
+<rect x="733.6" y="262" width="316.4" height="25" rx="4" fill="#7091ab"/>
+<g text-anchor="end" font-size="21" font-weight="600"><text x="1148" y="144">−10.10</text><text x="1148" y="213" fill="#7bf0c9">−15.69</text><text x="1148" y="282">−28.76</text></g>
+<text x="610" y="332" font-size="16" fill="#bfcee0">2023–2025 年共同留出期　·　34 个月</text>
+<text x="610" y="361" font-size="16" fill="#bfcee0">学习组跑赢对照组，仍落后于未改动的原始因子。</text>
+</g></svg>

@@ -1,9 +1,24 @@
-<p><img src="assets/v12.svg" width="100%" alt="Strategy Audit V12。8 个 AI 因子组合中，5 个超过同池等权，其中 2 个超过单因子，0 个通过全部检查。"></p>
+<p><img src="assets/v13.svg" width="100%" alt="V13 失败反馈实验。学习组每月多于对照组 13.07 基点，落后固定原始因子 5.59 基点。"></p>
 
-
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v12.0.0"><b>V12.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v13.0.0"><b>V13.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## 把失败记录交给 AI，下一轮会更好吗？
+
+两组模型从同样的四个因子出发，连续三轮各自修改公式。学习组能看到之前的失败原因和历史表现，对照组只收到公式。第三个参照保留原始因子，始终不改。
+
+| 2023 至 2025 年，共同留出 34 个月 | 相对同池等权的月均收益差 |
+|---|---:|
+| 保留原始因子 | −10.10 基点 |
+| 学习组 | −15.69 基点 |
+| 对照组 | −28.76 基点 |
+
+学习组比对照组每月多 13.07 个基点，95% 区间为 −2.91 至 +31.38 个基点。**保留原始因子表现最好**。24 个提案去重后有 18 个公式，无一通过全部检查。三轮共享相同留出月份，无法作为三次独立验证。
+
+数据覆盖 138 个月，按历史成员逐月计算，价量可用比例平均 99.49%，同时匹配到财报的比例平均 77.43%。共 671 家公司、18,763 份财报进入样本。退市对价和财报仍有缺口。
+
+[三轮对照与限制](docs/v13.md) · [24 项结果](docs/v13-trials.csv) · [每月数据覆盖](docs/v13-coverage.csv)
 
 ## AI 找到的组合能带来额外收益吗？
 
@@ -37,12 +52,28 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v12.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v13.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
 python3 run.py serve --open
 ```
+
+<details><summary><b>运行 V13 失败反馈实验</b></summary>
+
+首次运行需 curl、DuckDB、可用的 Codex CLI 和模型额度。数据在本机约占 3 GB，下载和构建时需额外空间。首次运行会发出 6 次模型请求。没有 V12 的本地提案时使用内置起点，生成独立样本。
+
+```sh
+python3 -m pip install --target core/data/pydeps duckdb==1.3.2
+python3 run.py evolve build
+python3 run.py evolve run
+python3 run.py evolve verify
+python3 tests/replay_evolution.py
+```
+
+[本机因子进化](http://127.0.0.1:18777/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+
+</details>
 
 <details><summary><b>从零运行 V12 因子研究</b></summary>
 
@@ -57,7 +88,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18776/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18777/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
@@ -83,6 +114,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 因子进化 | [历史财报](evolution/financials.py) · [交易与退市](evolution/panel.py) · [模型反馈](evolution/learning.py) · [配对检验](evolution/evaluate.py) |
 | 因子研究 | [历史成分](factors/data.py) · [申报日期](factors/filings.py) · [因子提案](factors/ideas.py) · [组合检验](factors/evaluate.py) |
 | 维护行情 | [下载](foundation/ingest.py) · [核对](foundation/evidence.py) · [监控](foundation/monitor.py) |
 | 复核研究 | [逐年选择](foundation/research.py) · [失败检索](foundation/recall.py) · [前瞻观察](foundation/paper.py) |
