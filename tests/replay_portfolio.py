@@ -26,12 +26,16 @@ def check(scope,symbols,db,rates,archive):
         select ticker,date::date,open,close,adj_close from prices where ticker in
         (select unnest(?)) and date >= '2015-01-01' order by date""",[symbols]).fetchall():
         quotes.setdefault(d.isoformat(),{})[s]=(o*a/c,a)
+    return reconcile(scope,symbols,quotes,rates,archive,RUN,252)
+
+
+def reconcile(scope,symbols,quotes,rates,archive,folder,annual_days):
     dates=sorted(quotes)
     sample=archive["samples"][scope]
     days=[d for d in dates if sample["first"]<=d<=sample["last"]]
     offsets={d:i for i,d in enumerate(dates)}
     states={}
-    with (RUN/(scope+"-daily.csv")).open(encoding="utf-8-sig") as f:
+    with (folder/(scope+"-daily.csv")).open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             arm,d=r["arm"],r["day"]
             state=states.setdefault(arm,dict(shares=[0.]*len(symbols),cash=1.,values=[],peak=1.,
@@ -40,7 +44,7 @@ def check(scope,symbols,db,rates,archive):
             j=len(state["values"])
             require(d==days[j],"missing or duplicate day")
             free=0.
-            if j:
+            if j and rates is not None:
                 lag=offsets[d]-2
                 gap=(date.fromisoformat(d)-date.fromisoformat(days[j-1])).days
                 free=rates[dates[lag]]*gap/36000
@@ -48,6 +52,7 @@ def check(scope,symbols,db,rates,archive):
             state["cash"]*=1+free
             before=state["cash"]+sum(q*prices[s][0] for q,s in zip(state["shares"],symbols))
             positions=json.loads(r["positions"])
+            require(len(positions)==len(symbols) and min(positions)>=0,"invalid position")
             qty=[positions[i]/prices[s][1] for i,s in enumerate(symbols)]
             flows=[(v-u)*prices[s][0] for u,v,s in zip(state["shares"],qty,symbols)]
             traded=sum(map(abs,flows))
@@ -75,7 +80,7 @@ def check(scope,symbols,db,rates,archive):
     for key,s in states.items():
         n=len(s["ret"])
         require(n==len(days),"coverage")
-        actual=dict(total=s["values"][-1]-1,cagr=s["values"][-1]**(252/n)-1,
+        actual=dict(total=s["values"][-1]-1,cagr=s["values"][-1]**(annual_days/n)-1,
                     drawdown=s["dd"],tail=-fmean(sorted(s["ret"])[:ceil(n*.05)]),fees=s["fees"])
         for k,v in actual.items():
             require(same(v,sample["stats"][key][k]),(scope,key,k))

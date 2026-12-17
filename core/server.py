@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/frontier": ("frontier.html","text/html"),
+          "/frontier.js": ("frontier.js","text/javascript"),
           "/fund": ("fund.html","text/html"), "/fund.js": ("fund.js","text/javascript"),
           "/fund.css": ("fund.css","text/css"),
           "/evolve": ("evolve.html","text/html"), "/evolve.js": ("evolve.js","text/javascript"),
@@ -108,6 +110,12 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/frontier":
+            from frontier.public import view
+            try:
+                return self.send(json.dumps(view(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,ValueError,TypeError):
+                return self.send(b'{"error":"invalid frontier archive"}',status=409)
         if self.path == "/api/fund":
             from portfolio.diagnostics import view
             try:
@@ -233,7 +241,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18778), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18779), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

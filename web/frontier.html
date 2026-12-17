@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基准前沿 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/frontier.js"></script>
+<link rel="stylesheet" href="/fund.css"></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/frontier" aria-current="page">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V15</small>
+</div></header>
+<main class="wrap">
+<p id="status" role="status">正在核对实验档案…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>FRONTIER　/　15</small><h1>动态基准前沿</h1></div>
+<select id="against" aria-label="切换收益比较基准"><option value="front">动态被动基准</option><option value="matched">训练风险近邻</option><option value="random">等预算随机搜索</option></select></div>
+<section class="lead">
+<div><span id="window"></span><h2 id="title"></h2><div id="numbers"></div><p id="summary"></p></div>
+<div><strong>每投入 1 元的月末净值</strong><svg id="navs" viewBox="0 0 560 175" role="img" aria-label="逐月累计净值"></svg><div id="keys"></div></div>
+</section>
+<section class="panel"><div class="bar pad"><div><h2>扣费后表现</h2><p>美股交易日计值，现金按滞后利率计息。训练期与验证期单边成本均为 10 基点。</p></div>
+<select id="period" style="max-width:100%" aria-label="表格期间"><option value="main">十轮滚动 · 2016–2025</option><option value="final">冻结复测 · 2026 至 12 月 15 日</option></select></div>
+<div class="overflow"><table id="matrix"></table></div></section>
+<div class="pair bottom">
+<section class="panel pad"><h2>四项决策贡献</h2><p>2016–2025 年，年化对数收益差，单位为百分点。16 种开关组合按全部加入顺序平均。</p><div id="effects"></div><p id="bridge"></p></section>
+<section class="panel pad"><h2>持续性检查</h2><p id="checkText"></p><table id="checks"></table></section>
+</div>
+<section class="panel pad"><div class="bar"><div><h2>每轮决策时能看到什么？</h2><p>仅显示前四年训练结果。空心为被动候选，深蓝为前沿，绿色为 AI，橙色为本轮主基准。</p></div><select id="year" aria-label="查看年份"></select></div>
+<div class="pair"><div><svg id="map" viewBox="0 0 700 300" role="img" aria-label="年化复合收益与最大回撤"></svg>
+<p>纵轴为年化净收益，横轴为最大回撤。前沿还考虑年化波动及日尾部损失。点选或从右侧列表查看训练指标。</p></div>
+<div id="inspect"><small id="cutoff"></small><select id="pick" aria-label="选择训练组合"></select><div id="point"></div><p id="dominance"></p></div></div></section>
+<section class="panel pad"><h2>十轮逐年验证</h2><p>跨年不清仓，主基准与风险近邻均按上一年末之前的数据选定。差值以百分点计。</p><div class="overflow"><table id="years"></table></div></section>
+<section class="panel pad"><h2>独立市场检查</h2><p id="crypto"></p><p id="stocks"></p><p>辅助检查不参与策略排名。历史样本并非真实前瞻业绩，未连接实盘。</p></section>
+<footer id="hash"></footer></div></main></body></html>
