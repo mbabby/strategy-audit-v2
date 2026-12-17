@@ -19,9 +19,19 @@ def main():
     sub.add_parser("memory",help="按批次、编号或规则查询长期记忆").add_argument("key",nargs="?")
     for key in ("refresh","status","quality"):
         sub.add_parser(key,help="按共同交易日下载或核验快照").add_argument("date",nargs="?")
-    sub.add_parser("serve",help="本地研究台").add_argument("--open",action="store_true")
+    from foundation.commands import ACTIONS,HISTORY
+    hub=sub.add_parser("hub",help="V11 数据与研究中心")
+    hub.add_argument("task",choices=ACTIONS)
+    hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    serve=sub.add_parser("serve",help="本地研究台")
+    serve.add_argument("--open",action="store_true")
+    serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="hub":
+        from foundation.commands import run
+        run(args.task,args.date)
+        return
     if action=="memory":
         from v10 import journal
         journal.main(args.key)
@@ -52,6 +62,8 @@ def main():
         return
     script,argv={"serve":("server",["--open"] if getattr(args,"open",False) else []),
                  "demo":("audit",["--demo"]),"h01":("lab_report",["--h01"])}[action]
+    if action=="serve" and args.offline:
+        argv.append("--offline")
     sys.argv=[script+".py",*argv]
     runpy.run_path(str(ROOT/"core"/sys.argv[0]),run_name="__main__")
 

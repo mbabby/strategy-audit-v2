@@ -4,10 +4,11 @@
 
 | 目录 | 内容 |
 |---|---|
+| [foundation](../foundation/) | V11 全量行情、日更核验、宏观实验、失败检索和前瞻模拟 |
 | [v10](../v10/) | feeds 获取快照，quality 核对重叠行情，study 编排实验，journal 查阅记忆，evaluate 执行评审，reports 汇总导出 |
 | [core](../core/) | 文章、源码、论文、旧实验、回测引擎和本地服务器，保留历史引擎的相对文件关系 |
 | [web](../web/) | 研究台 HTML、JS 和共用样式。归档报告依赖的 style.css 保留在 core |
-| [tests](../tests/) | 各版本回归测试和 V10 新增检查 |
+| [tests](../tests/) | 各版本回归测试和 V11 新增检查 |
 | [docs](./) | 数据说明、实验设计与公开汇总 |
 | [assets](../assets/) | GitHub 首页图表 |
 

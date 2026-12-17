@@ -17,6 +17,7 @@ from market import BASE
 import sys
 sys.path.insert(0,str(BASE.parent))
 from v10 import reports
+from foundation import commands,monitor
 
 LOCK = threading.Lock()
 STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "text/css"),
@@ -24,6 +25,7 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/hub": ("hub.html","text/html"), "/hub.js": ("hub.js","text/javascript"),
           "/study": ("study.html","text/html"), "/study.js": ("study.js","text/javascript"),
           "/lab": ("lab.html","text/html"), "/lab.js": ("lab.js","text/javascript"),
           "/research": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
@@ -102,6 +104,11 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/hub":
+            try:
+                return self.send(json.dumps(commands.view(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError):
+                return self.send(b'{"error":"invalid foundation archive"}',status=409)
         if self.path == "/api/study":
             try:
                 return self.send(json.dumps(reports.view(),ensure_ascii=False,allow_nan=False).encode())
@@ -196,12 +203,14 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18774), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18775), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:
         url = f"http://127.0.0.1:{server.server_port}/"
         print(url, flush=True)
+        if "--offline" not in sys.argv and monitor.LATEST.exists():
+            threading.Thread(target=monitor.loop,daemon=True).start()
         if "--open" in sys.argv:
             webbrowser.open(url)
         server.serve_forever()

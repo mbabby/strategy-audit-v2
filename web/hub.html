@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据与研究中心 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/hub.js"></script>
+<style>
+main{padding:26px 0 80px}.hero{background:linear-gradient(115deg,#0c1930,#123353);color:white;border-radius:18px;padding:26px 32px}.hero h1{font-size:30px;margin:7px 0 5px}.hero span{font-weight:600;color:#77e7c0;letter-spacing:2px;font-size:12px}.hero p{color:#bfd0e7}.hero b{display:block;font-size:30px;letter-spacing:-1px;color:#87f1cd}.hero small{color:#c2d0df}section.box{margin-top:18px;background:white;border:1px solid var(--line);padding:20px 24px;border-radius:15px;min-width:0}
+#metrics,.two{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1.35fr 1fr}.metric{margin:14px 0;border-radius:10px;border:1px solid var(--line);padding:16px}.metric strong{display:block;font-size:27px;letter-spacing:-.8px}.metric mark{color:#00604e;background:#e2f6ef;padding:2px 8px;border-radius:6px;font-size:12px}.metric i{display:block;height:7px;border-radius:5px;background:#0da889}.metric .track{background:#e4e9ef;border-radius:5px;margin:10px 0}.hint,.metric small,#log{color:#566d7c;font-size:13px}.scroll{overflow:auto;max-height:440px;margin-top:14px}main th,main td,main td:last-child{font-size:13px;color:#203644;text-align:right;width:auto;padding:10px}main th{position:sticky;top:0}main th:first-child,main td:first-child{text-align:left;width:auto}#filters{display:flex;gap:8px;flex-wrap:wrap}#filters input{padding:0 10px;width:140px}.negative{color:#ac4028!important}.positive{color:#06745c!important}#log{overflow-wrap:anywhere;margin-top:8px}.box h3{margin:16px 0 6px}.empty{padding:14px 0}.box p{margin-top:7px}
+@media(max-width:850px){#metrics,.two{grid-template-columns:1fr;gap:0}.hero,section.box{padding:18px}.hero h1{font-size:25px}.metric{margin:6px 0}.scroll table{min-width:550px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/hub" aria-current="page">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V11</small>
+</div></header>
+
+<main class="wrap">
+<div class="hero bar"><div><span>STRATEGY AUDIT　 /　 DATA OBSERVATORY</span><h1>数据与研究中心</h1><p id="intro" aria-live="polite">正在读取本地记录…</p></div><div><b id="health"></b><small id="last"></small></div></div>
+<div id="log"></div>
+<section class="box">
+<div class="bar"><h2>历史行情覆盖</h2><span id="snapshot" class="hint"></span></div>
+<div id="metrics"></div><p class="hint">入选要求最近 252 个交易日连续。核心标的还要通过最近 20 日的双源抽查。其余为单源，不能直接当作历史成分股池。</p>
+</section>
+<div class="two">
+<section class="box"><h2>逐年验证　/　宏观因素和记忆长度</h2><p id="research" class="hint"></p>
+<div class="scroll"><table><thead><tr><th>策略</th><th>年均差</th><th>正值年</th><th>持仓时间</th><th>累计净收益</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="hint">年均差按各年扣费收益减同持仓比例的无费持有收益，再取均值。已知历史仅供探索。</p>
+</section>
+<section class="box"><h2>前瞻模拟观察</h2><div id="paper"></div><h3>失败记录检索</h3><p id="memory" class="hint"></p><h3>更新机制</h3><p class="hint">首次日更成功后，研究台运行期间每三小时检查一次，按已结束 UTC 日更新核心池。失败保留上一份核验快照。全量库独立封存。</p></section>
+</div>
+<section class="box"><div class="bar"><h2>逐标的核验</h2>
+<div id="filters"><input type="search" id="q" placeholder="搜索标的代码" aria-label="搜索标的代码">
+<select id="region" aria-label="市场"><option value="">所有市场</option><option value="US">美股</option><option value="CN">A 股</option><option value="SPOT">加密现货</option></select>
+<select id="state" aria-label="状态"><option value="">全部状态</option><option value="eligible">已入选</option><option value="problem">未入选</option><option value="checked">双源通过</option><option value="single">单源</option></select></div></div>
+<p class="hint" id="count"></p>
+<div class="scroll"><table><thead><tr><th>代码</th><th>市场</th><th>首日</th><th>末日</th><th>日线数</th><th>缺日</th><th>末段连续</th><th>证据</th><th>入选</th></tr></thead><tbody id="assets"></tbody></table></div>
+</section></main></body></html>
