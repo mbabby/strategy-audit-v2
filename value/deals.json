@@ -1,0 +1,82 @@
+[
+  {
+    "ticker": "CA-201811",
+    "date": "2018-11-05",
+    "cash": 44.5,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/356028/000119312518317918/d631849d8k.htm"
+  },
+  {
+    "ticker": "RTN",
+    "date": "2020-04-03",
+    "cash": 0,
+    "stock": "RTX",
+    "ratio": 2.3348,
+    "source": "https://www.sec.gov/Archives/edgar/data/1047122/000119312520097237/d827106d8k.htm"
+  },
+  {
+    "ticker": "TSS",
+    "date": "2019-09-18",
+    "cash": 0,
+    "stock": "GPN",
+    "ratio": 0.8101,
+    "source": "https://www.sec.gov/Archives/edgar/data/1123360/000112336022000007/gpn-20211231.htm"
+  },
+  {
+    "ticker": "TWX-201806",
+    "date": "2018-06-14",
+    "cash": 53.75,
+    "stock": "T",
+    "ratio": 1.437,
+    "source": "https://www.sec.gov/Archives/edgar/data/732717/000119312519133251/d738683dex991.htm"
+  },
+  {
+    "ticker": "STJ-201701",
+    "date": "2017-01-04",
+    "cash": 46.75,
+    "stock": "ABT",
+    "ratio": 0.8708,
+    "source": "https://www.sec.gov/Archives/edgar/data/1800/000110465917065654/a17-20634_110q.htm"
+  },
+  {
+    "ticker": "MXIM",
+    "date": "2021-08-26",
+    "cash": 0,
+    "stock": "ADI",
+    "ratio": 0.63,
+    "source": "https://www.sec.gov/Archives/edgar/data/6281/000119312521257596/d218368d8k.htm"
+  },
+  {
+    "ticker": "LLTC-201703",
+    "date": "2017-03-10",
+    "cash": 46,
+    "stock": "ADI",
+    "ratio": 0.2321,
+    "source": "https://www.sec.gov/Archives/edgar/data/1253575/000079190717000026/primary_doc.xml"
+  },
+  {
+    "ticker": "XLNX",
+    "date": "2022-02-14",
+    "cash": 0,
+    "stock": "AMD",
+    "ratio": 1.7234,
+    "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248822000031/amd-20220214.htm"
+  },
+  {
+    "ticker": "SPLS-201709",
+    "date": "2017-09-12",
+    "cash": 10.25,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/791519/000079151917000120/xslF345X03/wf-form4_150524711085097.xml"
+  },
+  {
+    "ticker": "MON-201806",
+    "date": "2018-06-07",
+    "cash": 128,
+    "stock": null,
+    "ratio": 0,
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666118000681/ruleprovisionnotice.htm"
+  }
+]

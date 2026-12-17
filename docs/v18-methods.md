@@ -50,7 +50,7 @@ python3 run.py test
 python3 run.py serve --offline
 ```
 
-[本地研究台](http://127.0.0.1:18782/intelligence) 仅展示已发布的汇总或本机生成的结果。完整复算需要网络、curl、DuckDB 和数 GB 磁盘，复用已有归档即可省略下载。下载快照会受外部源修订和网络状况影响，若无法逐月复现 A、B 则实验停止。
+[本地研究台](http://127.0.0.1:18783/intelligence) 仅展示已发布的汇总或本机生成的结果。完整复算需要网络、curl、DuckDB 和数 GB 磁盘，复用已有归档即可省略下载。下载快照会受外部源修订和网络状况影响，若无法逐月复现 A、B 则实验停止。
 
 ```sh
 python3 -m pip install --target core/data/pydeps duckdb==1.3.2

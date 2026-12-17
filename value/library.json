@@ -1,0 +1,123 @@
+[
+  {
+    "id": "cash",
+    "author": "巴菲特",
+    "title": "1986 年股东信",
+    "year": 1987,
+    "url": "https://www.berkshirehathaway.com/letters/1986.html",
+    "idea": "会计利润与股东能取出的现金可能不同。",
+    "proxy": "从经营现金流扣除全部资本开支，作为净借款不变时的保守近似。",
+    "caveat": "扩张性资本开支可能被当作维持性投入，压低估值。",
+    "field": "flow"
+  },
+  {
+    "id": "quality",
+    "author": "巴菲特",
+    "title": "1989 年股东信",
+    "year": 1990,
+    "url": "https://www.berkshirehathaway.com/letters/1989.html",
+    "idea": "廉价无法弥补企业经营质量的长期恶化。",
+    "proxy": "要求盈利、持续产生现金、具备资本回报和股东权益缓冲。",
+    "caveat": "若质量组持有三年仍落后简单现金流收益率排序，需要复查筛选。",
+    "field": "profit"
+  },
+  {
+    "id": "price",
+    "author": "巴菲特",
+    "title": "1992 年股东信",
+    "year": 1993,
+    "url": "https://www.berkshirehathaway.com/letters/1992.html",
+    "idea": "价值依赖未来能分配的现金，买价要留出估计错误的空间。",
+    "proxy": "将五年现金流和终值折现，并对买价与估值的相对差设门槛。",
+    "caveat": "折现率上调两个百分点后，折价可能消失。",
+    "field": "margin"
+  },
+  {
+    "id": "circle",
+    "author": "巴菲特",
+    "title": "1996 年股东信",
+    "year": 1997,
+    "url": "https://www.berkshirehathaway.com/letters/1996.html",
+    "idea": "先确认能否理解和衡量业务。",
+    "proxy": "跳过金融业、股本单位冲突、关键报表缺项与身份不确定的样本。",
+    "caveat": "筛选会造成行业和披露质量偏差。",
+    "field": "coverage"
+  },
+  {
+    "id": "peak",
+    "author": "巴菲特",
+    "title": "2008 年股东信 · 康菲石油",
+    "year": 2009,
+    "url": "https://www.berkshirehathaway.com/letters/2008ltr.pdf#page=15",
+    "idea": "周期高点的盈利和价格可能同时误导投资者。",
+    "proxy": "取最新现金流与最近二至三年中位数中较低者。",
+    "caveat": "周期长于财报窗口时仍可能高估。",
+    "field": "normalize"
+  },
+  {
+    "id": "risk",
+    "author": "霍华德·马克斯",
+    "title": "The Most Important Thing",
+    "year": 2003,
+    "url": "https://www.oaktreecapital.com/docs/default-source/memos/2003-07-01-the-most-important-thing.pdf",
+    "idea": "同一种资产在不同买价下的风险会改变。",
+    "proxy": "反推市场价格隐含的五年增长率，并比较不同折现情景。",
+    "caveat": "高隐含增长可能源自真实竞争优势。",
+    "field": "implied"
+  },
+  {
+    "id": "loss",
+    "author": "霍华德·马克斯",
+    "title": "Risk",
+    "year": 2006,
+    "url": "https://www.oaktreecapital.com/docs/default-source/memos/2006-01-19-risk.pdf",
+    "idea": "关注永久损失的可能性。",
+    "proxy": "对无法确认退出对价的持仓另算全部损失情景。",
+    "caveat": "最坏情景会严重低估某些被收购公司的真实回收额。",
+    "field": "loss"
+  },
+  {
+    "id": "capital",
+    "author": "特里·史密斯",
+    "title": "2011 年股东信 · Kimberly-Clark",
+    "year": 2012,
+    "url": "https://www.fundsmith.co.uk/media/khugzwcd/annual-letter-to-shareholders-2011-pdf.pdf#page=2",
+    "idea": "资本使用效率恶化可能先于股价反应。",
+    "proxy": "以税后经营利润与非现金资产之比筛选资本效率。",
+    "caveat": "该比率并非真实增量资本回报率，资产轻重会影响比较。",
+    "field": "capital"
+  },
+  {
+    "id": "patient",
+    "author": "比尔·奈格伦",
+    "title": "2012 年第三季度评论",
+    "year": 2012,
+    "url": "https://oakmark.com/news-insights/bill-nygren-market-commentary-3q12/",
+    "idea": "在估计价值与价格之间要求实质折扣。",
+    "proxy": "不够便宜的名额留现金，下次月初重新核验。",
+    "caveat": "上涨市场中等待可能长期落后。",
+    "field": "wait"
+  },
+  {
+    "id": "limits",
+    "author": "李录",
+    "title": "Graham & Doddsville 春季访谈",
+    "year": 2013,
+    "url": "https://business.columbia.edu/sites/default/files-efs/imce-uploads/Graham%20%26%20Doddsville%20-%20Issue%2018%20-%20Spring%202013_0.pdf#page=34",
+    "idea": "对无法可靠判断的问题保留放弃权。",
+    "proxy": "现金流非正时不强行拟合增长率，拒绝产生正值买入信号。",
+    "caveat": "可能错过转型期和早期成长企业。",
+    "field": "durable"
+  },
+  {
+    "id": "list",
+    "author": "莫尼什·帕布莱",
+    "title": "印度商学院问答 · 2013 年演讲",
+    "year": 2013,
+    "url": "https://www.chaiwithpabrai.com/uploads/5/5/1/3/55139655/mohnish_pabrais_presentation_and_q_a_at_the_indian_school_of_business_on_july_13_2013.pdf#page=13",
+    "idea": "从其他投资人的失误中建立买入前检查清单。",
+    "proxy": "仅作复盘线索，展示未通过的检查和反例，不作为历史信号。",
+    "caveat": "演讲时间不代表整理稿当时已经公开。",
+    "field": "review"
+  }
+]

@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/value": ("value.html","text/html"),
+          "/value.js": ("value.js","text/javascript"),
           "/intelligence": ("intelligence.html","text/html"),
           "/intelligence.js": ("intelligence.js","text/javascript"),
           "/recovery": ("recovery.html","text/html"),
@@ -116,6 +118,12 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/value":
+            from value.report import snapshot
+            try:
+                return self.send(json.dumps(snapshot(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError):
+                return self.send(b'{"error":"invalid V19 archive"}',status=409)
         if self.path == "/api/intelligence":
             from intelligence.study import snapshot
             try:
@@ -272,7 +280,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18782), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18783), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业估值 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<link rel="stylesheet" href="/fund.css">
+<script defer src="/value.js"></script>
+<style>
+#message{padding:24px}#period button[aria-pressed=true]{background:#103932;color:white}
+#period{display:flex;gap:6px;flex-wrap:wrap}.lead{align-items:center}
+#bars{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+#bars i{height:12px;border-radius:3px;background:#82b9da}#bars b{font-size:16px;text-align:right}
+#bars i:last-of-type{background:#7be5ba}.pad .bar{margin-bottom:12px}
+main tr{cursor:default}main tr:last-child{background:#ecf7f3}
+#timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0 8px}
+#timeline button{height:auto;display:block;padding:9px 1px;font-size:12px}
+#timeline button b{display:block;font-size:14px}
+#timeline [aria-pressed=true]{color:#006448;background:#e0f4eb;border-color:#87bca8}
+#case{max-width:100%}.facts,#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.facts div,#cards article{border-radius:10px;padding:14px 16px;background:#f2f6f7}
+.facts b{display:block;font-size:19px;color:#16445a}.facts span{font-size:12px;color:#536b75}
+#company{margin:12px 0}#reason,#round{padding:12px 15px;background:#edf6f4;color:#154f41;border-radius:8px}
+#cards article{padding:17px}#cards h3{margin:8px 0}#cards a{font-size:12px}
+@media(max-width:850px){.lead{grid-template-columns:1fr;gap:18px}.facts,#cards{grid-template-columns:1fr 1fr}#timeline{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){#cards{grid-template-columns:1fr}.facts b{font-size:15px}.facts div{padding:9px}.lead{padding:20px}.pad{padding:15px}.lead h2{font-size:21px}#period button{padding:0 9px}#bars{gap:10px}}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/value" aria-current="page">企业估值</a><a href="/intelligence">机构研究</a><a href="/recovery">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V19</small>
+</div></header>
+
+<main class="wrap">
+<p id="message" role="status">正在核对研究档案…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>STRATEGY AUDIT　/　19</small><h1>企业估值与等待成本</h1></div>
+<div id="period" role="group" aria-label="投资期限"></div></div>
+<section class="lead">
+<div><small id="window"></small><h2 id="headline"></h2><div id="numbers"></div>
+<p>每月独立起投一次，同一批次按同一日期退出。右侧为扣费后累计收益均值，未年化。仅作历史研究。</p></div>
+<div id="bars"></div>
+</section>
+<section class="panel pad">
+<div class="bar"><h2>六组对照</h2><span class="hint">每组 120 个起点 · 同一批资金最多分三次入场</span></div>
+<div class="overflow"><table id="results"></table></div>
+<p>投入比例按初始预算计，未按持有时间加权。最差一批指到期收益，不能代表期间最大回撤。全损列将无法确认退出对价的持仓按零处理。</p>
+<p id="inference"></p>
+</section>
+<section class="panel pad"><div class="bar"><h2>十轮折价门槛</h2><span class="hint">选择一轮查看当时已到期的样本</span></div>
+<div id="timeline"></div><p id="round" aria-live="polite"></p>
+<p>每轮固定十二个月。已到期样本少于 12 个时沿用 25%。取消门槛仍要求通过质量筛选，并按估值折价排序。</p></section>
+<section class="panel pad"><div class="bar"><h2>当时值得等吗？</h2><select id="case" aria-label="选择历史案例"></select></div>
+<h3 id="company"></h3><div id="facts" class="facts"></div>
+<p id="reason"></p><p id="filing"></p>
+<p>仅展示历史时点。折现率为 8%、10%、12%，五年后永续增长 2%。固定门槛为基准估值的 75% 买价上限。缺失数据不代表价值为零。</p>
+</section>
+<section class="panel pad"><div class="bar"><h2>投资者认知库</h2><span class="hint">原文 · 研究规则 · 可能失效的条件</span></div>
+<p>以下为研究者的解释和量化近似。参数由本项目设定，未复刻个人投资决策。</p><div id="cards"></div></section>
+<footer id="hash" class="hint"></footer>
+</div></main></body></html>

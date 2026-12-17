@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    val=sub.add_parser("value",help="V19 企业估值、认知库与跨周期实验")
+    val.add_argument("task",choices=("download","build","rebuild","inspect","library","run","verify","audit","export","diagnose"))
+    val.add_argument("--ticker",default="AAPL")
+    val.add_argument("--as-of",default="2020-08-31")
     iq=sub.add_parser("intelligence",help="V18 机构行为、行业假设和六组对照")
     iq.add_argument("task",choices=("download","build","rebuild","inspect","run","verify","audit","export"))
     iq.add_argument("--cik",type=int,default=1067983)
@@ -48,6 +52,29 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="value":
+        import json
+        from value import accounts,panel,library,study
+        if args.task=="download":
+            from evolution.sources import archive
+            from foundation import ingest
+            from portfolio.data import FRED
+            archive(True)
+            if not panel.RATES.exists():
+                panel.RATES.parent.mkdir(parents=True,exist_ok=True)
+                ingest.market.atomic_save(panel.RATES,ingest.get(FRED))
+        elif args.task in ("build","rebuild"):
+            accounts.build(args.task=="rebuild")
+            panel.build(args.task=="rebuild")
+        elif args.task in ("inspect","library"):
+            result=library.CARDS if args.task=="library" else library.inspect(args.ticker.upper(),args.as_of)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+        elif args.task in ("run","verify"):
+            study.run(args.task=="verify")
+        else:
+            from value import report
+            getattr(report,args.task)()
+        return
     if action=="intelligence":
         import json
         from intelligence import sources,accounts,holdings,panel,database,study,public
