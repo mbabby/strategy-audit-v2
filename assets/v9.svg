@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 446" width="1200" height="446" role="img" aria-label="Strategy Audit 第九版三组假设实验，36 次尝试，0 条通过">
+<defs><linearGradient id="bg" x2="1" y2="0.7"><stop stop-color="#091325"/><stop offset="1" stop-color="#122139"/></linearGradient><pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#406689" opacity=".24"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="446" rx="22" fill="url(#bg)"/><rect width="1200" height="446" rx="22" fill="url(#dot)"/>
+<path d="M617 36 V410" stroke="#354860"/>
+<path d="M48 78 L66 42 H81 L63 78Z M73 78 L91 42 H106 L88 78Z" fill="#51ebba"/>
+<path d="M98 78 L106 62 L114 78Z" fill="#fff"/>
+<text x="130" y="68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#8da4c1" font-size="17" font-weight="600" text-anchor="start" letter-spacing="2">QUANTITATIVE RESEARCH  /  V9</text>
+<text x="41" y="158" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#edf5ff" font-size="71" font-weight="700" text-anchor="start" letter-spacing="-3">Strategy Audit</text>
+<text x="48" y="210" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#eff6ff" font-size="31" font-weight="600" text-anchor="start" letter-spacing="0">用真实行情检验交易假设</text>
+<text x="49" y="254" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#a6b9d4" font-size="20" font-weight="500" text-anchor="start" letter-spacing="0">AI 提出假设　 /　 独立回测　 /　 从失败中学习</text>
+<path d="M48 301 H563" stroke="#30435e"/>
+<text x="49" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#eaf4ff" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">36</text>
+<text x="49" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">尝试次数</text>
+<text x="240" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#eaf4ff" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">8</text>
+<text x="240" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">失败后修订</text>
+<text x="419" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#51ebba" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">0</text>
+<text x="419" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">通过全部检验</text>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#edf5ff">
+<text x="665" y="65" font-size="23" font-weight="700">三组历史验证</text>
+<text x="1150" y="65" text-anchor="end" font-size="17" fill="#afc3de">2025.01 – 2026.11</text>
+<text x="665" y="103" font-size="18" fill="#b1c7df">每组 12 次 · 累计净收益中位数</text>
+<text x="665" y="151" font-size="20" font-weight="600">A    参数搜索</text>
+<text x="1150" y="151" text-anchor="end" font-size="21" font-weight="700" fill="#819dbf">11.36%</text>
+<rect x="665" y="163" width="485" height="10" rx="5" fill="#253b56"/>
+<rect x="665" y="163" width="164" height="10" rx="5" fill="#819dbf"/>
+<text x="665" y="218" font-size="20" font-weight="600">B    AI 提案</text>
+<text x="1150" y="218" text-anchor="end" font-size="21" font-weight="700" fill="#9fbef7">13.09%</text>
+<rect x="665" y="230" width="485" height="10" rx="5" fill="#253b56"/>
+<rect x="665" y="230" width="189" height="10" rx="5" fill="#9fbef7"/>
+<text x="665" y="285" font-size="20" font-weight="600">C    AI + 失败记忆</text>
+<text x="1150" y="285" text-anchor="end" font-size="21" font-weight="700" fill="#51ebba">21.63%</text>
+<rect x="665" y="297" width="485" height="10" rx="5" fill="#253b56"/>
+<rect x="665" y="297" width="313" height="10" rx="5" fill="#51ebba"/>
+<text x="665" y="352" font-size="20" font-weight="600">等权买入持有</text>
+<text x="1150" y="352" text-anchor="end" font-size="21" font-weight="700" fill="#f9d491">33.51%</text>
+<rect x="665" y="364" width="485" height="10" rx="5" fill="#253b56"/>
+<rect x="665" y="364" width="485" height="10" rx="5" fill="#f9d491"/>
+<text x="665" y="410" fill="#afc3de" font-size="16">IWM　 /　 EFA　 /　 GLD　　　　历史模拟 · 无实盘</text></g></svg>

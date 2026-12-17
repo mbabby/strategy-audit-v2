@@ -12,6 +12,7 @@ import research
 import research_view
 import coverage_report
 import library
+import lab
 from market import BASE
 
 LOCK = threading.Lock()
@@ -20,6 +21,7 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/lab": ("lab.html","text/html"), "/lab.js": ("lab.js","text/javascript"),
           "/research": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/example": ("examples/demo.txt", "text/plain")}
 KEY = library.KEY
@@ -95,6 +97,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in STATIC:
             file, kind = STATIC[self.path]
             return self.send((BASE/file).read_bytes(), kind)
+        if self.path == "/api/lab":
+            try:
+                return self.send(json.dumps(lab.view(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,ValueError,TypeError):
+                return self.send(b'{"error":"invalid lab archive"}',status=409)
         if self.path == "/api/sources":
             return self.send(json.dumps(research_view.payload(),ensure_ascii=False,allow_nan=False).encode())
         if self.path == "/api/markets":
@@ -179,7 +186,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18772), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18773), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 446" width="1200" height="446" role="img" aria-label="Strategy Audit 第八版实验复盘，34 组完成，5 组同时盈利并跑赢基准">
+<defs><linearGradient id="bg" x2="1" y2="0.7"><stop stop-color="#091325"/><stop offset="1" stop-color="#122139"/></linearGradient><pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#406689" opacity=".24"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="446" rx="22" fill="url(#bg)"/><rect width="1200" height="446" rx="22" fill="url(#dot)"/>
+<path d="M617 36 V410" stroke="#354860"/>
+<path d="M48 78 L66 42 H81 L63 78Z M73 78 L91 42 H106 L88 78Z" fill="#51ebba"/>
+<path d="M98 78 L106 62 L114 78Z" fill="#fff"/>
+<text x="130" y="68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#8da4c1" font-size="17" font-weight="600" text-anchor="start" letter-spacing="2">QUANTITATIVE RESEARCH</text>
+<text x="41" y="158" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#edf5ff" font-size="71" font-weight="700" text-anchor="start" letter-spacing="-3">Strategy Audit</text>
+<text x="48" y="210" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#eff6ff" font-size="31" font-weight="600" text-anchor="start" letter-spacing="0">用真实行情检验交易假设</text>
+<text x="49" y="254" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#a6b9d4" font-size="20" font-weight="500" text-anchor="start" letter-spacing="0">源码与论文取证    /    独立回测    /    逐笔核对</text>
+<path d="M48 301 H563" stroke="#30435e"/>
+<text x="49" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#eaf4ff" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">60</text>
+<text x="49" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">研究来源</text>
+<text x="240" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#eaf4ff" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">34</text>
+<text x="240" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">完成实验</text>
+<text x="419" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#51ebba" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">0</text>
+<text x="419" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">通过显著性校正</text>
+<text x="665" y="58" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#fff" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0">V8    /    历史实验</text>
+<text x="1150" y="58" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#afc3de" font-size="17" font-weight="500" text-anchor="end" letter-spacing="0">2025.01 – 2026.11</text>
+<text x="819" y="104" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#b9c8de" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0">SPY</text>
+<text x="892" y="104" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#b9c8de" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0">QQQ</text>
+<text x="965" y="104" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#b9c8de" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0">510300</text>
+<text x="1038" y="104" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#b9c8de" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0">BTC</text>
+<text x="1111" y="104" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#b9c8de" font-size="16" font-weight="600" text-anchor="middle" letter-spacing="0">ETH</text>
+<text x="665" y="139" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#c2d2e9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">1/20</text>
+<rect x="788" y="120" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="861" y="120" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="934" y="120" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="1007" y="120" width="62" height="25" rx="5" fill="#ffbe75"/>
+<rect x="1080" y="120" width="62" height="25" rx="5" fill="#ffbe75"/>
+<text x="665" y="174" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#c2d2e9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">5/20</text>
+<rect x="788" y="155" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="861" y="155" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="934" y="155" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="1007" y="155" width="62" height="25" rx="5" fill="#ffbe75"/>
+<rect x="1080" y="155" width="62" height="25" rx="5" fill="#ffbe75"/>
+<text x="665" y="209" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#c2d2e9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">5/20 ×</text>
+<rect x="788" y="190" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="861" y="190" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="934" y="190" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="1007" y="190" width="62" height="25" rx="5" fill="#ffbe75"/>
+<rect x="1080" y="190" width="62" height="25" rx="5" fill="#ffbe75"/>
+<text x="665" y="244" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#c2d2e9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">5/30</text>
+<rect x="788" y="225" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="861" y="225" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="934" y="225" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="1007" y="225" width="62" height="25" rx="5" fill="#ffbe75"/>
+<rect x="1080" y="225" width="62" height="25" rx="5" fill="#51ebba"/>
+<path d="M1106 237 l4 4 l7 -8" fill="none" stroke="#102836" stroke-width="2.5"/>
+<text x="665" y="279" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#c2d2e9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">10/60</text>
+<rect x="788" y="260" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="861" y="260" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="934" y="260" width="62" height="25" rx="5" fill="#25334b"/>
+<path d="M952 280 l15 -15 m-4 15 l15 -15" stroke="#7b8ea8" stroke-width="2"/>
+<rect x="1007" y="260" width="62" height="25" rx="5" fill="#51ebba"/>
+<path d="M1033 272 l4 4 l7 -8" fill="none" stroke="#102836" stroke-width="2.5"/>
+<rect x="1080" y="260" width="62" height="25" rx="5" fill="#51ebba"/>
+<path d="M1106 272 l4 4 l7 -8" fill="none" stroke="#102836" stroke-width="2.5"/>
+<text x="665" y="314" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#c2d2e9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">20/100</text>
+<rect x="788" y="295" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="861" y="295" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="934" y="295" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="1007" y="295" width="62" height="25" rx="5" fill="#ffbe75"/>
+<rect x="1080" y="295" width="62" height="25" rx="5" fill="#51ebba"/>
+<path d="M1106 307 l4 4 l7 -8" fill="none" stroke="#102836" stroke-width="2.5"/>
+<text x="665" y="349" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#c2d2e9" font-size="18" font-weight="500" text-anchor="start" letter-spacing="0">50/200</text>
+<rect x="788" y="330" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="861" y="330" width="62" height="25" rx="5" fill="#5489d4"/>
+<rect x="934" y="330" width="62" height="25" rx="5" fill="#51ebba"/>
+<path d="M960 342 l4 4 l7 -8" fill="none" stroke="#102836" stroke-width="2.5"/>
+<rect x="1007" y="330" width="62" height="25" rx="5" fill="#d7729b"/>
+<rect x="1080" y="330" width="62" height="25" rx="5" fill="#ffbe75"/>
+<rect x="665" y="372" width="14" height="14" rx="3" fill="#51ebba"/>
+<text x="689" y="386" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#d7e4f5" font-size="17" font-weight="500" text-anchor="start" letter-spacing="0">盈利且跑赢   5</text>
+<rect x="920" y="372" width="14" height="14" rx="3" fill="#ffbe75"/>
+<text x="944" y="386" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#d7e4f5" font-size="17" font-weight="500" text-anchor="start" letter-spacing="0">亏损但跑赢   9</text>
+<rect x="665" y="404" width="14" height="14" rx="3" fill="#5489d4"/>
+<text x="689" y="418" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#d7e4f5" font-size="17" font-weight="500" text-anchor="start" letter-spacing="0">盈利但落后   19</text>
+<rect x="920" y="404" width="14" height="14" rx="3" fill="#d7729b"/>
+<text x="944" y="418" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#d7e4f5" font-size="17" font-weight="500" text-anchor="start" letter-spacing="0">亏损且落后   1</text>
+</svg>

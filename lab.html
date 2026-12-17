@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>假设实验室 · Strategy Audit V9</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/lab.js"></script>
+<style>
+main{padding:30px 0 64px}
+.hero{background:radial-gradient(#ffffff11 1px,transparent 1px) 0 0/19px 19px,linear-gradient(118deg,#0a1426,#172c45);color:#f1f7ff;padding:32px 36px;border-radius:18px}
+.eyebrow{font-size:12px;font-weight:650;color:#50e4bb;letter-spacing:2px}
+h1{font-size:34px;margin:8px 0}.hero p,.hero small{color:#c0d2e7}.hero strong{font-size:44px;line-height:1.2;color:#6af2cc;letter-spacing:-2px}
+#groups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+#groups button{height:auto;text-align:left;display:block;padding:20px 22px;border-radius:14px}
+#groups [aria-pressed=true]{border:1px solid #05866a;box-shadow:0 0 0 2px #12ad8815}
+#groups b{font-size:16px}#groups strong{font-size:29px;display:block;line-height:1.35;margin:10px 0 2px}
+.positive{color:#006f57}.negative{color:#b95035}
+#groups span,#groups small,.note,aside,dt{color:#526978}#groups small{display:block;margin-top:8px;font-size:13px}
+#groups i{background:#e4f4ed;color:#116851;font-style:normal;border-radius:5px;padding:4px 8px;margin-right:10px}
+.note{font-size:13px;margin:12px 0 24px}
+#h01,article{background:white;border:1px solid #dfe6ea;border-radius:14px;padding:20px 24px}
+#h01 p{margin-top:6px}#h01 small{color:var(--muted)}
+.head{margin:30px 0 14px}#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{overflow-wrap:anywhere}article h3{font-size:17px}
+article h3 small{color:#588181;margin-right:12px;letter-spacing:1px}article p{margin:9px 0}
+aside{font-size:13px;background:#f3f6f9;padding:10px 14px;border-radius:8px}
+aside.learn{color:#07594b;background:#eaf7f1;margin-top:10px}
+aside a{font-weight:650;text-decoration:underline}
+summary{font-weight:600;color:var(--green);cursor:pointer;margin-top:12px}
+dt{float:left;clear:left}dd{margin:8px 0 8px 82px}
+article:target{outline:2px solid #00906d}
+#stamp{overflow-wrap:anywhere}
+@media(max-width:880px){#groups,#items{grid-template-columns:1fr}#groups button{padding:14px 18px}#groups strong{float:right;font-size:20px;margin:0}#groups span{display:block}article,.hero{padding:18px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/lab" aria-current="page">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V9</small></div></header>
+<main class="wrap">
+<div class="hero bar"><div><div class="eyebrow">STRATEGY AUDIT　 /　 EXPERIMENT 09</div>
+<h1>失败经验能帮 AI 找到更好的策略吗？</h1>
+<p id="status" aria-live="polite">正在读取本机实验档案…</p></div>
+<div id="score" hidden><strong id="count"></strong><br><small>通过全部检验</small></div></div>
+<div id="ready" hidden>
+<div id="groups" aria-label="选择实验组"></div>
+<p class="note" id="baseline"></p>
+<section id="h01"><h2>H01　均线离场比随机空仓更好吗？</h2></section>
+<div class="bar head"><h2 id="title">实验记录</h2>
+<select id="round" aria-label="筛选轮次"><option value="0">全部轮次</option><option value="1">第一轮</option><option value="2">第二轮</option><option value="3">第三轮</option></select></div>
+<div id="items"></div>
+<p class="note" id="stamp"></p>
+</div>
+</main>
+</body>
+</html>
