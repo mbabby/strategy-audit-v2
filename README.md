@@ -1,8 +1,25 @@
-<p><img src="assets/v15.svg" width="100%" alt="Strategy Audit V15。十年里 AI 有两年跑赢动态基准，年化收益落后 2.94 个百分点。"></p>
+<p><img src="assets/v16.svg" width="100%" alt="Strategy Audit V16。120 个月中启用主动策略 6 次，年化多赚 1.38 个基点。"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v15.0.0"><b>V15.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v16.0.0"><b>V16.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## 何时主动，何时继续持有被动组合？
+
+每年重选被动基准，每月用过去 48 个完整月份训练近邻模型。只有预期增益足以覆盖往返成本和不确定性，且满足胜率与风险限制，才把每类资产中最多四分之一的仓位交给主动规则。
+
+| 2016–2025 年 | 年化净收益 | 最大回撤 | 年化双边换手 |
+|---|---:|---:|---:|
+| AI 按月决策 | 6.778% | 25.84% | 0.90 倍 |
+| 同风险控制被动组合 | 6.765% | 25.84% | 0.77 倍 |
+| 每月启用主动规则 | 6.483% | 25.37% | 2.08 倍 |
+| 原动态基准，未加月度风险调整 | 10.138% | 27.49% | 0.45 倍 |
+
+**持续超额收益未获验证。** 120 个月中只有 6 个月启用主动规则，全部集中在 2022 年。把这 6 个月在当年重新排列，924 种组合中有 883 种净收益更高。模拟基金从登记后开始计值，历史回测不计入前瞻净值。
+
+[实验报告及前瞻登记](docs/v16.md) · [月度决策](docs/v16-decisions.csv) · [逐年收益](docs/v16-annual.csv) · [七组对照](docs/v16-metrics.csv) · [个股辅助检查](docs/v16-stocks.csv)
+
+<details><summary>前几版的实验结论</summary>
 
 ## AI 能持续跑赢简单配置吗？
 
@@ -19,8 +36,6 @@
 **持续性检验未通过。** AI 在 2022 和 2025 年超过主基准。固定四类等权组合在收益和三项风险上都优于 AI。锁定 2025 年规则后，2026 年至 12 月 15 日累计净收益为 −1.55%，动态基准为 +2.05%。
 
 [方法、逐年结果及局限](docs/v15.md) · [收益风险表](docs/v15-metrics.csv) · [能力拆分](docs/v15-skills.csv) · [810 组基准记录](docs/v15-frontier.csv) · [月收益](docs/v15-monthly.csv)
-
-<details><summary>前几版的实验结论</summary>
 
 ## AI 降低回撤，靠选行业还是降仓位？
 
@@ -89,17 +104,34 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v15.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v16.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
-python3 run.py frontier audit
+python3 run.py mandate audit
 python3 run.py serve --offline --open
 ```
 
-打开[基准前沿](http://127.0.0.1:18779/frontier)查看已发布的匿名实验快照。生成本机实验后优先展示本机结果。
+打开[模拟基金](http://127.0.0.1:18780/mandate)或[基准前沿](http://127.0.0.1:18780/frontier)查看已发布的匿名实验快照。生成本机实验后优先展示本机结果。
 
-<details open><summary><b>运行 V15 动态基准实验</b></summary>
+<details open><summary><b>运行 V16 月度决策与前瞻模拟</b></summary>
+
+新建历史实验需要公开行情、网络、curl 和 DuckDB。V16 的近邻模型在本机训练，无需大模型额度。
+
+```sh
+python3 -m pip install --target core/data/pydeps duckdb==1.3.2
+python3 run.py frontier build
+python3 run.py mandate run
+python3 run.py mandate verify
+python3 tests/replay_mandate.py
+python3 run.py mandate sensitivity
+```
+
+另可在构建 V13 面板后运行 `python3 run.py mandate stocks`。前瞻基金使用独立本地登记。在最近一个美股交易日结束并完成数据发布后、下一开盘前至少五分钟，执行一次 `python3 run.py paper register`。用 `python3 run.py paper status` 查看，下一个交易日完成后运行 `python3 run.py paper tick` 和 `python3 run.py paper audit`。新克隆不带个人账本或设备定时任务。不要覆盖现有登记目录。
+
+</details>
+
+<details><summary><b>运行 V15 动态基准实验</b></summary>
 
 使用 Python 3.9 至 3.13、curl 和已登录的 Codex CLI。首次建库访问公开行情及利率。首次研究调用模型 10 次，只发送受限规则和以往模拟反馈。需要模型额度，重新生成的提案会变化。个股附加检查可选，需先构建 V13 历史数据面板。
 
@@ -125,7 +157,7 @@ python3 run.py fund verify
 python3 tests/replay_portfolio.py
 ```
 
-启动研究台后打开[本机组合研究](http://127.0.0.1:18779/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+启动研究台后打开[本机组合研究](http://127.0.0.1:18780/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
 
 </details>
 
@@ -141,7 +173,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18779/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18780/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -158,7 +190,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18779/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18780/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
@@ -184,6 +216,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 模拟基金 | [近邻判断](mandate/decision.py) · [对照实验](mandate/study.py) · [行情](mandate/feed.py) · [前瞻账本](mandate/paper.py) |
 | 动态基准 | [候选配置](frontier/policy.py) · [年度决策](frontier/study.py) · [归因及检验](frontier/evaluate.py) · [独立市场](frontier/transfer.py) |
 | 组合研究 | [报价](portfolio/data.py) · [净值账本](portfolio/engine.py) · [AI 提案](portfolio/search.py) · [前沿与选择](portfolio/study.py) · [报告](portfolio/report.py) |
 | 因子进化 | [历史财报](evolution/financials.py) · [交易与退市](evolution/panel.py) · [模型反馈](evolution/learning.py) · [配对检验](evolution/evaluate.py) |

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模拟基金 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/mandate.js"></script>
+<link rel="stylesheet" href="/fund.css"><style>
+.lead{grid-template-columns:1.2fr 1fr;align-items:center}
+#book{padding:16px 20px;border-radius:14px;background:#ffffff0d}
+#book div{padding:8px 0;border-bottom:1px solid #ffffff24}#book div:last-child{border:0}
+#book b{color:#7df4cd}#grid{display:grid;grid-template-columns:50px repeat(12,minmax(25px,1fr));gap:5px;align-items:center}
+#grid span{font-size:12px;color:#4b6373;text-align:center}#grid button{height:27px;justify-content:center;background:#e4ecef;font-size:11px;border:none;border-radius:5px;color:#344e5a;padding:0}
+#grid .on{background:#00856c;color:white}#grid [aria-pressed=true]{outline:2px solid #eb9745}
+#history{border-left:4px solid #d7953b;padding:0 12px;margin:28px 0 15px}
+#evidence b{font-size:16px}#evidence{display:flex;gap:16px 28px;flex-wrap:wrap}
+#evidence span{display:block;font-size:12px;color:#587181}
+@media(max-width:850px){.lead{grid-template-columns:1fr}#grid{min-width:450px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/mandate" aria-current="page">模拟基金</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V16</small>
+</div></header>
+<main class="wrap">
+<p id="status" role="status">正在核对实验档案…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>PAPER FUND　/　16</small><h1>前瞻模拟基金</h1></div><span class="hint">仅模拟 · 美元计价 · 无实盘接口</span></div>
+<section class="lead">
+<div><span id="when"></span><h2 id="action"></h2><div id="numbers"></div><p id="why"></p></div>
+<div id="book"></div></section>
+<div id="history"><h2>历史对照实验</h2><p class="hint" id="label"></p></div>
+<section class="panel pad">
+<div class="bar"><div><h2 id="headline"></h2><p>选择月份检查当时的依据。绿色为主动，浅灰为被动。格内数字为主动规则相对被动的当月表现，单位为基点。</p></div>
+<select id="month" aria-label="决策月份"></select></div>
+<div class="pair"><div class="overflow" style="padding:6px 4px"><div id="grid"></div></div>
+<div id="inspect"><small id="window"></small><h2 id="pick"></h2><div id="point"></div><p id="reason"></p></div></div></section>
+<section class="panel"><div class="bar pad"><div><h2>七组净收益对照</h2><p>单边成本 10 基点，主动组合最多替换各类别四分之一的持仓。年度之间不清仓。</p></div>
+<select id="period" aria-label="表格期间" style="max-width:100%"><option value="main">十轮 · 2016–2025</option><option value="follow">延伸 · 2026 至 12 月 15 日</option></select></div>
+<div class="overflow"><table id="matrix"></table></div><div id="evidence" class="pad"></div></section>
+<section class="panel pad"><h2>主动时机有没有价值？</h2><p id="timing"></p><div class="overflow"><table id="years"></table></div></section>
+<footer id="hash"></footer></div></main></body></html>

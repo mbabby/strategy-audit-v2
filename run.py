@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    mandate=sub.add_parser("mandate",help="V16 主动投资判断与七组对照")
+    mandate.add_argument("task",choices=("run","verify","audit","sensitivity","stocks"))
+    paper=sub.add_parser("paper",help="V16 独立前瞻模拟基金")
+    paper.add_argument("task",choices=("register","tick","status","audit"))
     frontier=sub.add_parser("frontier",help="V15 动态基准与基金经理能力拆分")
     frontier.add_argument("task",choices=("build","run","report","verify","audit"))
     fund=sub.add_parser("fund",help="V14 组合前沿与五组逐年实验")
@@ -36,6 +40,25 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="mandate":
+        if args.task=="stocks":
+            from mandate.stocks import run
+            run()
+            return
+        if args.task=="sensitivity":
+            from mandate.sensitivity import run
+            run()
+            return
+        from mandate import study
+        if args.task=="audit":
+            study.audit()
+        else:
+            study.run(args.task=="verify")
+        return
+    if action=="paper":
+        from mandate import paper
+        paper.run(args.task)
+        return
     if action=="frontier":
         if args.task=="audit":
             from frontier.public import audit
