@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    iq=sub.add_parser("intelligence",help="V18 机构行为、行业假设和六组对照")
+    iq.add_argument("task",choices=("download","build","rebuild","inspect","run","verify","audit","export"))
+    iq.add_argument("--cik",type=int,default=1067983)
+    iq.add_argument("--as-of",default="2025-12-31")
     sub.add_parser("recovery",help="V17 风险恢复与公开披露研究").add_argument(
         "task",choices=("run","verify","audit","download","learn","recheck","release","export"))
     sub.add_parser("challenger",help="V17 独立模拟基金").add_argument(
@@ -44,6 +48,29 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="intelligence":
+        import json
+        from intelligence import sources,accounts,holdings,panel,database,study,public
+        if args.task=="download":
+            from evolution.sources import download
+            from recovery.study import macro
+            panel.policy_data(True)
+            macro(True)
+            download()
+            sources.archive(True)
+        elif args.task in ("build","rebuild"):
+            check=args.task=="rebuild"
+            accounts.build(check)
+            holdings.build(check)
+            if not check:
+                database.build()
+        elif args.task=="inspect":
+            print(json.dumps(database.inspect(args.cik,args.as_of),ensure_ascii=False))
+        elif args.task in ("audit","export"):
+            (public.audit if args.task=="audit" else public.export)()
+        else:
+            study.run(args.task=="verify")
+        return
     if action=="recovery":
         from recovery import study
         if args.task=="audit":

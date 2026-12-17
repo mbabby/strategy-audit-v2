@@ -1,8 +1,27 @@
-<p><img src="assets/v17.svg" width="100%" alt="五次大跌后，V17 最初五个交易日的收益均落后于 V16。"></p>
+<p><img src="assets/v18.svg" width="100%" alt="V18 十轮对照，多维融合年化净收益 7.26%，V17 为 7.44%"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v17.0.0"><b>V17.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v18.0.0"><b>V18.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## 机构持仓、年报和政策能提高收益吗？
+
+**融合组只在十年中的两年超过 V17。** 先按公开日期整理机构持仓，再让模型组合基本面、研发、资本开支、政策关注和宏观条件。每年只用此前已完成的月份选择假设，固定后再看下一年。
+
+| 2016–2025 | 年化净收益 | 最大回撤 |
+|---|---:|---:|
+| A　动态被动基准 | 10.14% | 27.49% |
+| B　V17 风险管理 | 7.44% | 20.30% |
+| C　企业基本面 | 7.34% | 20.30% |
+| D　机构行为 | 6.97% | 20.29% |
+| E　技术、宏观与政策 | 6.83% | 20.68% |
+| F　多维融合 | 7.26% | 20.84% |
+
+从 458 份机构申报中核对通过 418 份，130 份在评估期进入信号。新增四组只改变美国股票的行业配置。V16 和 V17 的独立模拟基金继续按原规则运行。
+
+[结论与限制](docs/v18.md) · [方法与复核](docs/v18-methods.md) · [年度收益](docs/v18-annual.csv) · [候选假设](docs/v18-candidates.csv) · [机构汇总](docs/v18-managers.csv) · [逐份申报](docs/v18-filings.csv)
+
+<details><summary>前几版的实验结论</summary>
 
 ## 下跌时少亏，反弹时能跟上吗？
 
@@ -18,8 +37,6 @@
 2016–2025 年，SPY 出现 5 个至少跌 10% 的回撤区间。谷底只用于评分。两只前瞻模拟基金从同一天独立记账，按共同结算日比较。另行核对 11 家机构的 100 份披露，跟踪集中度和权重变化。两只基金均不跟单。
 
 [实验报告与前瞻规则](docs/v17.md) · [年度](docs/v17-annual.csv) · [九组指标](docs/v17-metrics.csv) · [反弹诊断](docs/v17-diagnostic.csv) · [机构研究](docs/v17-mentors.csv) · [披露索引](docs/v17-filings.csv)
-
-<details><summary>前几版的实验结论</summary>
 
 ## 何时主动，何时继续持有被动组合？
 
@@ -119,15 +136,17 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v17.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v18.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
-python3 run.py recovery audit
+python3 run.py intelligence audit
 python3 run.py serve --offline --open
 ```
 
-打开[双基金观察](http://127.0.0.1:18781/recovery)或[基准前沿](http://127.0.0.1:18781/frontier)查看已发布的匿名实验快照。生成本机实验后优先展示本机结果。
+打开[机构研究](http://127.0.0.1:18782/intelligence)或[基准前沿](http://127.0.0.1:18782/frontier)查看已发布的匿名实验快照。生成本机实验后优先展示本机结果。
+
+[V18 数据下载、持仓查询和十轮复核](docs/v18-methods.md#复核命令)
 
 [V17 回测、复算与模拟操作说明](docs/v17.md#reproduce)。新克隆不含前瞻账本，公开快照与模拟收益分开显示。
 
@@ -174,7 +193,7 @@ python3 run.py fund verify
 python3 tests/replay_portfolio.py
 ```
 
-启动研究台后打开[本机组合研究](http://127.0.0.1:18781/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+启动研究台后打开[本机组合研究](http://127.0.0.1:18782/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
 
 </details>
 
@@ -190,7 +209,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18781/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18782/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -207,7 +226,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18781/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18782/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
@@ -233,6 +252,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 机构研究 | [长期行为库](intelligence/database.py) · [因子面板](intelligence/panel.py) · [假设生成](intelligence/learn.py) · [六组实验](intelligence/study.py) |
 | 风险恢复 | [风险规则](recovery/risk.py) · [九组对照](recovery/study.py) · [双基金比较](recovery/contest.py) · [机构研究](recovery/mentors.py) |
 | 模拟基金 | [近邻判断](mandate/decision.py) · [对照实验](mandate/study.py) · [行情](mandate/feed.py) · [前瞻账本](mandate/paper.py) |
 | 动态基准 | [候选配置](frontier/policy.py) · [年度决策](frontier/study.py) · [归因及检验](frontier/evaluate.py) · [独立市场](frontier/transfer.py) |

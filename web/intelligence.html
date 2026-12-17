@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机构研究 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/intelligence.js"></script>
+<link rel="stylesheet" href="/fund.css"><style>
+.lead{align-items:center;gap:26px;grid-template-columns:1fr 1.1fr}.lead p{margin-top:12px}
+.lead .badge{background:transparent;padding:0;color:#92f5cc;letter-spacing:1px}#numbers b{font-size:24px}
+#curve{width:100%;overflow:visible}#legend{gap:15px;flex-wrap:wrap}
+#explain{background:#edf6f4;padding:18px 22px;border-radius:12px}
+#explain h3{font-size:16px;line-height:1.7}#explain p{color:#36615a;margin-top:10px}
+#tape{display:grid;grid-template-columns:repeat(10,minmax(52px,1fr));gap:6px;min-width:600px;padding:5px}
+#tape button{flex-direction:column;justify-content:center;align-items:center;border:0;font-size:12px;height:62px;gap:4px}
+#tape button[aria-pressed="true"]{outline:2px solid #244357}
+#story{margin-top:15px}.hint,#hash{overflow-wrap:anywhere}
+#track{display:flex;gap:4px;align-items:flex-end;min-height:100px;padding:5px 0}#track a{flex:1;min-width:7px;border-radius:3px 3px 0 0}
+#track a:hover{outline:2px solid #13384e}main tr{cursor:default}
+main tr.focus{background:#ecf7f3}#message{padding:25px}.pad .bar{margin-bottom:12px}
+#manager{max-width:100%}#gap{font-size:24px;color:#23465d}
+@media(max-width:840px){.lead{grid-template-columns:1fr}.lead h2{font-size:21px}#numbers b{font-size:19px}}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/intelligence" aria-current="page">机构研究</a><a href="/recovery">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V18</small>
+</div></header>
+<main class="wrap">
+<p id="message" role="status">核验研究档案…</p>
+<div id="work" hidden>
+<div class="bar mast"><div><small>STRATEGY AUDIT　/　18</small><h1>机构行为与投资假设</h1></div><span class="hint">2016 — 2025　·　历史实验　·　不接实盘</span></div>
+<section class="lead">
+<div><small class="badge">十轮滚动检验　/　六组对照</small><h2 id="title"></h2><div id="numbers"></div><p id="summary"></p></div>
+<div><div id="legend"></div><svg id="curve" viewBox="0 0 540 186" role="img" aria-label="动态基准、V17 与多维融合的月末净值"></svg></div></section>
+<section class="panel"><div class="bar pad"><div><h2>六组结果</h2><p>单边成本 10 基点，保留同样的成交时点。C 至 F 只替换 V17 美国股票部分的四分之一。</p></div>
+<select id="sort" aria-label="排序"><option value="name">按实验分组</option><option value="cagr">按年化收益</option><option value="drawdown">按最大回撤</option></select></div>
+<div class="overflow"><table id="matrix"></table></div></section>
+<section class="panel pad"><div class="bar"><div><h2>AI 选了什么假设？</h2><p>选择一个年度。格内为相对 V17 的当年收益差，单位为百分点。</p></div>
+<select id="arm" aria-label="假设组"></select></div>
+<div class="overflow"><div id="tape"></div></div>
+<div class="pair" id="story"><div id="explain"><h3 id="best"></h3><p id="origin"></p></div>
+<div><small id="year"></small><h2 id="gap"></h2><p id="record"></p></div></div></section>
+<section class="panel pad"><div class="bar"><div><h2>机构持仓档案</h2><p id="coverage"></p></div><select id="manager" aria-label="申报机构"></select></div>
+<div class="overflow"><div id="track"></div></div>
+<div class="bar"><small id="first"></small><small id="caption"></small><small id="last"></small></div>
+<p id="detail"></p><p>柱高为披露的前五大证券集中度。绿色表示进入过十轮实验，灰色仅供观察。点击柱子打开 SEC 申报索引。缺失季度不补值。</p></section>
+<section class="panel pad"><h2>逐项移除信息后，融合组会怎样？</h2><p>保留每年选出的规则，单独移除一个输入再计算。各项影响可能相互重叠。</p><div class="overflow"><table id="effects"></table></div></section>
+<footer id="hash"></footer></div></main></body></html>

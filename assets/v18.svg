@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V18 六组十年年化净收益，多维融合为 7.26%，V17 为 7.44%">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="140" fill="#77e4c2" font-size="17" letter-spacing="2">V18　/　INVESTOR RESEARCH</text>
+<g font-size="41" font-weight="700"><text x="46" y="205">从机构持仓中，</text><text x="46" y="266">AI 学到了什么？</text></g>
+<text x="48" y="330" font-size="20" fill="#cae0eb">11 家机构　·　418 份报告　·　10 轮对照</text>
+<text x="48" y="371" font-size="17" fill="#8fb4c7">2016 — 2025　 /　仅模拟研究</text>
+<rect x="580" y="42" width="574" height="338" rx="19" fill="#ffffff" opacity=".05"/>
+<text x="613" y="83" font-size="19" font-weight="600">六组年化净收益</text>
+<g font-size="17" fill="#d0e4ed"><text x="613" y="124">A　动态基准</text><rect x="760" y="109" width="271.7" height="16" rx="3" fill="#7badc7"/><text x="1057" y="124">10.14%</text>
+<text x="613" y="167">B　V17 风控</text><rect x="760" y="152" width="199.3" height="16" rx="3" fill="#ffbd7c"/><text x="1057" y="167">7.44%</text>
+<text x="613" y="210">C　基本面</text><rect x="760" y="195" width="196.8" height="16" rx="3" fill="#7badc7"/><text x="1057" y="210">7.34%</text>
+<text x="613" y="253">D　机构行为</text><rect x="760" y="238" width="186.7" height="16" rx="3" fill="#7badc7"/><text x="1057" y="253">6.97%</text>
+<text x="613" y="296">E　技术与政策</text><rect x="760" y="281" width="183.1" height="16" rx="3" fill="#7badc7"/><text x="1057" y="296">6.83%</text>
+<text x="613" y="339">F　多维融合</text><rect x="760" y="324" width="194.6" height="16" rx="3" fill="#65efc3"/><text x="1057" y="339">7.26%</text></g></g></svg>
