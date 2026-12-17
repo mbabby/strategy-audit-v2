@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    cognition=sub.add_parser("cognition",help="V22 企业认知、盲评与预测检验")
+    cognition.add_argument("task",choices=("weights","prepare","infer","memo","history","run","verify","export","audit","inspect"))
+    cognition.add_argument("--cik",type=int,help="SEC issuer identifier")
+    cognition.add_argument("--acc",help="10-K accession")
     read=sub.add_parser("reading",help="V21 企业深度研究与论点反证")
     read.add_argument("task",choices=("download","build","rebuild","run","verify","audit","export","inspect"))
     read.add_argument("--ticker",default="AAPL")
@@ -60,6 +64,37 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="cognition":
+        from cognition import analyst,archive,panel,study,report
+        if args.task=="weights":
+            analyst.weights(True)
+        elif args.task=="prepare":
+            archive.build()
+            panel.prepare()
+            study.protocol()
+        elif args.task=="history":
+            import json
+            if not args.cik:
+                parser.error("history requires --cik")
+            print(json.dumps(report.history(args.cik),indent=2))
+        elif args.task=="memo":
+            from cognition import memo
+            memo.prepare(args.acc)
+        elif args.task=="infer":
+            import subprocess
+            study.protocol(True)
+            python=archive.HOME/"env/bin/python"
+            subprocess.run([str(python) if python.is_file() else sys.executable,str(analyst.HERE/"analyst.py")],check=True)
+        elif args.task in ("run","verify"):
+            if args.task=="verify":
+                panel.prepare(True)
+            study.run(args.task=="verify")
+        elif args.task=="inspect":
+            import json
+            print(json.dumps(report.inspect(args.acc),ensure_ascii=False,indent=2))
+        else:
+            getattr(report,args.task)()
+        return
     if action=="reading":
         import json
         from reading import sources,mirror,index,study

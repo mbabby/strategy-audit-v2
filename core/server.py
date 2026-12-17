@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/cognition": ("cognition.html","text/html"),
+          "/cognition.js": ("cognition.js","text/javascript"),
           "/reading": ("reading.html","text/html"),
           "/reading.js": ("reading.js","text/javascript"),
           "/earning": ("earning.html","text/html"),
@@ -122,6 +124,20 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path in ("/api/cognition","/api/cognition/cases"):
+            from cognition import report
+            try:
+                result=report.snapshot() if self.path=="/api/cognition" else report.cases()
+                return self.send(json.dumps(result,ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError):
+                return self.send(b'{"error":"invalid V22 archive"}',status=409)
+        match=re.fullmatch(r"/api/cognition/(\d{10}-\d{2}-\d{6})",self.path)
+        if match:
+            from cognition.report import inspect
+            try:
+                return self.send(json.dumps(inspect(match[1]),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,ValueError,TypeError,StopIteration):
+                return self.send(b'{"error":"no local opinion"}',status=404)
         if self.path == "/api/reading":
             from reading.report import snapshot
             try:
@@ -314,7 +330,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18785), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18786), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:
