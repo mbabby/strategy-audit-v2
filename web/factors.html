@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因子研究 · Strategy Audit</title>
+<link rel="stylesheet" href="/library.css">
+<script defer src="/factors.js"></script>
+<style>
+main{padding:26px 0 80px}main>section,.panel{margin-bottom:18px}.lead{background:linear-gradient(115deg,#0c1930,#173956);border-radius:18px;color:white;padding:25px 30px;display:grid;grid-template-columns:1fr 42%;gap:25px}.lead h1{margin:7px 0}.lead p,.lead small{color:#c1d1e1}.lead strong{color:#81eac6;letter-spacing:2px;font-size:12px}.lead svg{width:100%;height:96px;display:block}.lead .bar{font-size:12px;color:#b3d3df}.pad{padding:20px 24px}.hint,footer{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.nums{display:flex;gap:28px;margin-top:14px;flex-wrap:wrap}.nums b{display:block;font-size:24px}.nums small{display:block}#list td,#list th{font-size:13px;text-align:right;padding:10px 14px;width:auto}#list td:nth-child(2),#list th:nth-child(2){text-align:left}#list button{min-width:170px}#list .good{color:#00735d}#list .bad{color:#af452c}.reasons{color:#8c441a;background:#fff3e3;padding:10px 14px;border-radius:8px;margin-top:14px}.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.pair p{margin:7px 0}.pair h3{font-size:18px}.col{display:flex;align-items:center;gap:12px}.col span{width:7em}.col b{font-size:13px}.rail{flex:1;background:#edf2f5;border-radius:6px;height:8px}.rail i{display:block;background:#198c79;border-radius:6px;height:100%}#data{display:grid;gap:10px}.pad select{max-width:220px}#status{margin-top:16px}
+@media(max-width:850px){.lead,.pair{grid-template-columns:1fr;gap:14px}.nums{gap:14px}.nums b{font-size:20px}.pad,.lead{padding:16px}.lead h1{font-size:25px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/factors" aria-current="page">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V12</small>
+</div></header>
+<main class="wrap">
+<div id="status" role="status">正在核对本机研究档案…</div>
+<div hidden id="work">
+<section class="lead">
+<div><strong>FACTOR RESEARCH　/　12</strong><h1>组合因子能跑赢单因子吗？</h1>
+<p>在当月指数成员中选取得分最高的五分之一，次月开盘买入。按同一股票池核算单因子和等权对照。</p><div class="nums" id="numbers"></div></div>
+<div><div class="bar"><b>历史成分中可用的行情</b><span id="mean"></span></div>
+<svg id="curve" viewBox="0 0 480 100" preserveAspectRatio="none" role="img" aria-label="各月行情覆盖率，纵轴从零至百分之百"></svg>
+<div class="bar"><span>2014</span><span>2017</span><span>2020</span><span>2023</span><span>2025</span></div>
+<small id="floor"></small></div></section>
+<section class="panel" style="margin-top:18px">
+<div class="pad bar"><div><h2>两组假设，同一套检验</h2><p class="hint">月均差值以基点计，100 基点为 1 个百分点。点选行查看证据与淘汰原因。</p></div>
+<select aria-label="研究阶段" id="phase"><option value="test">留出期　2023 – 2025</option><option value="check">验证期　2020 – 2022</option><option value="train">探索期　2014 – 2019</option></select></div>
+<div class="overflow"><table id="list"><thead><tr><th>编号</th><th>假设</th><th>月数</th><th>相对等权</th><th>相对较强单因子</th><th>双倍成本</th><th>延迟一日</th><th>校正 p 值</th><th>最终判定</th></tr></thead><tbody></tbody></table></div></section>
+<div class="pair"><section class="panel pad" id="detail" aria-live="polite"></section>
+<section class="panel pad"><h3>样本从哪里流失？</h3><p class="hint">各月股票数量加总，同一股票可以跨月重复出现。</p><div id="data"></div><p id="limits"></p><p class="hint">价量组与财报组的标的范围不同。财报按实际申报日之后使用，历史代码复用、退市和停牌数据仍有缺口。</p></section></div>
+<footer id="proof"></footer></div></main></body></html>

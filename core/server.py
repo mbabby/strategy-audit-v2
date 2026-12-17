@@ -25,6 +25,7 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/factors": ("factors.html","text/html"), "/factors.js": ("factors.js","text/javascript"),
           "/hub": ("hub.html","text/html"), "/hub.js": ("hub.js","text/javascript"),
           "/study": ("study.html","text/html"), "/study.js": ("study.js","text/javascript"),
           "/lab": ("lab.html","text/html"), "/lab.js": ("lab.js","text/javascript"),
@@ -104,6 +105,12 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/factors":
+            from factors.study import view
+            try:
+                return self.send(json.dumps(view(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,ValueError,TypeError,KeyError):
+                return self.send(b'{"error":"invalid factor archive"}',status=409)
         if self.path == "/api/hub":
             try:
                 return self.send(json.dumps(commands.view(),ensure_ascii=False,allow_nan=False).encode())
@@ -203,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18775), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18776), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

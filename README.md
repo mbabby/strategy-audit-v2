@@ -1,8 +1,17 @@
-<p><img src="assets/v11.svg" width="100%" alt="Strategy Audit V11。1,081 个标的共 3,464,404 条日线，1,041 个通过末段检查，27 个双源抽查。"></p>
+<p><img src="assets/v12.svg" width="100%" alt="Strategy Audit V12。8 个 AI 因子组合中，5 个超过同池等权，其中 2 个超过单因子，0 个通过全部检查。"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v11.0.0"><b>V11.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v12.0.0"><b>V12.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## AI 找到的组合能带来额外收益吗？
+
+模型读取 2014 至 2019 年的月度统计，提出 4 个价量组合和 4 个财报与价量组合。锁定后统一检验。2023 至 2025 年的 34 个留出月份里，5 个组合超过当月可用股票的等权收益，只有 2 个还超过各自的两条单因子。**没有一个通过全部检查。**
+
+最容易误判的是 F2。它比同池等权每月多赚 48.09 个基点，却比其中较强的单因子少赚 27.73 个基点。用这个结果无法证明组合有用。另一个问题来自数据，补回历史股票后，P3 的月均超额从 21.95 降到 11.40 个基点。
+
+[实验与复核方法](docs/v12.md) · [分阶段结果](docs/v12-summary.csv) · [逐月覆盖](docs/v12-coverage.csv)
 
 ## 记住四年的失败，比只看上一年更好吗？
 
@@ -28,12 +37,29 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v11.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v12.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
 python3 run.py serve --open
 ```
+
+<details><summary><b>从零运行 V12 因子研究</b></summary>
+
+需要 curl、网络和已登录的 Codex CLI。首次下载使用 Python 3.9 至 3.13 及下列依赖。已有 V11 对应快照可跳过 hub build。新运行会产生新的提案。
+
+```sh
+python3 -m pip install --target core/data/pydeps xlrd==2.0.2 duckdb==1.3.2
+python3 run.py hub build
+python3 run.py factors build
+python3 run.py factors run
+python3 run.py factors verify
+python3 tests/replay_factors.py
+```
+
+运行研究台后打开[因子研究](http://127.0.0.1:18776/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+
+</details>
 
 <details><summary><b>下载行情并复核 V11 实验</b></summary>
 
@@ -57,6 +83,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 因子研究 | [历史成分](factors/data.py) · [申报日期](factors/filings.py) · [因子提案](factors/ideas.py) · [组合检验](factors/evaluate.py) |
 | 维护行情 | [下载](foundation/ingest.py) · [核对](foundation/evidence.py) · [监控](foundation/monitor.py) |
 | 复核研究 | [逐年选择](foundation/research.py) · [失败检索](foundation/recall.py) · [前瞻观察](foundation/paper.py) |
 | 查看旧实验 | [V10 风险匹配](docs/v10.md) · [V9 AI 提案](docs/v9.md) · [V8 文章复核](docs/guide-v8.md) |
