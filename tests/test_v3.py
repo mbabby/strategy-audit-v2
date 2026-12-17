@@ -22,7 +22,7 @@ def condition(name, n=2, other=0, op=">", value=0):
 
 
 def example(**values):
-    raw = json.loads(Path(__file__).with_name("examples").joinpath("plan.json").read_text())
+    raw = json.loads((audit.BASE/"examples"/"plan.json").read_text())
     rule=extract.upgrade(raw["rules"][1])
     rule.update(fee_bps=10,funding="include")
     return dict(rule, **values)

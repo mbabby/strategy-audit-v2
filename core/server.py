@@ -14,6 +14,9 @@ import coverage_report
 import library
 import lab
 from market import BASE
+import sys
+sys.path.insert(0,str(BASE.parent))
+from v10 import reports
 
 LOCK = threading.Lock()
 STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "text/css"),
@@ -21,6 +24,7 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/study": ("study.html","text/html"), "/study.js": ("study.js","text/javascript"),
           "/lab": ("lab.html","text/html"), "/lab.js": ("lab.js","text/javascript"),
           "/research": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/example": ("examples/demo.txt", "text/plain")}
@@ -96,7 +100,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path in STATIC:
             file, kind = STATIC[self.path]
-            return self.send((BASE/file).read_bytes(), kind)
+            directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
+            return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/study":
+            try:
+                return self.send(json.dumps(reports.view(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,ValueError,TypeError):
+                return self.send(b'{"error":"invalid study archive"}',status=409)
         if self.path == "/api/lab":
             try:
                 return self.send(json.dumps(lab.view(),ensure_ascii=False,allow_nan=False).encode())
@@ -186,7 +196,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18773), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18774), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

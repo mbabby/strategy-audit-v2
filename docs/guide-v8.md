@@ -1,5 +1,7 @@
 # V8 使用与复核指南
 
+> V10 目录调整后，本文命令和相对路径均以 `core/` 为起点。先从项目根目录执行 `cd core`。全部测试在根目录执行 `python3 run.py test`。本文中的旧行情日期专供复算，最新日线见[数据说明](data.md)。
+
 输入交易策略文章，按原文核对信号、历史行情、净收益和交易笔数。仅保留通过汇总核对的规则。使用真实历史快照，无账户接入和下单功能。
 
 ## 本地启动
@@ -9,14 +11,14 @@ macOS 或 Linux，Python 3.9+，使用标准库。macOS 可双击「启动研究
 ```sh
 python3 server.py --open
 python3 audit.py --demo
-python3 -m unittest -v
+python3 ../run.py test
 ```
 
-打开 [自动发现](http://127.0.0.1:18773/discover)、[本机策略库](http://127.0.0.1:18773/) 或 [文章复核](http://127.0.0.1:18773/research)，若端口占用请查看终端。关闭终端停止服务。公共仓库不含私人研究记录。新安装的策略库为空，离线自检和内置示例不入库。
+打开 [自动发现](http://127.0.0.1:18774/discover)、[本机策略库](http://127.0.0.1:18774/) 或 [文章复核](http://127.0.0.1:18774/research)，若端口占用请查看终端。关闭终端停止服务。公共仓库不含私人研究记录。新安装的策略库为空，离线自检和内置示例不入库。
 
 ## 源码与论文
 
-打开[源码与论文](http://127.0.0.1:18773/sources)。本机 Codex CLI 需要登录，深读一份材料最多调用两次。可先用 `--reviews 0` 仅检查索引和信号线索。只提交可公开的材料。GitHub ZIP 直接在内存中读取，不运行外部代码、Notebook 或安装脚本。只读取部分完整候选文件，扫描可能漏掉多文件策略。公开仓库也可能包含敏感数据，程序仅对常见密钥模式做初筛。论文是 arXiv 公开版本，不代表同行评审背书。
+打开[源码与论文](http://127.0.0.1:18774/sources)。本机 Codex CLI 需要登录，深读一份材料最多调用两次。可先用 `--reviews 0` 仅检查索引和信号线索。只提交可公开的材料。GitHub ZIP 直接在内存中读取，不运行外部代码、Notebook 或安装脚本。只读取部分完整候选文件，扫描可能漏掉多文件策略。公开仓库也可能包含敏感数据，程序仅对常见密钥模式做初筛。论文是 arXiv 公开版本，不代表同行评审背书。
 
 论文解析使用 pypdfium2，优先使用环境变量 SA_PDF_PYTHON 指定的解释器，随后尝试本机 Codex 运行环境或当前 Python。可单独准备依赖。
 
@@ -44,12 +46,12 @@ python3 research_export.py
 
 ## 行情与旧规则重跑
 
-打开[行情与重跑](http://127.0.0.1:18773/markets)查看快照完整性、旧规则处理结果和股票对照实验。时间截止 2026-11-30。加密资产可离线回测。股票行情仅保存在本机，公开仓库不带第三方股票快照。
+打开[行情与重跑](http://127.0.0.1:18774/markets)查看快照完整性、旧规则处理结果和股票对照实验。时间截止 2026-11-30。加密资产可离线回测。股票行情仅保存在本机，公开仓库不带第三方股票快照。
 
 ```sh
 python3 build_equities.py
 python3 coverage_report.py
-python3 replay.py --from-runs ../strategy-audit-v6/runs
+python3 replay.py --from-runs ../../strategy-audit-v6/runs
 ```
 
 第一条使用 curl 下载 Yahoo Finance 和腾讯行情到本地缓存。第二条独立核验各快照、逐日对照现货小时线和原生日线的开高低收，生成 `runs/coverage.json`、`feeds.csv` 与 `controls.csv`。两项固定均线实验只检验工程链路，不作为原文复现或策略入库依据。第三条按需运行，仅针对拥有旧自动发现记录的本机用户。它会重新抓取未缓存的文章并调用 Codex。输入归档保存在忽略目录 `runs/inputs/`，之后可直接运行 `python3 replay.py`，结果见 `runs/replay.json`。仅使用可信本地归档。切勿公开含原文的复核包、行情副本或个人日志。
@@ -95,7 +97,7 @@ python3 discovery.py --universe daily --limit 40 --models 8
 V8 保持 V7 核心计算代码及 V4 存档格式。策略库兼容 V5 和 V6 发布时固定的计算代码清单，导入仍须在本机引擎重算一致。首次索引时核对代码、快照、结果、交易表、净值和压缩包对应文件，异常记录单独提示。进程内按文件状态缓存，重启重新校验。仅导入自己信任的本地目录，清单哈希无法证明来源身份。导入不会覆盖同编号记录。
 
 ```sh
-python3 library.py --import-runs ../strategy-audit-v5/runs
+python3 library.py --import-runs ../../strategy-audit-v5/runs
 python3 library.py
 ```
 

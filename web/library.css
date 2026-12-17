@@ -13,7 +13,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .bar{justify-content:space-between;gap:12px;flex-wrap:wrap}
 header .bar{height:68px;gap:46px;justify-content:flex-start;flex-wrap:nowrap}
 .brand{gap:11px;color:#112e2d;font-size:19px;font-weight:720;letter-spacing:-.6px}
-nav{gap:24px;height:100%}header nav{white-space:nowrap;overflow-x:auto}header .brand{flex-shrink:0}header .local{white-space:nowrap}nav a{color:var(--muted);display:grid;place-items:center;height:100%;border-bottom:3px solid transparent;padding:3px 3px 0}
+nav{gap:18px;height:100%}header nav{white-space:nowrap;overflow-x:auto}header .brand{flex-shrink:0}header .local{white-space:nowrap}nav a{color:var(--muted);display:grid;place-items:center;height:100%;border-bottom:3px solid transparent;padding:3px 3px 0}
 nav [aria-current]{color:var(--green);font-weight:650;border-color:var(--green)}
 @media(max-width:1030px){header .local{display:none}header .bar{gap:18px}header nav{gap:14px;white-space:nowrap}}
 .local{margin-left:auto}.local i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#12a37f;margin-right:8px}

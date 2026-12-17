@@ -1,5 +1,10 @@
 # Research inputs, caches and generated reports
 /data/
+/core/data/
+/core/runs/
+/core/snapshots/us_*
+/core/snapshots/cn_*
+/core/snapshots/equities.json
 /runs/
 /snapshots/cn_*
 /snapshots/us_*

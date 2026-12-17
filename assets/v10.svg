@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 446" width="1200" height="446" role="img" aria-label="Strategy Audit 第十版跨市场实验，108 次尝试，0 条通过">
+<defs><linearGradient id="bg" x2="1" y2="0.7"><stop stop-color="#091325"/><stop offset="1" stop-color="#122139"/></linearGradient><pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#406689" opacity=".24"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="446" rx="22" fill="url(#bg)"/><rect width="1200" height="446" rx="22" fill="url(#dot)"/>
+<path d="M617 36 V410" stroke="#354860"/>
+<path d="M48 78 L66 42 H81 L63 78Z M73 78 L91 42 H106 L88 78Z" fill="#51ebba"/>
+<path d="M98 78 L106 62 L114 78Z" fill="#fff"/>
+<text x="130" y="68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#8da4c1" font-size="17" font-weight="600" text-anchor="start" letter-spacing="2">QUANTITATIVE RESEARCH  /  V10</text>
+<text x="41" y="158" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#edf5ff" font-size="71" font-weight="700" text-anchor="start" letter-spacing="-3">Strategy Audit</text>
+<text x="48" y="210" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#eff6ff" font-size="31" font-weight="600" text-anchor="start" letter-spacing="0">用真实行情检验交易假设</text>
+<text x="49" y="254" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#a6b9d4" font-size="20" font-weight="500" text-anchor="start" letter-spacing="0">长期失败记忆　 /　 风险与持仓匹配　 /　 独立复核</text>
+<path d="M48 301 H563" stroke="#30435e"/>
+<text x="49" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#eaf4ff" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">108</text>
+<text x="49" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">尝试次数</text>
+<text x="240" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#eaf4ff" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">63</text>
+<text x="240" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">不同规则</text>
+<text x="419" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#51ebba" font-size="47" font-weight="700" text-anchor="start" letter-spacing="0">0</text>
+<text x="419" y="399" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#acbfd6" font-size="19" font-weight="500" text-anchor="start" letter-spacing="0">通过全部检验</text>
+<g font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#f1f7ff">
+<text x="663" y="64" font-size="24" font-weight="700">跨市场择时检验</text>
+<text x="1151" y="64" font-size="17" text-anchor="end" fill="#b6cbdf">2025.01 – 2026.12</text>
+<text x="663" y="105" font-size="18" fill="#b6cbdf">第 2、3 轮 · 匹配后年化收益差中位数（百分点）</text>
+<text x="840" y="161" text-anchor="middle" font-size="18" fill="#ccdbef">美股 ETF</text>
+<text x="961" y="161" text-anchor="middle" font-size="18" fill="#ccdbef">A 股 ETF</text>
+<text x="1082" y="161" text-anchor="middle" font-size="18" fill="#ccdbef">加密现货</text>
+<text x="665" y="213" font-size="20" font-weight="600">A   参数</text>
+<rect x="784" y="180" width="112" height="53" rx="8" fill="#563541"/><text x="840" y="214" text-anchor="middle" font-size="21" font-weight="700" fill="#ffc1ac">-1.13</text>
+<rect x="905" y="180" width="112" height="53" rx="8" fill="#3b3040"/><text x="961" y="214" text-anchor="middle" font-size="21" font-weight="700" fill="#ffc1ac">-0.41</text>
+<rect x="1026" y="180" width="112" height="53" rx="8" fill="#13483f"/><text x="1082" y="214" text-anchor="middle" font-size="21" font-weight="700" fill="#81f5cc">+0.26</text>
+<text x="665" y="275" font-size="20" font-weight="600">B   AI</text>
+<rect x="784" y="242" width="112" height="53" rx="8" fill="#563541"/><text x="840" y="276" text-anchor="middle" font-size="21" font-weight="700" fill="#ffc1ac">-1.85</text>
+<rect x="905" y="242" width="112" height="53" rx="8" fill="#13483f"/><text x="961" y="276" text-anchor="middle" font-size="21" font-weight="700" fill="#81f5cc">+0.29</text>
+<rect x="1026" y="242" width="112" height="53" rx="8" fill="#3b3040"/><text x="1082" y="276" text-anchor="middle" font-size="21" font-weight="700" fill="#ffc1ac">-0.87</text>
+<text x="665" y="337" font-size="20" font-weight="600">C   记忆</text>
+<rect x="784" y="304" width="112" height="53" rx="8" fill="#563541"/><text x="840" y="338" text-anchor="middle" font-size="21" font-weight="700" fill="#ffc1ac">-1.51</text>
+<rect x="905" y="304" width="112" height="53" rx="8" fill="#3b3040"/><text x="961" y="338" text-anchor="middle" font-size="21" font-weight="700" fill="#ffc1ac">-0.30</text>
+<rect x="1026" y="304" width="112" height="53" rx="8" fill="#563541"/><text x="1082" y="338" text-anchor="middle" font-size="21" font-weight="700" fill="#ffc1ac">-1.40</text>
+<text x="665" y="407" fill="#b6cbdf" font-size="17">9 个验证标的　 /　 历史模拟　 /　 无实盘</text></g></svg>

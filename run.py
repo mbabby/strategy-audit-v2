@@ -1,0 +1,60 @@
+"""Single entry point. No network or model access on import."""
+import argparse
+from pathlib import Path
+import runpy
+import sys
+import unittest
+
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/"core"))
+
+
+def main():
+    parser=argparse.ArgumentParser(description="Strategy Audit · 只做研究")
+    sub=parser.add_subparsers(dest="action",required=True)
+    for key,help_text in (("demo","离线示例"),("test","运行测试"),("study","三批实验，会调用模型"),
+                          ("recover","恢复已冻结验证"),("verify","离线复算 V10 并导出"),
+                          ("report","从本地结果导出表格"),("h01","离线均线对照")):
+        sub.add_parser(key,help=help_text)
+    sub.add_parser("memory",help="按批次、编号或规则查询长期记忆").add_argument("key",nargs="?")
+    for key in ("refresh","status","quality"):
+        sub.add_parser(key,help="按共同交易日下载或核验快照").add_argument("date",nargs="?")
+    sub.add_parser("serve",help="本地研究台").add_argument("--open",action="store_true")
+    args=parser.parse_args()
+    action=args.action
+    if action=="memory":
+        from v10 import journal
+        journal.main(args.key)
+        return
+    if action=="test":
+        suite=unittest.defaultTestLoader.discover(str(ROOT/"tests"))
+        if not suite.countTestCases():
+            raise RuntimeError("未找到测试")
+        raise SystemExit(not unittest.TextTestRunner().run(suite).wasSuccessful())
+    if action in ("refresh","status","quality"):
+        from v10 import feeds
+        if action=="refresh":
+            feeds.refresh(args.date or feeds.CUTOFF)
+        else:
+            panels=sorted(p.parent.name for p in feeds.BASE.glob("*/manifest.json"))
+            end=args.date or (panels[-1] if panels else feeds.CUTOFF)
+            if action=="quality":
+                from v10 import quality
+                quality.export(end)
+            else:
+                feeds.status(end)
+        return
+    if action in ("study","verify","recover","report"):
+        from v10 import study, reports
+        if action!="report":
+            study.main("run" if action=="study" else action)
+        reports.export()
+        return
+    script,argv={"serve":("server",["--open"] if getattr(args,"open",False) else []),
+                 "demo":("audit",["--demo"]),"h01":("lab_report",["--h01"])}[action]
+    sys.argv=[script+".py",*argv]
+    runpy.run_path(str(ROOT/"core"/sys.argv[0]),run_name="__main__")
+
+
+if __name__=="__main__":
+    main()

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨市场实验 · Strategy Audit V10</title>
+<link rel="stylesheet" href="/library.css"><script defer src="/study.js"></script>
+<style>
+main{padding:28px 0 72px}main>section, details.box{border:1px solid var(--line);border-radius:16px;background:white;padding:22px 26px;margin-top:18px}
+#hero{margin-top:0;color:#f5f9ff;background:radial-gradient(#ffffff11 1px,transparent 1px) 0 0/19px 19px,linear-gradient(120deg,#081426,#173453);padding:32px 35px}
+#hero span{font-weight:650;color:#67e7bf;letter-spacing:2px;font-size:12px}#hero h1{margin:6px 0}#hero p{color:#bed3e8}#hero b{color:#7af9d2;font-size:41px}
+#cards,#sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+#cards button{display:block;text-align:left;height:auto;padding:18px;border-radius:12px}
+#cards button[aria-pressed=true]{border-color:#00745e;background:#f4fcf9}
+#cards strong{display:block;font-size:29px;line-height:1.4;margin:8px 0}
+#cards b{font-size:16px}#cards small{font-size:13px;display:block;line-height:1.7}
+#sources div{background:#f4f7fa;padding:14px;border-radius:10px;overflow-wrap:anywhere}
+.scroll{overflow:auto;margin:14px 0}#matrix{border-collapse:separate;border-spacing:4px;min-width:640px;width:100%;font-size:14px}
+#matrix td,#matrix th{text-align:center;border:0;white-space:nowrap;padding:11px 10px;border-radius:6px}
+#matrix th{color:#475d72;background:#eef2f7}#matrix td.pos{background:#dff5ec;color:#02674c}#matrix td.neg{background:#ffede6;color:#9a3e22}
+.pos{color:#00694e}.neg{color:#aa4732}.hint,#sources small,footer{color:#596e82;font-size:13px}#sources small{display:block;margin-top:5px}
+summary{cursor:pointer;font-weight:600}details p{margin:9px 0}#records details{padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#records{margin-top:14px}.chip{display:inline-block;margin-right:12px;font:600 13px Menlo,monospace;color:#00715d}.history{color:#096352;background:#e9f8f1;padding:12px;border-radius:8px}
+footer{margin:18px 0;overflow-wrap:anywhere}.bar .filters{flex-wrap:wrap}
+@media(max-width:810px){#cards,#sources{grid-template-columns:1fr}#cards strong{float:right;font-size:21px;margin:0}#hero,main>section,details.box{padding:16px}#hero h1{font-size:25px}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/study" aria-current="page">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V10</small>
+</div></header>
+
+<main class="wrap">
+<section id="hero" class="bar"><div><span>STRATEGY AUDIT　 /　 STUDY 10</span>
+<h1>换个市场，失败经验还管用吗？</h1><p id="status" aria-live="polite">正在核对本地记录…</p></div><div id="tally" hidden><b id="score"></b><p>通过全部检验</p></div></section>
+<section id="comparison" hidden>
+<div class="bar"><h2>风险与持仓匹配后，择时还剩多少优势？</h2>
+<div class="filters"><select id="batch" aria-label="探索市场"><option value="all">全部探索批次</option><option value="US">美股探索</option><option value="CN">A 股探索</option><option value="SPOT">加密现货探索</option></select>
+<select id="rounds" aria-label="轮次"><option value="2+3">第 2、3 轮 · 含反馈</option><option value="all">全部轮次</option><option value="1">第 1 轮 · 共同起点</option><option value="2">第 2 轮</option><option value="3">第 3 轮</option></select></div></div>
+<div id="cards"></div><p class="hint">卡片显示各组年化匹配收益差的中位数。选择组别可在下方查看提案。正值表示扣费后高于同等资金占用的无费对照。</p>
+<div class="scroll"><table id="matrix"><thead><tr><th>验证切片</th><th>美股</th><th>A 股</th><th>现货</th><th>均线上方</th><th>均线下方及相等</th><th>2025</th><th>2026</th></tr></thead><tbody></tbody></table></div>
+<details><summary>如何计算匹配差？</summary>
+<p>同一标的、年份、趋势、波动档内，分摊与策略相同的资金占用，作为无费对照。按前一日收盘与 120 日均线比较划分趋势。按过去 20 日波动水平调整每日仓位，目标年化风险 12%，不加杠杆。</p>
+<p>表中为年化算术差，单位为百分点。每个切片单独汇总，不能相加。实际波动、换手和最大回撤仍会不同。匹配对照使用整段信息，只用于事后归因。</p></details>
+</section>
+<details class="box" open><summary id="health">最新行情快照</summary><div id="sources"></div><p class="hint">数据按日期单独存储。快照可供核验，供应商更新无保证。旧版行情与新实验分开保存。</p></details>
+<section id="log" hidden><div class="bar"><h2 id="label"></h2><label><input type="checkbox" id="external"> 只看跨批引用</label></div><div id="records"></div></section>
+<footer id="foot"></footer>
+</main></body></html>

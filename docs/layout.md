@@ -1,0 +1,29 @@
+# 目录与迁移
+
+仓库保留一个 Python 入口。根目录下运行 `python3 run.py -h` 查看命令，双击启动脚本也可打开研究台。
+
+| 目录 | 内容 |
+|---|---|
+| [v10](../v10/) | feeds 获取快照，quality 核对重叠行情，study 编排实验，journal 查阅记忆，evaluate 执行评审，reports 汇总导出 |
+| [core](../core/) | 文章、源码、论文、旧实验、回测引擎和本地服务器，保留历史引擎的相对文件关系 |
+| [web](../web/) | 研究台 HTML、JS 和共用样式。归档报告依赖的 style.css 保留在 core |
+| [tests](../tests/) | 各版本回归测试和 V10 新增检查 |
+| [docs](./) | 数据说明、实验设计与公开汇总 |
+| [assets](../assets/) | GitHub 首页图表 |
+
+## 已有本机研究记录
+
+建议按版本分开保留本地目录，先备份，避免在有同名实验的目录直接合并。全新安装无需迁移。只使用自己信任的历史归档。
+
+| 原路径 | 新路径 |
+|---|---|
+| runs/ | core/runs/ |
+| data/ | core/data/ |
+| snapshots/us_*、snapshots/cn_*、snapshots/equities.json | core/snapshots/ 下的同名文件 |
+| python3 server.py --open | python3 run.py serve --open |
+| python3 audit.py --demo | python3 run.py demo |
+| python3 lab.py verify | python3 core/lab.py verify |
+| python3 research_export.py | python3 core/research_export.py |
+| python3 -m unittest -q | python3 run.py test |
+
+其他旧版脚本从 core 目录执行。已有压缩复核包继续按包内说明独立运行。新目录中的 core/runs、core/data 和非公开证券快照由 Git 忽略。请勿强制上传这些目录。

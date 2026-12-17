@@ -17,8 +17,8 @@ function describe(rule){
 }
 function render(data){
   if(!data.ready){
-    el("status").textContent=data.opened?"验证窗口已打开，正在等待结果。若中断，请执行 python3 lab.py recover。":
-      "已完成 "+data.rounds+" / 3 轮。备好行情后，在终端运行 python3 lab.py run。此页只读，刷新查看进度。";
+    el("status").textContent=data.opened?"验证窗口已打开，正在等待结果。若中断，请执行 python3 core/lab.py recover。":
+      "已完成 "+data.rounds+" / 3 轮。备好行情后，在终端运行 python3 core/lab.py run。此页只读，刷新查看进度。";
     return;
   }
   el("ready").hidden=el("score").hidden=false;
@@ -83,5 +83,5 @@ function render(data){
   el("stamp").textContent="探索期 2021—2024　·　次日开盘交易，单边 10 bp　·　历史研究，不下单。冻结指纹 "+data.seal;
 }
 fetch("/api/lab").then(r=>{if(!r.ok)throw Error();return r.json();}).then(render).catch(()=>{
-  el("status").textContent="档案无法读取，请在本机运行 python3 lab.py verify 检查。";
+  el("status").textContent="档案无法读取，请在本机运行 python3 core/lab.py verify 检查。";
 });
