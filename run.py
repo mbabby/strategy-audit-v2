@@ -46,11 +46,11 @@ def main():
     sub.add_parser("recovery",help="V17 风险恢复与公开披露研究").add_argument(
         "task",choices=("run","verify","audit","download","learn","recheck","release","export"))
     sub.add_parser("challenger",help="V17 独立模拟基金").add_argument(
-        "task",choices=("register","tick","status","audit","race"))
+        "task",choices=("register","tick","status","feeds","audit","race"))
     mandate=sub.add_parser("mandate",help="V16 主动投资判断与七组对照")
     mandate.add_argument("task",choices=("run","verify","audit","sensitivity","stocks"))
     paper=sub.add_parser("paper",help="V16 独立前瞻模拟基金")
-    paper.add_argument("task",choices=("register","tick","status","audit"))
+    paper.add_argument("task",choices=("register","tick","status","feeds","audit"))
     frontier=sub.add_parser("frontier",help="V15 动态基准与基金经理能力拆分")
     frontier.add_argument("task",choices=("build","run","report","verify","audit"))
     fund=sub.add_parser("fund",help="V14 组合前沿与五组逐年实验")
@@ -222,7 +222,8 @@ def main():
             print(json.dumps(race()))
         else:
             from recovery import paper
-            paper.run(args.task)
+            from mandate import resilient
+            resilient.run(paper,args.task)
         return
     if action=="mandate":
         if args.task=="stocks":
@@ -241,7 +242,8 @@ def main():
         return
     if action=="paper":
         from mandate import paper
-        paper.run(args.task)
+        from mandate import resilient
+        resilient.run(paper,args.task)
         return
     if action=="frontier":
         if args.task=="audit":

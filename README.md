@@ -1,6 +1,6 @@
 <p><img src="assets/v22.svg" width="100%" alt="V22 企业认知与预测验证，240 份年报、10 轮对照"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v22.0.0"><b>V22.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v22.0.1"><b>V22.0.1</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
 
@@ -197,7 +197,7 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v22.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v22.0.1 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
@@ -218,6 +218,8 @@ python3 run.py serve --offline --open
 [V19 估值查询与完整复算](docs/v19.md#replay)
 
 [V18 数据下载、持仓查询和十轮复核](docs/v18-methods.md#复核命令)
+
+[V16、V17 行情备用源与只读预检](docs/paper-feeds.md)
 
 [V17 回测、复算与模拟操作说明](docs/v17.md#reproduce)。新克隆不含前瞻账本，公开快照与模拟收益分开显示。
 
