@@ -23,6 +23,11 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    cycle=sub.add_parser("cycle",help="V26 行业压力与持续掉队研究")
+    cycle.add_argument("task",choices=("audit","verify","inspect","trace","export"))
+    cycle.add_argument("--acc",help="10-K accession")
+    cycle.add_argument("--path",choices=[a+i for a in "DEF" for i in "123"],default="D1")
+    cycle.add_argument("--round",type=int,choices=range(1,5),default=4)
     progress=sub.add_parser("progress",help="V25 进化验证、经营归因和随机性检验")
     progress.add_argument("task",choices=("audit","verify","stress","quality","inspect","trace","export","infer"))
     progress.add_argument("--acc",help="10-K accession")
@@ -78,6 +83,9 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="cycle":
+        from cycle_report import command
+        return command(args)
     if action=="progress":
         from progress_report import command
         return command(args)

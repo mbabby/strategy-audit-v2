@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V26 行业认知与企业复验">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="132" fill="#88e9cd" font-size="17" letter-spacing="3">V26　 /　 INDUSTRY RESEARCH</text>
+<text x="45" y="204" font-size="48" font-weight="700">经营承压之后，</text>
+<text x="45" y="263" font-size="48" font-weight="700">谁会恢复？</text>
+<text x="48" y="330" font-size="20" fill="#c2d5e7">GPT-6.3 Astra　 /　 四轮学习　 /　 三种反馈</text>
+<text x="48" y="371" font-size="16" fill="#97b1ca">480 家开发　 ·　 400 家留出　 ·　 八个行业组</text>
+<rect x="550" y="42" width="605" height="340" rx="18" fill="#0b1c30" opacity=".8"/>
+<text x="582" y="87" font-size="20" font-weight="600">留出企业　 /　第 2、3 年的经营结果</text>
+<g transform="translate(582 144)"><text font-size="18">连续恢复</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="305.45" height="18" rx="4" fill="#85b8dc"/><text x="540" font-size="20" font-weight="600" text-anchor="end">103</text></g>
+<g transform="translate(582 196)"><text font-size="18">混合结果</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="290.62" height="18" rx="4" fill="#78ebc6"/><text x="540" font-size="20" font-weight="600" text-anchor="end">98</text></g>
+<g transform="translate(582 248)"><text font-size="18">持续掉队</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="246.14" height="18" rx="4" fill="#78ebc6"/><text x="540" font-size="20" font-weight="600" text-anchor="end">83</text></g>
+<g transform="translate(582 300)"><text font-size="18">结果不全</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="344" height="18" rx="4" fill="#78ebc6"/><text x="540" font-size="20" font-weight="600" text-anchor="end">116</text></g>
+<text x="582" y="352" font-size="16" fill="#a9bfd1">71% 可验证　 ·　 34 种提案操作　 ·　 0 种晋级</text>
+</g></svg>

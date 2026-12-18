@@ -4,6 +4,7 @@
 
 | 目录 | 内容 |
 |---|---|
+| [cycle26](../cycle26/) | V26 财报口径、行业压力分类、四轮反馈和独立复验。[证据研究](../core/cycle_text.py) · [复算与展示](../core/cycle_report.py) · [独立重算](../tests/replay_cycle.py) |
 | [progress25](../progress25/) | V25 主体隔离、财报分解、三条路径与独立复验。复算、压力测试和界面数据见 [progress_report.py](../core/progress_report.py) |
 | [apprentice](../apprentice/) | V24 样本隔离、三代候选、反馈对照与留出评分。复核接口见 [learning_report.py](../core/learning_report.py) |
 | [extras](../extras/) | RD-Agent、Vibe-Trading、Qlib 的移植片段、许可及可选 V19 同日截面校验 |
