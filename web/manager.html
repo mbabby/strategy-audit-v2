@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基金经理能力 · Strategy Audit</title><link rel="stylesheet" href="/library.css">
+<script defer src="/manager.js"></script>
+<style>
+header .bar{gap:20px}header nav{font-size:13px;gap:14px}
+main{padding:28px 0 72px}main section{margin:18px 0;padding:22px 26px}
+h2{margin-bottom:6px}main p{color:#566972}main small{font-size:13px}
+.kicker{letter-spacing:2px;color:#04705c;font-weight:650}
+.hero{background:#102837;color:white;display:grid;grid-template-columns:1fr 1.25fr;gap:38px;border-radius:16px;padding:28px}
+.hero h2{font-size:25px;margin:12px 0}.hero p,.hero small{color:#c2d3e3}.hero strong{color:#82e7c3}
+#annual{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
+#annual button{padding:0;flex-direction:column;border:none;gap:4px;justify-content:flex-end;background:transparent;color:#ccdae3;font-size:12px;height:93px}
+#annual i{display:block;background:#77dfbd;border-radius:4px;width:75%;min-height:2px}
+#annual button:hover,#annual button[aria-pressed=true]{background:#385768;color:white}
+#yearstat{margin-top:8px;font-size:13px;min-height:21px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#cards article{padding:17px 20px}#cards b{display:block;font-size:21px;margin:4px 0}
+#cards small{float:right}#cards p{font-size:13px}
+main table{margin:14px 0}main table tr>*{font-size:14px!important;text-align:right!important;color:inherit!important;width:auto!important;padding:11px}
+main table tr>*:first-child{text-align:left!important}main table tr{cursor:default}
+main th{background:#f1f6f7}main tr.focus{background:#e1f6ed}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.line div{display:flex;gap:8px;flex-wrap:wrap}
+select{max-width:100%}#issuer{max-width:min(390px,75vw)}
+#premise{border-left:3px solid #50af92;background:#f2f8f5;padding:12px 18px;margin:12px 0;color:#1c4e42}
+#paper{padding:14px;background:#eef5fc;border-radius:10px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:10px}#cards{grid-template-columns:repeat(2,1fr)}main section,.hero,#cards article{padding:14px}#annual{gap:2px}#annual button{font-size:11px}h1{font-size:26px}#cards b{font-size:17px}}
+@media(max-width:520px){#annual button{font-size:10px}#cards small{display:none}#cards article{padding:11px}.hero h2{font-size:21px}}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/manager" aria-current="page">经理能力</a><a href="/cognition">预测验证</a><a href="/reading">深度研究</a><a href="/earning">盈利预测</a><a href="/value">企业估值</a><a href="/intelligence">机构研究</a><a href="/recovery">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V23</small>
+</div></header>
+
+<main class="wrap">
+<span class="kicker">V23　 /　 RESEARCH REVIEW</span>
+<h1>基金经理能力仪表盘</h1>
+<p id="status" role="status">正在复算全部对照与归因…</p>
+<div id="content" hidden>
+<section class="hero">
+<div><strong>历史盲评　 /　 2014 – 2023</strong>
+<h2 id="headline"></h2><p id="verdict"></p></div>
+<div><small>6.3 直接预测相对纯财务模型的误差降幅 · 点击年份查看当期</small>
+<div id="annual"></div><p id="yearstat" aria-live="polite"></p></div>
+</section>
+<div id="cards"></div>
+<section class="panel">
+<div class="line"><h2>模型与研究方法</h2><select id="period" aria-label="评分年份"></select></div>
+<p>三项平均绝对误差以百分点计，综合误差越低越好。绿色行是预先指定的主检验。</p>
+<div class="overflow" id="scores"></div>
+<h3>只改变一个条件，会有什么影响？</h3>
+<div class="overflow" id="effects"></div>
+<p>年份选择只影响上方分数。差值小于零代表左侧误差更低。95% 区间按相邻两年重采样，缺失边界允许八份缺失结果取任意值，覆盖全部 100 家。</p>
+</section>
+<section class="panel">
+<h2>预测错误追踪</h2>
+<div class="line"><div><select id="arm" aria-label="模型和方法"></select><select id="kind" aria-label="错误类型"></select></div><select id="issuer" aria-label="公司与披露日"></select></div>
+<p id="premise"></p><p id="source"></p>
+<div class="overflow" id="details"></div>
+<small id="reason"></small>
+</section>
+<section class="panel">
+<div class="line"><h2>历史组合归因</h2><select id="months" aria-label="投资期限"></select></div>
+<p id="portfolio"></p><div class="overflow" id="pairs"></div>
+<p>各组按同一天起投的 120 批比较。仓位来自 V21，其他项来自 V19。等待包含未投入的现金，差值不可相加。</p>
+</section>
+<section class="panel"><h2>风险管理与前瞻记录</h2>
+<p>2016 – 2025 年历史模拟，换手按年计。前瞻基金单独列示。</p>
+<div class="overflow" id="risk"></div><p id="paper"></p></section>
+<footer>只读研究 · 预测与持仓分开评价 · 无自动晋级或交易执行</footer>
+</div></main></body></html>

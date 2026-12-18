@@ -1,10 +1,18 @@
-<p><img src="assets/v22.svg" width="100%" alt="V22 企业认知与预测验证，240 份年报、10 轮对照"></p>
+<p><img src="assets/v23.svg" width="100%" alt="V23 基金经理评价，双模型、双方法、十轮对照"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v22.0.1"><b>V22.0.1</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v23.0.0"><b>V23.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
 
-## 读财报的大模型能预测得更准吗？
+## V23 · 换模型，还是改研究方法？
+
+**先改研究方法。** GPT‑6.3 Astra 和 GPT‑6.2 Astra 各跑直接预测、强制反证两组。100 家公司中，92 家有完整结果。按十年等权，6.3 相对 6.2 的综合误差平均低 0.0076，强制反证相对直接预测平均高 0.0385。这里只改变一段研究指令，两个方法都能看到正反证据。
+
+表现最好的是 6.3 直接预测，比纯财务基线少 7.81% 误差。预先指定的 6.3 反证组赢了九轮，结果覆盖未达到 95%。保留 V16、V17 模拟基金和 V19 长期对照，继续隔离预测、投资收益与自主学习的验证。
+
+[十轮结果与误差归因](docs/v23.md) · [独立复算](tests/replay_manager.py) · [仪表盘源码](web/manager.js) · [本机打开](http://127.0.0.1:18787/manager)
+
+## V22 · 读财报的大模型能预测得更准吗？
 
 **加入反方有帮助，持续胜过纯财务模型仍缺证据。** 在 240 份年报上运行 480 次本地语言模型分析，独立对照 235 份可核实的后续财报。反方加入后，综合误差在 10 轮中有 7 轮低于单方分析。自适应组对纯财务模型只赢 5 轮。
 
@@ -197,17 +205,19 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v22.0.1 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v23.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py manager audit
+python3 tests/replay_manager.py
 python3 run.py cognition audit
 python3 run.py reading audit
 python3 run.py earning audit
 python3 run.py serve --offline --open
 ```
 
-打开[预测验证](http://127.0.0.1:18786/cognition)、[财报深读](http://127.0.0.1:18786/reading)、[企业盈利预测](http://127.0.0.1:18786/earning)、[企业估值](http://127.0.0.1:18786/value)、[机构研究](http://127.0.0.1:18786/intelligence)或[基准前沿](http://127.0.0.1:18786/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
+打开[基金经理能力](http://127.0.0.1:18787/manager)、[预测验证](http://127.0.0.1:18787/cognition)、[财报深读](http://127.0.0.1:18787/reading)、[企业盈利预测](http://127.0.0.1:18787/earning)、[企业估值](http://127.0.0.1:18787/value)、[机构研究](http://127.0.0.1:18787/intelligence)或[基准前沿](http://127.0.0.1:18787/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
 
 [V22 模型、管理层指引与独立复算](docs/v22.md#replay)
 
@@ -266,7 +276,7 @@ python3 run.py fund verify
 python3 tests/replay_portfolio.py
 ```
 
-启动研究台后打开[本机组合研究](http://127.0.0.1:18786/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+启动研究台后打开[本机组合研究](http://127.0.0.1:18787/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
 
 </details>
 
@@ -282,7 +292,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18786/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18787/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -299,7 +309,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18786/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18787/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
@@ -325,6 +335,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 经理能力 | [双模型实验](evaluation/design.py) · [评价](evaluation/score.py) · [归因](evaluation/attribution.py) · [缺失压力测试](evaluation/stress.py) |
 | 预测验证 | [语言模型](cognition/analyst.py) · [管理层指引](cognition/guidance.py) · [预测](cognition/forecast.py) · [独立复算](tests/replay_cognition.py) |
 | 财报深读 | [原文索引](reading/index.py) · [证据抽取](reading/language.py) · [投资论点](reading/research.py) · [对照实验](reading/study.py) |
 | 盈利预测 | [双目标回归](earning/model.py) · [机会成本](earning/policy.py) · [风险验证](earning/validation.py) · [十轮检验](earning/study.py) |

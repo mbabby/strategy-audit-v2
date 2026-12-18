@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/manager": ("manager.html","text/html"),
+          "/manager.js": ("manager.js","text/javascript"),
           "/cognition": ("cognition.html","text/html"),
           "/cognition.js": ("cognition.js","text/javascript"),
           "/reading": ("reading.html","text/html"),
@@ -124,6 +126,12 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/manager":
+            from evaluation.report import dashboard
+            try:
+                return self.send(json.dumps(dashboard(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError,IndexError):
+                return self.send(b'{"error":"invalid V23 release"}',status=409)
         if self.path in ("/api/cognition","/api/cognition/cases"):
             from cognition import report
             try:
@@ -330,7 +338,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18786), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18787), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

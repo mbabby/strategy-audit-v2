@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    manager=sub.add_parser("manager",help="V23 基金经理能力、错误归因与模型对照")
+    manager.add_argument("task",choices=("prepare","infer","export","audit","index","inspect","memory"))
+    manager.add_argument("--as-of",help="只读此日之前已披露的错误")
+    manager.add_argument("--acc",help="10-K accession")
     cognition=sub.add_parser("cognition",help="V22 企业认知、盲评与预测检验")
     cognition.add_argument("task",choices=("weights","prepare","infer","memo","history","run","verify","export","audit","inspect"))
     cognition.add_argument("--cik",type=int,help="SEC issuer identifier")
@@ -64,6 +68,9 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="manager":
+        from evaluation.report import command
+        return command(args)
     if action=="cognition":
         from cognition import analyst,archive,panel,study,report
         if args.task=="weights":
