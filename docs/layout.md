@@ -4,6 +4,8 @@
 
 | 目录 | 内容 |
 |---|---|
+| [apprentice](../apprentice/) | V24 样本隔离、三代候选、反馈对照与留出评分。复核接口见 [learning_report.py](../core/learning_report.py) |
+| [extras](../extras/) | RD-Agent、Vibe-Trading、Qlib 的移植片段、许可及可选 V19 同日截面校验 |
 | [evaluation](../evaluation/) | V23 统一评价、盲测协议、回放、错误归因、失败记忆与经理仪表盘数据 |
 | [cognition](../cognition/) | V22 经营指引、离线语言模型、双向盲评、下一财年预测和误差复算 |
 | [reading](../reading/) | V21 财报正文、经营变化、竞争和技术替代、可证伪论点与 V19 长期对照 |

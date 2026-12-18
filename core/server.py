@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/learn": ("learn.html","text/html"),
+          "/learn.js": ("learn.js","text/javascript"),
           "/manager": ("manager.html","text/html"),
           "/manager.js": ("manager.js","text/javascript"),
           "/cognition": ("cognition.html","text/html"),
@@ -126,6 +128,12 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/learn":
+            from learning_report import dashboard
+            try:
+                return self.send(json.dumps(dashboard(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError,IndexError):
+                return self.send(b'{"error":"invalid V24 release"}',status=409)
         if self.path == "/api/manager":
             from evaluation.report import dashboard
             try:
@@ -338,7 +346,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18787), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18788), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

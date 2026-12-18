@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>失败学习实验 · Strategy Audit</title><link rel="stylesheet" href="/library.css">
+<script defer src="/learn.js"></script>
+<style>
+header .bar{gap:22px}header nav{font-size:13px;gap:14px}
+main{padding:30px 0 70px}main section{margin-top:18px;padding:23px 26px}
+h2{margin-bottom:5px}main p,main small{color:#596a74}main small{font-size:13px}
+.kicker{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--green)}
+.hero{background:#102837;color:white;display:grid;grid-template-columns:1fr 1fr;gap:36px;border-radius:16px;padding:29px 32px}
+.hero .kicker,.hero b{color:#83e7c3}.hero p,.hero small{color:#c9dbe5}
+.hero h1{font-size:26px;margin:8px 0}.hero b{font-size:30px}
+#annual{display:grid;gap:10px;align-content:center}
+.year{display:grid;grid-template-columns:44px auto 76px;align-items:center;gap:12px;font-size:14px;text-align:right}
+.year div{background:#284252;position:relative;height:13px;border-radius:3px}
+.year div:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:white;opacity:.7}
+.year i{position:absolute;height:100%;border-radius:3px;background:#83e7c3}
+.year i.bad{background:#ffab87}
+.stack{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.split{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+main table{margin:15px 0}main table tr>*{text-align:right!important;font-size:14px!important;width:auto!important;color:inherit!important;padding:11px}
+main table tr>*:first-child{text-align:left!important}main tbody tr{cursor:default}
+main th{color:var(--muted)!important}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+main article{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:15px;overflow-wrap:anywhere}
+main article.chosen{background:#eefaf5;border-color:#9cd4bf}
+details{margin-top:12px}summary{cursor:pointer;color:var(--green)}
+main article p{font-size:13px;margin-top:6px}main article strong{display:block;margin-top:6px}
+#checks{margin:10px 0}#checks span{background:#eaf7f2;color:#00614c;padding:5px 10px;border-radius:6px;font-size:13px}
+#checks .bad{background:#fff0e8;color:#a0411d}#issuer{max-width:min(390px,77vw)}
+#methods{margin:13px 0 6px}#caseid{overflow-wrap:anywhere}
+@media(max-width:780px){.hero,.tiles{grid-template-columns:1fr;gap:14px}main section,.hero{padding:17px}main{padding-top:17px}.hero h1{font-size:22px}.stack{gap:6px}select{padding:0 6px}}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/learn" aria-current="page">学习实验</a><a href="/manager">经理能力</a><a href="/cognition">预测验证</a><a href="/reading">深度研究</a><a href="/earning">盈利预测</a><a href="/value">企业估值</a><a href="/intelligence">机构研究</a><a href="/recovery">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V24</small>
+</div></header>
+<main class="wrap">
+<p id="status" role="status">正在校验实验记录并重新评分…</p>
+<div hidden id="report">
+<div class="hero">
+<div><div class="kicker">V24　 /　 方法学习　·　2020 — 2023</div>
+<h1>真实反馈能改善企业预测吗？</h1>
+<b id="change"></b><p id="decision"></p><small>相对同预算搜索的误差变化，负数表示改善</small></div>
+<div id="annual"><small>年度误差差值　D − C　　← 真实反馈更好　｜　更差 →</small></div>
+</div>
+<section class="panel">
+<div class="split"><h2>五组对照</h2><label>观察期　<select id="period"><option value="">四年等权</option></select></label></div>
+<p id="coverage"></p>
+<div class="overflow" id="scores"></div>
+<p>综合误差越低越好。三项绝对误差单位为百分点，现金流变化按本期总资产缩放。三次重复各自评分，同一家企业只计一次。</p>
+<div class="stack" id="checks"></div><small id="sensitivity"></small>
+</section>
+<section class="panel">
+<div class="split"><h2>规则如何一代代留下来</h2>
+<div class="stack"><select aria-label="路线" id="arm"><option value="D">D 真实反馈</option><option value="C">C 屏蔽反馈</option><option value="E">E 打乱反馈</option></select>
+<select aria-label="代次" id="generation"><option value="1">第一代 · 证据</option><option value="2">第二代 · 方向</option><option selected value="3">第三代 · 幅度</option></select></div></div>
+<p id="methods"></p><div class="tiles" id="proposals"></div>
+<p id="retained"></p><small>候选给出的假设和反例供复核。程序按当期综合误差选择，持平时保留原方法。</small>
+<details><summary>查看当时提供给模型的案例与反馈来源</summary>
+<p>实际标签与来源编号仅在复核时显示。三项依次为收入、利润率和现金流。方向错和过度修正均表示误差扩大。</p>
+<div class="overflow" id="memory"></div></details>
+</section>
+<section class="panel">
+<div class="split"><h2>逐家公司复核</h2>
+<div class="stack"><select aria-label="公司" id="issuer"></select><select aria-label="重复" id="rep"><option value="0">重复 1</option><option value="1">重复 2</option><option value="2">重复 3</option></select></div></div>
+<p id="caseid"></p><div class="overflow" id="points"></div>
+<small>表中数值为下一财年预测，单位为百分点。正、反为两组摘录内的引用编号。未抽查的论点不作判断。</small>
+</section>
+<section class="panel"><h2>复核边界</h2><p id="cost"></p>
+<p>开发期允许模型提出研究指令。冻结后，所有年份均沿用同一套指令。历史资料可能出现在模型预训练中。未测交易收益，不写模拟基金账本。</p></section>
+</div></main></body></html>

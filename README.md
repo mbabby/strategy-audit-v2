@@ -1,8 +1,16 @@
-<p><img src="assets/v23.svg" width="100%" alt="V23 基金经理评价，双模型、双方法、十轮对照"></p>
+<p><img src="assets/v24.svg" width="100%" alt="V24 失败学习实验，三代方法、五组预测、四年留出"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v23.0.0"><b>V23.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v24.0.0"><b>V24.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## V24 · 真实反馈能让 AI 预测得更准吗？
+
+**本轮没有观察到改善。** GPT‑6.3 Astra 在三代开发中提出 18 条候选指令，程序保留 5 条。留出 40 家不同公司，39 家有完整结果。四年等权，直接预测误差最低，比纯财务基线低 12.48%。真实反馈组比同预算的屏蔽反馈组高 0.83%，比直接预测高 2.07%，四年只赢屏蔽组一年。
+
+开发期留下的两条真实反馈规则均未进入前瞻研究。V16、V17 和 V19 原样保留。本次检验企业预测，未衡量交易收益。
+
+[完整实验与失败案例](docs/v24.md) · [三个项目如何复用](docs/v24-methods.md) · [独立复算](tests/replay_apprentice.py) · [本机学习实验](http://127.0.0.1:18788/learn)
 
 ## V23 · 换模型，还是改研究方法？
 
@@ -10,7 +18,7 @@
 
 表现最好的是 6.3 直接预测，比纯财务基线少 7.81% 误差。预先指定的 6.3 反证组赢了九轮，结果覆盖未达到 95%。保留 V16、V17 模拟基金和 V19 长期对照，继续隔离预测、投资收益与自主学习的验证。
 
-[十轮结果与误差归因](docs/v23.md) · [独立复算](tests/replay_manager.py) · [仪表盘源码](web/manager.js) · [本机打开](http://127.0.0.1:18787/manager)
+[十轮结果与误差归因](docs/v23.md) · [独立复算](tests/replay_manager.py) · [仪表盘源码](web/manager.js) · [本机打开](http://127.0.0.1:18788/manager)
 
 ## V22 · 读财报的大模型能预测得更准吗？
 
@@ -205,10 +213,12 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v23.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v24.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py learn audit
+python3 tests/replay_apprentice.py
 python3 run.py manager audit
 python3 tests/replay_manager.py
 python3 run.py cognition audit
@@ -217,7 +227,7 @@ python3 run.py earning audit
 python3 run.py serve --offline --open
 ```
 
-打开[基金经理能力](http://127.0.0.1:18787/manager)、[预测验证](http://127.0.0.1:18787/cognition)、[财报深读](http://127.0.0.1:18787/reading)、[企业盈利预测](http://127.0.0.1:18787/earning)、[企业估值](http://127.0.0.1:18787/value)、[机构研究](http://127.0.0.1:18787/intelligence)或[基准前沿](http://127.0.0.1:18787/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
+打开[失败学习实验](http://127.0.0.1:18788/learn)、[基金经理能力](http://127.0.0.1:18788/manager)、[预测验证](http://127.0.0.1:18788/cognition)、[财报深读](http://127.0.0.1:18788/reading)、[企业盈利预测](http://127.0.0.1:18788/earning)、[企业估值](http://127.0.0.1:18788/value)、[机构研究](http://127.0.0.1:18788/intelligence)或[基准前沿](http://127.0.0.1:18788/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
 
 [V22 模型、管理层指引与独立复算](docs/v22.md#replay)
 
@@ -276,7 +286,7 @@ python3 run.py fund verify
 python3 tests/replay_portfolio.py
 ```
 
-启动研究台后打开[本机组合研究](http://127.0.0.1:18787/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+启动研究台后打开[本机组合研究](http://127.0.0.1:18788/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
 
 </details>
 
@@ -292,7 +302,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18787/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18788/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -309,7 +319,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18787/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18788/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 

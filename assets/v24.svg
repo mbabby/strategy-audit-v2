@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V24 失败学习与五组预测实验">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="132" fill="#88e9cd" font-size="17" letter-spacing="3">V24　 /　 LEARNING FROM ERRORS</text>
+<text x="45" y="204" font-size="48" font-weight="700">AI 能从失败中</text>
+<text x="45" y="263" font-size="48" font-weight="700">学到什么？</text>
+<text x="48" y="330" font-size="20" fill="#c2d5e7">GPT-6.3 Astra　 /　 三代学习　 /　 五组对照</text>
+<text x="48" y="371" font-size="16" fill="#97b1ca">2020 — 2023 年留出　 ·　 40 家企业</text>
+<rect x="550" y="42" width="605" height="340" rx="18" fill="#0b1c30" opacity=".8"/>
+<text x="582" y="87" font-size="20" font-weight="600">综合预测误差　·　越低越好</text>
+<text x="1125" y="87" text-anchor="end" fill="#a9bfd1" font-size="16">39 / 40 可评分</text>
+<g transform="translate(582 133)"><text font-size="18">A　纯财务</text><rect x="150" y="-16" width="300.00" height="18" rx="4" fill="#85b8dc"/><text x="543" font-size="20" font-weight="600" text-anchor="end">1.6981</text></g>
+<g transform="translate(582 177)"><text font-size="18">B　直接预测</text><rect x="150" y="-16" width="262.57" height="18" rx="4" fill="#78ebc6"/><text x="543" font-size="20" font-weight="600" text-anchor="end">1.4862</text></g>
+<g transform="translate(582 221)"><text font-size="18">C　屏蔽反馈</text><rect x="150" y="-16" width="265.80" height="18" rx="4" fill="#85b8dc"/><text x="543" font-size="20" font-weight="600" text-anchor="end">1.5045</text></g>
+<g transform="translate(582 265)"><text font-size="18">D　真实反馈</text><rect x="150" y="-16" width="268.01" height="18" rx="4" fill="#85b8dc"/><text x="543" font-size="20" font-weight="600" text-anchor="end">1.5170</text></g>
+<g transform="translate(582 309)"><text font-size="18">E　打乱反馈</text><rect x="150" y="-16" width="267.85" height="18" rx="4" fill="#85b8dc"/><text x="543" font-size="20" font-weight="600" text-anchor="end">1.5161</text></g>
+<text x="582" y="352" font-size="16" fill="#a9bfd1">D 胜 C　1 / 4 年　 ·　 未通过历史筛选　 ·　 不接实盘</text>
+</g></svg>

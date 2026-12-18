@@ -23,6 +23,11 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    learn=sub.add_parser("learn",help="V24 三代学习与五组对照")
+    learn.add_argument("task",choices=("prepare","infer","audit","verify","inspect","trace","memory","export"))
+    learn.add_argument("--acc",help="10-K accession")
+    learn.add_argument("--generation",type=int,choices=(1,2,3),default=3)
+    learn.add_argument("--arm",choices=("C","D","E"),default="D")
     manager=sub.add_parser("manager",help="V23 基金经理能力、错误归因与模型对照")
     manager.add_argument("task",choices=("prepare","infer","export","audit","index","inspect","memory"))
     manager.add_argument("--as-of",help="只读此日之前已披露的错误")
@@ -68,6 +73,9 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="learn":
+        from learning_report import command
+        return command(args)
     if action=="manager":
         from evaluation.report import command
         return command(args)
