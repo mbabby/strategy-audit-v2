@@ -23,6 +23,11 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    progress=sub.add_parser("progress",help="V25 进化验证、经营归因和随机性检验")
+    progress.add_argument("task",choices=("audit","verify","stress","quality","inspect","trace","export","infer"))
+    progress.add_argument("--acc",help="10-K accession")
+    progress.add_argument("--path",choices=[a+i for a in "CDE" for i in "123"],default="D1")
+    progress.add_argument("--round",type=int,choices=range(1,5),default=4)
     learn=sub.add_parser("learn",help="V24 三代学习与五组对照")
     learn.add_argument("task",choices=("prepare","infer","audit","verify","inspect","trace","memory","export"))
     learn.add_argument("--acc",help="10-K accession")
@@ -73,6 +78,9 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="progress":
+        from progress_report import command
+        return command(args)
     if action=="learn":
         from learning_report import command
         return command(args)

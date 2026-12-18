@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>进化验证 · Strategy Audit</title><link rel="stylesheet" href="/library.css">
+<script defer src="/progress.js"></script>
+<style>
+header .bar{gap:22px}header nav{font-size:13px;gap:14px}
+main{padding:28px 0 78px}main section{margin-top:18px;padding:23px 26px}
+h2{margin-bottom:5px}main p,main small{color:#536978}main small{font-size:13px}
+.label{font-size:12px;letter-spacing:2px;font-weight:700;color:#09715a}
+.hero{background:#0d2835;color:#fafefc;display:grid;grid-template-columns:1fr 1.15fr;gap:35px;border-radius:16px;padding:30px}
+.hero .label,.hero b{color:#8df0c9}.hero p,.hero small{color:#cbdde7}
+.hero h1{font-size:26px;margin:9px 0}.hero b{font-size:32px}
+.flex,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+main table{margin:16px 0}main table tr>*{text-align:right!important;font-size:14px!important;width:auto!important;color:inherit!important;padding:11px}
+main table tr>*:first-child{text-align:left!important}main tbody tr{cursor:default}main th{color:var(--muted)!important}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:13px 0}
+main article{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:15px;overflow-wrap:anywhere}
+main article.chosen{background:#effaf6;border-color:#9cd4bf}main article p{font-size:13px;margin:7px 0}
+#firm{max-width:min(400px,74vw)}#annual{align-self:center}
+.lane{display:grid;grid-template-columns:85px 1fr 44px;align-items:center;gap:8px;margin:11px 0}
+.lane div{height:12px;background:#284452;border-radius:3px}.lane i{display:block;background:#8df0c9;height:100%;border-radius:3px}
+.lane strong{text-align:right}.gain{color:#007452}.drop{color:#ad4533}
+#bridge{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+#bridge b{font-size:22px;display:block}.info{margin:12px 0}#firmid{overflow-wrap:anywhere}
+@media(max-width:780px){.hero,.tiles{grid-template-columns:1fr;gap:14px}#bridge{grid-template-columns:1fr 1fr}main section,.hero{padding:16px}main{padding-top:16px}.hero h1{font-size:22px}.flex{gap:6px}select{padding:0 6px}}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#103932"/><path d="M7 21l6-6 4 4 8-9M18 10h7v7" fill="none" stroke="#79edbf" stroke-width="2.5"/></svg>Strategy Audit</a>
+<nav><a href="/progress" aria-current="page">进化验证</a><a href="/learn">学习实验</a><a href="/manager">经理能力</a><a href="/cognition">预测验证</a><a href="/reading">深度研究</a><a href="/earning">盈利预测</a><a href="/value">企业估值</a><a href="/intelligence">机构研究</a><a href="/recovery">双基金</a><a href="/mandate">V16 实验</a><a href="/frontier">基准前沿</a><a href="/fund">组合研究</a><a href="/">策略库</a><a href="/discover">自动发现</a><a href="/evolve">因子进化</a><a href="/factors">因子研究</a><a href="/hub">数据中心</a><a href="/study">跨市场实验</a><a href="/lab">假设实验室</a><a href="/sources">源码与论文</a><a href="/research">文章复核</a><a href="/markets">行情与重跑</a></nav>
+<small class="local"><i></i>本地研究台　/　V25</small>
+</div></header>
+<main class="wrap">
+<p id="status" role="status">正在校验所有答卷、候选选择与独立验证结果…</p>
+<div hidden id="report">
+<div class="hero">
+<div><div class="label">V25　 /　 GPT‑6.3 ASTRA　·　2020 — 2024</div>
+<h1>规则经得起独立复验吗？</h1>
+<b id="decision"></b><p id="coverage"></p><small>每种方法三条路径，每条路径独立学习四轮</small></div>
+<div id="annual"><small>筛选过程　 /　 每次从两条提案中选择一条</small></div>
+</div>
+<section class="panel"><div class="spread"><h2>正式方法的预测误差</h2><small>越低越好　·　按年等权</small></div>
+<div class="overflow" id="scores"></div><article class="info" id="quality"></article><p>三种学习方法共用 B 组的三次原始预测。候选未晋级时继续沿用原方法。重复预测不增加公司数。</p></section>
+<section class="panel"><h2>提案能力有进步吗？</h2><p>各轮入选候选相对直接预测减少的误差。正值为改善。所有候选都在同一批留出公司上事后复算。</p>
+<div class="overflow" id="curve"></div><small>速度变化按后两轮平均改善减去前两轮计算。渠道命中率按规则匹配次数统计，可能重复计入同一家公司。只作诊断。</small></section>
+<section class="panel"><div class="spread"><h2>查看候选与淘汰依据</h2><div class="flex">
+<select id="path" aria-label="路径"></select><select id="round" aria-label="轮次"></select></div></div>
+<p class="info" id="counts"></p><div class="tiles" id="ideas"></div><p id="votes"></p><small>显著性门槛按 36 次确认分摊。同一家公司的三次预测平均后只投一票，持平不投票。</small></section>
+<section class="panel"><div class="spread"><h2>财报变化如何拆解</h2><select aria-label="留出企业" id="firm"></select></div>
+<p id="firmid" class="info"></p><div id="bridge"></div>
+<div class="overflow" id="outcome"></div><p>前两项之和为营业利润率变化，后两项之和为自由现金流增量除以本期总资产。单位为百分点。会计分解只能定位变化来源，无法证明经济因果。</p>
+</section><section class="panel"><h2>复核范围</h2><p id="cost"></p>
+<p>观察结果来自历史 SEC 年报。未测试实际投资收益，模拟基金维持原规则。</p></section>
+</div></main></body></html>

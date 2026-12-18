@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V25 多轮学习与独立复验">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="132" fill="#88e9cd" font-size="17" letter-spacing="3">V25　 /　 LEARNING UNDER TEST</text>
+<text x="45" y="204" font-size="48" font-weight="700">AI 越学越准，</text>
+<text x="45" y="263" font-size="48" font-weight="700">还是碰巧猜对？</text>
+<text x="48" y="330" font-size="20" fill="#c2d5e7">GPT-6.3 Astra　 /　 四轮学习　 /　 三种反馈</text>
+<text x="48" y="371" font-size="16" fill="#97b1ca">240 家开发　 ·　 240 家留出　 ·　 2020 — 2024</text>
+<rect x="550" y="42" width="605" height="340" rx="18" fill="#0b1c30" opacity=".8"/>
+<text x="582" y="87" font-size="20" font-weight="600">每两条提案选一条　·　逐层复验</text>
+<g transform="translate(582 144)"><text font-size="18">进入选优</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="344.00" height="18" rx="4" fill="#85b8dc"/><text x="540" font-size="20" font-weight="600" text-anchor="end">36</text></g>
+<g transform="translate(582 196)"><text font-size="18">初筛通过</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="124.22" height="18" rx="4" fill="#78ebc6"/><text x="540" font-size="20" font-weight="600" text-anchor="end">13</text></g>
+<g transform="translate(582 248)"><text font-size="18">复验同向</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="86.00" height="18" rx="4" fill="#78ebc6"/><text x="540" font-size="20" font-weight="600" text-anchor="end">9</text></g>
+<g transform="translate(582 300)"><text font-size="18">正式晋级</text><rect x="126" y="-16" width="344" height="18" rx="4" fill="#253a50"/><rect x="126" y="-16" width="0.00" height="18" rx="4" fill="#78ebc6"/><text x="540" font-size="20" font-weight="600" text-anchor="end">0</text></g>
+<text x="582" y="352" font-size="16" fill="#a9bfd1">72 条提案　 ·　 25 种不同操作　 ·　 保留原方法</text>
+</g></svg>

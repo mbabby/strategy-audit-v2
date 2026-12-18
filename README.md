@@ -1,8 +1,16 @@
-<p><img src="assets/v24.svg" width="100%" alt="V24 失败学习实验，三代方法、五组预测、四年留出"></p>
+<p><img src="assets/v25.svg" width="100%" alt="V25 多轮学习与独立验证，区分进化和运气"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v24.0.0"><b>V24.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v25.0.0"><b>V25.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## V25 · AI 越学越准，还是碰巧猜对？
+
+**没有观察到稳定加速或准确度提升。** GPT‑6.3 Astra 对比误差学习、经济归因和打乱归因。每种学习方式三条路径，每条四轮。240 家开发公司与 240 家留出公司完全隔离，220 家留出公司有可比结果。72 条提案中有 25 种不同操作。36 次选优，13 次通过初筛，9 次在复验中方向一致，0 次通过统计门槛。
+
+真实经济归因有两条路径后期表现改善，但四轮候选的平均误差都高于直接预测。22 次复验因受影响公司太少，即使全部改善也无法过关。另发现 6 家留出企业有多种收入口径，原成绩与单独的敏感性检查一起保留。只做企业研究，V16、V17 和 V19 不变。
+
+[结果与失败案例](docs/v25.md) · [协议与复核](docs/v25-methods.md) · [传统量化框架 Top 10](docs/v25-github.md) · [独立计算](tests/replay_progress.py) · [本机进化验证](http://127.0.0.1:18789/progress)
 
 ## V24 · 真实反馈能让 AI 预测得更准吗？
 
@@ -10,7 +18,7 @@
 
 开发期留下的两条真实反馈规则均未进入前瞻研究。V16、V17 和 V19 原样保留。本次检验企业预测，未衡量交易收益。
 
-[完整实验与失败案例](docs/v24.md) · [三个项目如何复用](docs/v24-methods.md) · [独立复算](tests/replay_apprentice.py) · [本机学习实验](http://127.0.0.1:18788/learn)
+[完整实验与失败案例](docs/v24.md) · [三个项目如何复用](docs/v24-methods.md) · [独立复算](tests/replay_apprentice.py) · [本机学习实验](http://127.0.0.1:18789/learn)
 
 ## V23 · 换模型，还是改研究方法？
 
@@ -18,7 +26,7 @@
 
 表现最好的是 6.3 直接预测，比纯财务基线少 7.81% 误差。预先指定的 6.3 反证组赢了九轮，结果覆盖未达到 95%。保留 V16、V17 模拟基金和 V19 长期对照，继续隔离预测、投资收益与自主学习的验证。
 
-[十轮结果与误差归因](docs/v23.md) · [独立复算](tests/replay_manager.py) · [仪表盘源码](web/manager.js) · [本机打开](http://127.0.0.1:18788/manager)
+[十轮结果与误差归因](docs/v23.md) · [独立复算](tests/replay_manager.py) · [仪表盘源码](web/manager.js) · [本机打开](http://127.0.0.1:18789/manager)
 
 ## V22 · 读财报的大模型能预测得更准吗？
 
@@ -213,10 +221,13 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v24.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v25.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py progress audit
+python3 tests/replay_progress.py
+python3 run.py progress stress
 python3 run.py learn audit
 python3 tests/replay_apprentice.py
 python3 run.py manager audit
@@ -227,7 +238,7 @@ python3 run.py earning audit
 python3 run.py serve --offline --open
 ```
 
-打开[失败学习实验](http://127.0.0.1:18788/learn)、[基金经理能力](http://127.0.0.1:18788/manager)、[预测验证](http://127.0.0.1:18788/cognition)、[财报深读](http://127.0.0.1:18788/reading)、[企业盈利预测](http://127.0.0.1:18788/earning)、[企业估值](http://127.0.0.1:18788/value)、[机构研究](http://127.0.0.1:18788/intelligence)或[基准前沿](http://127.0.0.1:18788/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
+打开[进化验证](http://127.0.0.1:18789/progress)、[失败学习实验](http://127.0.0.1:18789/learn)、[基金经理能力](http://127.0.0.1:18789/manager)、[预测验证](http://127.0.0.1:18789/cognition)、[财报深读](http://127.0.0.1:18789/reading)、[企业盈利预测](http://127.0.0.1:18789/earning)、[企业估值](http://127.0.0.1:18789/value)、[机构研究](http://127.0.0.1:18789/intelligence)或[基准前沿](http://127.0.0.1:18789/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
 
 [V22 模型、管理层指引与独立复算](docs/v22.md#replay)
 
@@ -286,7 +297,7 @@ python3 run.py fund verify
 python3 tests/replay_portfolio.py
 ```
 
-启动研究台后打开[本机组合研究](http://127.0.0.1:18788/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+启动研究台后打开[本机组合研究](http://127.0.0.1:18789/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
 
 </details>
 
@@ -302,7 +313,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18788/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18789/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -319,7 +330,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18788/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18789/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
