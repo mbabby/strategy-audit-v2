@@ -1,8 +1,16 @@
-<p><img src="assets/v29.svg" width="100%" alt="V29 财报变化和隐含预期"></p>
+<p><img src="assets/v30.svg" width="100%" alt="V30 长期赢家与卖出时点"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v29.0.0"><b>V29.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v29.md">财报变化</a>　·　<a href="docs/v28.md">收益归因</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v30.0.0"><b>V30.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v30.md">长期赢家</a>　·　<a href="docs/v30-papers.md">11 篇研究</a>　·　<a href="docs/v29.md">财报变化</a>　·　<a href="docs/v28.md">收益归因</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## V30 · 找到赢家之后，什么时候卖？
+
+**五年组合中，翻倍后卖出有 182 / 324 次改善收益，整段平均却少赚 6.85 个百分点。** 少数错卖造成的损失超过多数成功卖出的收益。经营与价格同时恶化再卖，三年相对持有少赚 0.18 个百分点，五年多赚 0.58 个百分点。
+
+覆盖 459 家历史成分企业。完整模型三年达标 31 个仓位，来自 11 家公司。产业和技术信号未持续提高命中率。五年只有两个互不重叠的完整窗口，另有 42 个仓位退出价值未核实。研究结果不触发自动交易。
+
+[选股、持有与退出实验](docs/v30.md) · [11 篇研究笔记](docs/v30-papers.md) · [独立复算](tests/replay_winner.py) · 运行 `python3 run.py winner dashboard` 生成离线复核页。
 
 ## V29 · 读懂财报变化，能改善选股吗？
 
@@ -267,10 +275,13 @@ GPT‑6.3 Astra 对比了 520 组连续年报。独立留出企业里有 192 家
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v29.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v30.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py winner audit
+python3 tests/replay_winner.py
+python3 run.py winner dashboard
 python3 run.py change audit
 python3 tests/replay_change.py
 python3 run.py change dashboard

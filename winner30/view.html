@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V30 · 长期赢家研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#163336;font:15px/1.55 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:24px 3% 68px}header{padding:28px 4%;background:#0d343b;color:#fff;border-radius:16px}
+small{font-size:13px}header small{color:#8bf2cd;letter-spacing:2px}h1{font-size:clamp(26px,4vw,39px);margin:14px 0 6px}
+h2{font-size:20px;margin:0}p{color:#536a68;margin:8px 0}header p{color:#cce5e3}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:25px 0 12px}
+select,button{border:1px solid #c8d7d4;background:white;color:#213d40;padding:8px 13px;border-radius:8px;font:inherit;cursor:pointer}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#metrics div,.box{padding:16px;background:#fff;border-radius:12px}
+#metrics b{display:block;font-size:26px} .pos{color:#00725c}.neg{color:#b24725}.box{overflow:auto}
+#plot{display:flex;height:155px;align-items:stretch;background:linear-gradient(transparent 49.5%,#adbec3 49.5%,#adbec3 50.5%,transparent 50.5%);gap:3px}
+#plot button{flex:1;border:none;background:transparent;position:relative;min-width:1px;padding:0}#plot button:hover,#plot button.on{background:#ecf1ed}
+#plot span{position:absolute;left:0;right:0;background:#128168;border-radius:2px}#plot .down span{background:#d5744a}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #e6efea}
+th{color:#637776;font-weight:500}td:first-child,th:first-child{text-align:left}.win{background:#e5f8ef}a{color:#00725c}details{padding:8px 0}
+@media(max-width:720px){#metrics{grid-template-columns:repeat(2,1fr)}.box{padding:10px} #metrics b{font-size:22px}}
+</style><main>
+<header><small>STRATEGY AUDIT　 /　 V30</small><h1>选中赢家之后，何时卖出？</h1><p>历史研究 · 每期 20 只等权股票 · 按季度检查 · 卖出后转入 SPY</p></header>
+<div class="bar"><h2>完整模型 · 期末结果</h2><select aria-label="持有期" id="h"><option value="36">三年达到 3 倍</option><option value="60">五年达到 5 倍</option></select></div>
+<div id="metrics"></div><p id="hint"></p>
+<div class="bar"><h2>同一批股票的卖出实验</h2><select id="rule" aria-label="卖出策略"><option value="joint">经营和价格同步恶化</option><option value="double">翻倍卖出</option><option value="trail">回撤 30% 卖出</option></select></div>
+<div class="box"><strong id="effect"></strong><div id="plot"></div><p id="legend"></p>
+<small>柱高表示该期相对一直持有的收益差。绿色为改善，橙色为损失。点选任意柱查看该期明细。</small></div>
+<div class="bar"><h2>入选股票与卖出代价</h2><select id="month" aria-label="买入日期"></select></div>
+<div class="box"><strong id="detail"></strong><p>浅绿行为期末达到目标的股票。点击代码查看当期年报，点击卖出时点查看触发依据。</p>
+<table><thead><tr><th>股票</th><th>买前一年</th><th>营收增速</th><th>同行增速</th><th>研发占比</th><th>持有收益</th><th>卖出时点</th><th>卖出后差值</th></tr></thead><tbody id="rows"></tbody></table><p id="why"></p></div>
+<div class="bar"><h2>选股与结算敏感性</h2></div>
+<div class="box"><table><thead><tr><th>组合</th><th>平均净收益</th><th>无法确认退出归零</th><th>达标仓位</th><th>未确认</th></tr></thead><tbody id="groups"></tbody></table>
+<p>起点每季滚动，持有期重叠。均为整段持有收益，未年化。组合扣买卖各 0.10% 及每年 2.28% 假设研究费，SPY 仅扣交易费。单股不摊研究费。待核实退出按末次有效报价估计，达标率排除未确认仓位。</p></div>
+</main><script>
+const data=__DATA__, el=id=>document.getElementById(id), pct=x=>x==null?'—':(x*100).toFixed(2)+'%', pts=x=>(x>0?'+':'')+(x*100).toFixed(2)+' 个百分点';
+function add(o,tag,value,cls=''){const x=document.createElement(tag);x.className=cls;x.textContent=value;o.append(x);return x}
+function show(){
+let h=+el('h').value,k=el('rule').value,r=data[h],rows=r.rows,f=r.portfolio.full,e=r.exits[k],p=r.early.full;
+for(let id of ['metrics','month','plot','groups'])el(id).replaceChildren();
+for(let [name,v] of [['持有净收益',pct(f.net)],['达标比例',pct(f.rate)],['早期命中',p.wins+' / '+p.known],['领先 SPY',pts(f.net-r.portfolio.spy.net)]]){let x=add(el('metrics'),'div',name);add(x,'b',v)}
+el('hint').textContent=rows.length+' 个季度起点。早期指买入前一年涨幅不超过 25%。相同股票可能重复入选。';
+el('effect').textContent='平均差 '+pts(r.portfolio[k].net-f.net)+'　·　执行 '+e.executed+' 笔　·　卖出最终达标仓位 '+e.sold_winners+' 次';
+const ds=rows.map(x=>x.arms[k]-x.arms.full), max=Math.max(...ds.map(Math.abs));
+rows.forEach((x,i)=>{let b=add(el('plot'),'button','',ds[i]<0?'down':'');b.title=x.entry+' '+pts(ds[i]);b.setAttribute('aria-label',b.title);let l=add(b,'span','');l.style.height=Math.max(.8,47*Math.abs(ds[i])/max)+'%';l.style[ds[i]<0?'top':'bottom']='50%';b.onclick=()=>{el('month').selectedIndex=i;detail()};add(el('month'),'option',x.entry)});
+el('legend').textContent=rows[0].entry+' 至 '+rows.at(-1).entry+' 买入';
+function detail(){
+ const i=el('month').selectedIndex,m=rows[i];el('rows').replaceChildren();el('why').textContent='';
+ Array.from(el('plot').children).forEach((b,j)=>b.classList.toggle('on',i===j));
+ el('detail').textContent=m.entry+' 至 '+m.end+'　持有 '+pct(m.arms.full)+'　卖出方案 '+pct(m.arms[k])+'　差 '+pts(ds[i]);
+ for(const x of m.stocks){
+ const alt=x.exits[k],ok=!['unresolved','unfilled'].includes(x.state),row=add(el('rows'),'tr','',ok&&x.net>=h/12-1?'win':'');
+ let a=add(add(row,'td',''),'a',x.symbol);a.href='https://www.sec.gov/Archives/edgar/data/'+x.cik+'/'+x.acc.replaceAll('-','')+'/'+x.acc+'-index.htm';a.target='_blank';a.rel='noopener noreferrer';
+ for(const v of [x.prior,x.growth,x.industry,x.rd])add(row,'td',pct(v));
+ add(row,'td',ok?pct(x.net):'待核实');
+ let c=add(row,'td','');
+ if(alt.executed){let b=add(c,'button',alt.quarter+' 月');b.onclick=()=>{let mark=x.reviews.find(v=>v.q===alt.quarter);el('why').textContent=x.symbol+'　信号日 '+mark.signal+'　最近披露 '+(mark.filed||'缺失')+'　卖出前收益 '+pct(alt.at_sale)+'　转入 SPY 后 '+pct(alt.spy_leg)+'　经营恶化 '+(mark.bad==null?'未知':mark.bad?'是':'否')+'　市场相对弱势 '+(mark.weak==null?'未知':mark.weak?'是':'否')} }
+ else c.textContent=alt.quarter?'未成交':'持有';
+ add(row,'td',ok?pts(alt.net-x.net):'—',alt.net<x.net?'neg':'pos');
+ }
+}
+el('month').onchange=detail;el('month').selectedIndex=ds.findIndex(x=>Math.abs(x)===max);detail();
+for(let [id,label] of Object.entries({B:'V27 原组合',momentum:'动量',base:'基本面与动量',industry:'加产业趋势',innovation:'加技术信号',full:'完整模型',spy:'SPY'})){
+ const x=r.portfolio[id],row=add(el('groups'),'tr','');for(let v of [label,pct(x.net),pct(x.loss),x.wins+' / '+x.known,x.unknown])add(row,'td',v)}
+}
+el('h').onchange=el('rule').onchange=show;show();
+</script></html>
