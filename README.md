@@ -1,8 +1,16 @@
-<p><img src="assets/v27.svg" width="100%" alt="V27 加入 GPT 后能否避开价值陷阱"></p>
+<p><img src="assets/v28.svg" width="100%" alt="V28 换股收益集中度"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v27.0.0"><b>V27.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v28.0.0"><b>V28.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v28.md">收益归因</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## V28 · 换股收益集中在哪里？
+
+**在 120 个滚动起点上，V27 纯量化相对 V19 平均多赚 1.48 个百分点。** 若取消贡献前五家企业的换入、保留原股，优势缩至 0.20 个百分点。六因子组在同一压力测试下从领先 0.87 变成落后 0.50 个百分点。起始月重叠，每次持有 12 个月。
+
+十个非重叠年度中，GPT‑6.3 Astra 只标记财报风险，六因子组扣费后平均净收益从 10.48% 升到 11.93%，仍略低于 V27 纯量化的 12.03%。随机重排风险标签 10,000 次，743 次达到或超过实际增益。后移样本尚未验证 GPT，维持研究状态。
+
+[归因、消融与后移检验](docs/v28.md) · [逐项研究台账](docs/v28-summary.json) · [独立复算](tests/replay_rank.py)
 
 ## V27 · 让 GPT 决定是否换股，值得吗？
 
@@ -251,10 +259,12 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v27.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v28.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py rank audit
+python3 tests/replay_rank.py
 python3 run.py decision audit
 python3 tests/replay_decision.py
 python3 run.py cycle audit

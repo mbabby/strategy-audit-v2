@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V28 换股收益集中度">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="132" fill="#88e9cd" font-size="17" letter-spacing="3">V28　 /　 RETURN ATTRIBUTION</text>
+<text x="45" y="204" font-size="48" font-weight="700">几家企业撑起了</text>
+<text x="45" y="263" font-size="48" font-weight="700">换股收益？</text>
+<text x="48" y="330" font-size="20" fill="#c2d5e7">六因子选股　 /　 财报风险　 /　 收益归因</text>
+<text x="48" y="371" font-size="16" fill="#97b1ca">144 个起始月　 ·　 98 份判断　 ·　 10 轮对照</text>
+<rect x="550" y="42" width="605" height="340" rx="18" fill="#0b1c30" opacity=".8"/>
+<text x="582" y="89" font-size="21" font-weight="600">相对 V19 的平均净收益差（百分点）</text>
+<text x="582" y="125" fill="#adc6db" font-size="16">120 个重叠起始月　 /　 每期持有 12 个月</text>
+<path stroke="#7993aa" d="M842 153V343" /><text x="582" y="183" font-size="18">V27 纯量化</text><rect x="842" y="167" width="199.8" height="18" rx="4" fill="#65e9b9"/><text x="1124" y="183" font-size="21" text-anchor="end" fill="#65e9b9">+1.48</text>
+<text x="582" y="225" font-size="18">取消前五家换入</text><rect x="842" y="209" width="27.0" height="18" rx="4" fill="#8eb7db"/><text x="1124" y="225" font-size="21" text-anchor="end" fill="#8eb7db">+0.20</text>
+<text x="582" y="283" font-size="18">V28 六因子</text><rect x="842" y="267" width="117.45" height="18" rx="4" fill="#65e9b9"/><text x="1124" y="283" font-size="21" text-anchor="end" fill="#65e9b9">+0.87</text>
+<text x="582" y="325" font-size="18">取消前五家换入</text><rect x="774.5" y="309" width="67.5" height="18" rx="4" fill="#fdb686"/><text x="1124" y="325" font-size="21" text-anchor="end" fill="#fdb686">-0.50</text>
+</g></svg>

@@ -23,6 +23,8 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    rank=sub.add_parser("rank",help="V28 多因子选股、财报风险与收益归因")
+    rank.add_argument("task",choices=("audit","verify","export"))
     decision=sub.add_parser("decision",help="V27 价值陷阱与净收益对照")
     decision.add_argument("task",choices=("audit","verify","export","round","inspect"))
     decision.add_argument("--cik",type=int)
@@ -87,6 +89,10 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="rank":
+        from rank28.cli import run
+        run(args.task)
+        return
     if action=="decision":
         from decision_report import command
         return command(args)
