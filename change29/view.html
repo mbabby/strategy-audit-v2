@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V29 · 换股复核</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f3ed;color:#192e35;font:15px/1.55 -apple-system,"PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:24px auto 60px}header{background:#102f39;color:white;padding:28px 5%;border-radius:20px}header small{color:#87e3c4;letter-spacing:2px}
+h1{font-size:clamp(24px,4vw,38px);margin:15px 0 8px}h2{font-size:20px;margin:0}p{margin:7px 0;color:#587076}
+header p{color:#c7dbe1}.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:28px 0 16px}
+select{padding:9px 14px;background:white;border:1px solid #c6d3d6;color:#123945;font:inherit;border-radius:9px}
+.box{background:white;border-radius:16px;padding:18px;overflow:auto}#scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:white;padding:16px;border-radius:12px}.metric b{display:block;font-size:24px}.pos{color:#00775c}.neg{color:#b24b2e}
+#bars{display:flex;height:165px;align-items:stretch;background:linear-gradient(transparent 49.5%,#adbec3 49.5%,#adbec3 50.5%,transparent 50.5%);gap:1px}
+button{flex:1;min-width:1px;border:0;background:transparent;position:relative;cursor:pointer;padding:0}button:hover,button.on{background:#e4eae8}
+button span{position:absolute;left:0;right:0;background:#088169}button.down span{background:#d5744a}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}td,th{padding:11px 9px;border-bottom:1px solid #e7eded}th{font-weight:500;color:#587076}td:first-child,th:first-child{text-align:left}.changed{background:#fff6e5}
+a{color:#006c67}details{padding:10px;border-bottom:1px solid #e7eded}summary{cursor:pointer}small{font-size:13px}
+@media(max-width:650px){#scores{grid-template-columns:repeat(2,1fr)}.metric{padding:10px}.metric b{font-size:20px}.box{padding:12px}}
+</style>
+<main><header><small>STRATEGY AUDIT　/　V29</small><h1>财报变化能带来多少增益？</h1>
+<p>每笔持有 12 个月，20 个等权仓位。收益已扣双边交易费和年度研究预算。SPY 只扣交易费。</p></header>
+<div class="bar"><h2>平均净收益</h2><select id="sample" aria-label="选择观察窗口"><option value="all">全部起点 · 144 期</option><option value="dec">每年十二月 · 12 期</option><option value="late">避开旧持有期 · 13 期</option><option value="edge">后段首尾 · 2 期</option></select></div>
+<div id="scores"></div>
+<div class="bar"><h2>F 相对 B 的收益差</h2><strong id="gap"></strong></div>
+<div class="box"><div id="bars"></div><p id="range"></p><small>绿色为领先，橙色为落后。点选任意柱查看该期决策。相邻月份的持有期重叠。</small></div>
+<div class="bar"><h2>候选企业与最终持仓</h2><select id="month" aria-label="选择起始月"></select></div>
+<div class="box"><p id="period"></p><table><thead><tr><th>企业</th><th>B</th><th>F</th><th>隐含增长 8 / 10 / 12%</th><th>GPT 增长</th><th>下滑概率</th><th>实际 FCF 变化</th><th>持有回报</th></tr></thead><tbody id="rows"></tbody></table>
+<p>黄色行表示持仓发生变化。每相邻两行对应同一对候选，先原股后替代者。单股回报已扣交易费，未分摊研究预算。空白或横线代表无可用判断或结算。</p></div>
+<div class="bar"><h2>经营判断和反证条件</h2></div><div class="box" id="evidence"></div>
+<p>概率目标为下一份年报自由现金流下降至少 10%。五年增长为年化预测。引用匹配只核对文本存在。原文链接需联网。仅作历史研究。</p></main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), pct=x=>x==null?'—':(x*100).toFixed(2)+'%', delta=x=>(x>0?'+':'')+(x*100).toFixed(2)+' 个百分点';
+const names=['A 质量估值','B 传统量化','C 关键词变化','D 单期 GPT','E 多期 GPT','F 多期 GPT ＋ 估值','G 打乱标记','H 历史增长 ＋ 估值','SPY 市场参考'];
+function add(parent,tag,text,cls=''){let o=document.createElement(tag);o.className=cls;o.textContent=text;parent.append(o);return o}
+function show(){
+ const scope=el('sample').value, a=data.filter((r,i)=>scope=='all'||(scope=='dec'?i%12===0:scope=='late'?i>=131:i===131||i===143));
+ const gaps=a.map(r=>r.net[5]-r.net[1]), max=Math.max(.0001,...gaps.map(Math.abs));
+ for(let id of ['scores','bars','month'])el(id).replaceChildren();
+ names.forEach((name,j)=>{let d=add(el('scores'),'div',name,'metric');add(d,'b',pct(a.reduce((s,r)=>s+r.net[j],0)/a.length),j==5?'pos':'')});
+ el('gap').textContent=delta(gaps.reduce((s,x)=>s+x,0)/a.length)+'　·　'+gaps.filter(x=>x>0).length+' / '+a.length+' 期领先';
+ el('range').textContent=a[0].entry+'　—　'+a.at(-1).entry+' 起始';
+ a.forEach((r,i)=>{let b=add(el('bars'),'button','',gaps[i]<0?'down':'');b.title=r.entry+'　'+delta(gaps[i]);b.setAttribute('aria-label',b.title);let l=add(b,'span','');l.style.height=Math.max(1,46*Math.abs(gaps[i])/max)+'%';l.style[gaps[i]<0?'top':'bottom']='50%';b.onclick=()=>{el('month').selectedIndex=i;detail()};add(el('month'),'option',r.entry)});
+ function detail(){
+ let n=el('month').selectedIndex,r=a[n];
+ Array.from(el('bars').children).forEach((b,i)=>b.classList.toggle('on',i==n));
+ el('period').textContent=r.entry+' 至 '+r.exit+'　 B '+pct(r.net[1])+'　 F '+pct(r.net[5])+'　 差 '+delta(gaps[n]);
+ el('rows').replaceChildren();el('evidence').replaceChildren();
+ for(let [s,b,f,g,v,p,ok,y,z,why,test,cik,acc,prior] of r.stocks){
+ let row=add(el('rows'),'tr','',b!=f?'changed':'');
+ for(let val of [s,b?'持有':'—',f?'持有':'—',g.map(pct).join(' / '),ok?v+'%':'—',ok?p+'%':'—',pct(y),pct(z)])add(row,'td',val);
+ if(!why)continue;let d=add(el('evidence'),'details','');add(d,'summary',s+'　'+why);add(d,'p','反证条件　'+test+(ok?'':'　引文匹配未通过，未采用'));
+ for(let [key,label] of [[prior,'上期年报　'],[acc,'本期年报']]){const link=add(d,'a',label);link.href='https://www.sec.gov/Archives/edgar/data/'+cik+'/'+key.replaceAll('-','')+'/'+key+'-index.htm';link.target='_blank';link.rel='noopener noreferrer'}
+ }
+ if(!el('evidence').childElementCount)el('evidence').textContent='当期无可用的连续两期研究。'
+ }
+ el('month').onchange=detail;el('month').selectedIndex=gaps.findIndex(g=>Math.abs(g)===Math.max(...gaps.map(Math.abs)));detail();
+}
+el('sample').onchange=show;show();
+</script></html>
