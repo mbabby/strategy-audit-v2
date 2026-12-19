@@ -1,0 +1,275 @@
+[
+  {
+    "cik": 1539838,
+    "year": 2,
+    "acc": "0001539838-22-000008",
+    "end": "2021-12-31",
+    "filed": "2022-02-24",
+    "sales": 6797000000,
+    "operating": 4001000000,
+    "basis": "total",
+    "source": "https://www.sec.gov/Archives/edgar/data/1539838/000153983822000008/0001539838-22-000008-index.htm"
+  },
+  {
+    "cik": 1539838,
+    "year": 3,
+    "acc": "0001539838-23-000022",
+    "end": "2022-12-31",
+    "filed": "2023-02-23",
+    "sales": 9643000000,
+    "operating": 6508000000,
+    "basis": "total",
+    "source": "https://www.sec.gov/Archives/edgar/data/1539838/000153983823000022/0001539838-23-000022-index.htm"
+  },
+  {
+    "cik": 1679268,
+    "year": 2,
+    "acc": "0001679268-22-000006",
+    "end": "2021-12-31",
+    "filed": "2022-03-04",
+    "sales": 228962000,
+    "operating": -128188000,
+    "basis": "statement",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679268/000167926822000006/0001679268-22-000006-index.htm"
+  },
+  {
+    "cik": 1679268,
+    "year": 3,
+    "acc": "0001679268-23-000006",
+    "end": "2022-12-31",
+    "filed": "2023-02-24",
+    "sales": 362086000,
+    "operating": -16418000,
+    "basis": "statement",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679268/000167926823000006/0001679268-23-000006-index.htm"
+  },
+  {
+    "cik": 1104485,
+    "year": 3,
+    "acc": "0001104485-23-000041",
+    "end": "2022-12-31",
+    "filed": "2023-02-24",
+    "sales": 1570535000,
+    "operating": 853192000,
+    "basis": "total",
+    "source": "https://www.sec.gov/Archives/edgar/data/1104485/000110448523000041/0001104485-23-000041-index.htm"
+  },
+  {
+    "cik": 56868,
+    "year": 3,
+    "acc": "0001437749-24-011958",
+    "end": "2023-12-31",
+    "filed": "2024-04-15",
+    "sales": 132810000,
+    "operating": 34757000,
+    "basis": "proxy_interest",
+    "source": "https://www.sec.gov/Archives/edgar/data/56868/000143774924011958/0001437749-24-011958-index.htm",
+    "calculation": [
+      34222,
+      535
+    ]
+  },
+  {
+    "cik": 1770561,
+    "year": 2,
+    "acc": "0001562762-23-000044",
+    "end": "2022-12-31",
+    "filed": "2023-02-21",
+    "sales": 3571542000,
+    "operating": 1046271000,
+    "basis": "proxy_expense",
+    "source": "https://www.sec.gov/Archives/edgar/data/1770561/000156276223000044/0001562762-23-000044-index.htm",
+    "calculation": [
+      3571542,
+      -2525271
+    ]
+  },
+  {
+    "cik": 1770561,
+    "year": 3,
+    "acc": "0001562762-24-000028",
+    "end": "2023-12-31",
+    "filed": "2024-02-20",
+    "sales": 2890603000,
+    "operating": 171970000,
+    "basis": "proxy_expense",
+    "source": "https://www.sec.gov/Archives/edgar/data/1770561/000156276224000028/0001562762-24-000028-index.htm",
+    "calculation": [
+      2890603,
+      -2718633
+    ]
+  },
+  {
+    "cik": 933034,
+    "year": 2,
+    "acc": "0000950170-24-104109",
+    "end": "2024-06-30",
+    "filed": "2024-09-05",
+    "sales": 537766000,
+    "operating": 17814000,
+    "basis": "statement",
+    "source": "https://www.sec.gov/Archives/edgar/data/933034/000095017024104109/0000950170-24-104109-index.htm"
+  },
+  {
+    "cik": 6176,
+    "year": 3,
+    "acc": "0000950170-23-008972",
+    "end": "2022-12-31",
+    "filed": "2023-03-21",
+    "sales": 390189000,
+    "operating": 2778000,
+    "basis": "total",
+    "source": "https://www.sec.gov/Archives/edgar/data/6176/000095017023008972/0000950170-23-008972-index.htm"
+  },
+  {
+    "cik": 26324,
+    "year": 2,
+    "acc": "0000026324-23-000005",
+    "end": "2022-12-31",
+    "filed": "2023-02-22",
+    "sales": 2557025000,
+    "operating": 423443000,
+    "basis": "tax_included",
+    "source": "https://www.sec.gov/Archives/edgar/data/26324/000002632423000005/0000026324-23-000005-index.htm"
+  },
+  {
+    "cik": 896429,
+    "year": 2,
+    "acc": "0001628280-22-029284",
+    "end": "2022-06-30",
+    "filed": "2022-11-09",
+    "sales": 205202000,
+    "operating": -2657000,
+    "basis": "amended",
+    "source": "https://www.sec.gov/Archives/edgar/data/896429/000162828022029284/0001628280-22-029284-index.htm"
+  },
+  {
+    "cik": 1697500,
+    "year": 2,
+    "acc": "0001558370-23-003344",
+    "end": "2022-12-31",
+    "filed": "2023-03-09",
+    "sales": 320005000,
+    "operating": 41804000,
+    "basis": "total",
+    "source": "https://www.sec.gov/Archives/edgar/data/1697500/000155837023003344/0001558370-23-003344-index.htm"
+  },
+  {
+    "cik": 1409269,
+    "year": 2,
+    "acc": "0001437749-22-007293",
+    "end": "2021-12-31",
+    "filed": "2022-03-28",
+    "sales": 105622000,
+    "operating": -14767000,
+    "basis": "tax_included",
+    "source": "https://www.sec.gov/Archives/edgar/data/1409269/000143774922007293/0001437749-22-007293-index.htm"
+  },
+  {
+    "cik": 1409269,
+    "year": 3,
+    "acc": "0001437749-23-007951",
+    "end": "2022-12-31",
+    "filed": "2023-03-27",
+    "sales": 99497000,
+    "operating": -34876000,
+    "basis": "tax_included",
+    "source": "https://www.sec.gov/Archives/edgar/data/1409269/000143774923007951/0001437749-23-007951-index.htm"
+  },
+  {
+    "cik": 887359,
+    "year": 2,
+    "acc": "0001628280-22-003661",
+    "end": "2021-12-31",
+    "filed": "2022-02-24",
+    "sales": 156184000,
+    "operating": -7854000,
+    "basis": "total",
+    "source": "https://www.sec.gov/Archives/edgar/data/887359/000162828022003661/0001628280-22-003661-index.htm"
+  },
+  {
+    "cik": 887359,
+    "year": 3,
+    "acc": "0001628280-23-004714",
+    "end": "2022-12-31",
+    "filed": "2023-02-23",
+    "sales": 164365000,
+    "operating": -17058000,
+    "basis": "total",
+    "source": "https://www.sec.gov/Archives/edgar/data/887359/000162828023004714/0001628280-23-004714-index.htm"
+  },
+  {
+    "cik": 1043000,
+    "year": 2,
+    "acc": "0001628280-22-009364",
+    "end": "2021-12-31",
+    "filed": "2022-04-15",
+    "sales": 234718000,
+    "operating": -40153000,
+    "basis": "proxy_expense",
+    "source": "https://www.sec.gov/Archives/edgar/data/1043000/000162828022009364/0001628280-22-009364-index.htm",
+    "calculation": [
+      234718,
+      -274871
+    ]
+  },
+  {
+    "cik": 1043000,
+    "year": 3,
+    "acc": "0001628280-23-009942",
+    "end": "2022-12-31",
+    "filed": "2023-03-30",
+    "sales": 238433000,
+    "operating": -30895000,
+    "basis": "proxy_expense",
+    "source": "https://www.sec.gov/Archives/edgar/data/1043000/000162828023009942/0001628280-23-009942-index.htm",
+    "calculation": [
+      238433,
+      -269328
+    ]
+  },
+  {
+    "cik": 738214,
+    "year": 2,
+    "acc": "0001437749-23-005872",
+    "end": "2022-12-31",
+    "filed": "2023-03-09",
+    "sales": 256513000,
+    "operating": -34401000,
+    "basis": "tax_included",
+    "source": "https://www.sec.gov/Archives/edgar/data/738214/000143774923005872/0001437749-23-005872-index.htm"
+  },
+  {
+    "cik": 738214,
+    "year": 3,
+    "acc": "0001437749-24-010002",
+    "end": "2023-12-31",
+    "filed": "2024-03-29",
+    "sales": 186717000,
+    "operating": -37401000,
+    "basis": "tax_included",
+    "source": "https://www.sec.gov/Archives/edgar/data/738214/000143774924010002/0001437749-24-010002-index.htm"
+  },
+  {
+    "cik": 1587732,
+    "year": 3,
+    "acc": "0001587732-24-000013",
+    "end": "2023-12-31",
+    "filed": "2024-02-22",
+    "sales": 2371990000,
+    "operating": 377590000,
+    "basis": "regulated",
+    "source": "https://www.sec.gov/Archives/edgar/data/1587732/000158773224000013/0001587732-24-000013-index.htm"
+  },
+  {
+    "cik": 1381531,
+    "year": 2,
+    "acc": "0000950170-23-005891",
+    "end": "2022-12-31",
+    "filed": "2023-03-03",
+    "sales": 4577000000,
+    "operating": 472000000,
+    "basis": "successor",
+    "source": "https://www.sec.gov/Archives/edgar/data/1381531/000095017023005891/0000950170-23-005891-index.htm"
+  }
+]

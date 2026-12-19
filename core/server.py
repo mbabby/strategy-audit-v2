@@ -25,6 +25,8 @@ STATIC = {"/": ("library.html", "text/html"), "/library.css": ("library.css", "t
           "/markets": ("markets.html","text/html"), "/markets.js": ("markets.js","text/javascript"),
           "/sources": ("source_lab.html","text/html"), "/source_lab.js": ("source_lab.js","text/javascript"),
           "/library.js": ("library.js", "text/javascript"),
+          "/decision": ("decision.html","text/html"),
+          "/decision.js": ("decision.js","text/javascript"),
           "/cycle": ("cycle.html","text/html"),
           "/cycle.js": ("cycle.js","text/javascript"),
           "/progress": ("progress.html","text/html"),
@@ -132,6 +134,12 @@ class Handler(BaseHTTPRequestHandler):
             file, kind = STATIC[self.path]
             directory=BASE if self.path in ("/style.css","/example") else BASE.parent/"web"
             return self.send((directory/file).read_bytes(), kind)
+        if self.path == "/api/decision":
+            from decision_report import dashboard
+            try:
+                return self.send(json.dumps(dashboard(),ensure_ascii=False,allow_nan=False).encode())
+            except (OSError,KeyError,TypeError,ValueError,IndexError,RuntimeError,ArithmeticError):
+                return self.send(b'{"error":"invalid V27 release"}',status=409)
         if self.path == "/api/cycle":
             from cycle_report import dashboard
             try:
@@ -362,7 +370,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import sys
     try:
-        local = ThreadingHTTPServer(("127.0.0.1", 18790), Handler)
+        local = ThreadingHTTPServer(("127.0.0.1", 18791), Handler)
     except OSError:
         local = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     with local as server:

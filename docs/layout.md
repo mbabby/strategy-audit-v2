@@ -4,6 +4,7 @@
 
 | 目录 | 内容 |
 |---|---|
+| [V27 换股实验](v27.md) | [选择](../core/decision27.py) · [结算](../core/decision_score.py) · [跨月诊断](../core/decision_offsets.py) · [缺报核对](../core/missing27.py) · [离线审计](../core/decision_report.py) |
 | [cycle26](../cycle26/) | V26 财报口径、行业压力分类、四轮反馈和独立复验。[证据研究](../core/cycle_text.py) · [复算与展示](../core/cycle_report.py) · [独立重算](../tests/replay_cycle.py) |
 | [progress25](../progress25/) | V25 主体隔离、财报分解、三条路径与独立复验。复算、压力测试和界面数据见 [progress_report.py](../core/progress_report.py) |
 | [apprentice](../apprentice/) | V24 样本隔离、三代候选、反馈对照与留出评分。复核接口见 [learning_report.py](../core/learning_report.py) |

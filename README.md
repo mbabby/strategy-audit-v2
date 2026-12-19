@@ -1,8 +1,22 @@
-<p><img src="assets/v26.svg" width="100%" alt="V26 企业恢复与持续掉队"></p>
+<p><img src="assets/v27.svg" width="100%" alt="V27 加入 GPT 后能否避开价值陷阱"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v26.0.0"><b>V26.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v27.0.0"><b>V27.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## V27 · 让 GPT 决定是否换股，值得吗？
+
+**本轮不值得。** 在 10 个不重叠的 12 个月中，GPT‑6.3 Astra 两次独立评审只放行 40 对候选中的 5 对。相对纯量化，少遇到一次大额相对亏损，平均每期少赚 1.52 个百分点。即使研究免费，仍少 1.40 个百分点。
+
+| 2013 年 12 月至 2023 年 12 月 | 仅扣交易摩擦 | 再扣研究预算 | 陷阱次数 / 200 |
+|---|---:|---:|---:|
+| A　V19 质量估值 | 12.68% | 10.52% | 22 |
+| B　加传统量化筛查 | 14.31% | 12.03% | 23 |
+| C　加量化与 GPT 审核 | 12.91% | 10.51% | 22 |
+
+每年固定本金 100 万元、研究支出 2.16 / 2.28 / 2.40 万元的情景均值，非实盘收益。B 相对 A 的差值区间跨零。116 家缺报企业另行追踪，12 家补齐可比结果，3 家仅作估算，101 家仍缺可比结果。没有把并购或退市直接算成亏损。
+
+[十轮结果与限制](docs/v27.md) · [116 家证据索引](docs/v27-events.json) · [外部平台比较](docs/v27-comparison.md) · [独立复算](tests/replay_decision.py) · [本机换股验证](http://127.0.0.1:18791/decision)
 
 ## V26 · 经营承压之后，谁会恢复？
 
@@ -18,7 +32,7 @@
 
 三种反馈均未产生通过独立复验的规则，正式预测全部回退到行业组原预测。行业信息只在 4 个行业组降低误差。两端排序不含混合结果。所有结论限于历史样本，未改变 V16、V17、V19。
 
-[实验与实例](docs/v26.md) · [方法与复核](docs/v26-methods.md) · [项目价值与成本](docs/v26-assessment.md) · [独立重算](tests/replay_cycle.py) · [本机查看 400 家](http://127.0.0.1:18790/cycle)
+[实验与实例](docs/v26.md) · [方法与复核](docs/v26-methods.md) · [项目价值与成本](docs/v26-assessment.md) · [独立重算](tests/replay_cycle.py) · [本机查看 400 家](http://127.0.0.1:18791/cycle)
 
 ## V25 · AI 越学越准，还是碰巧猜对？
 
@@ -26,7 +40,7 @@
 
 真实经济归因有两条路径后期表现改善，但四轮候选的平均误差都高于直接预测。22 次复验因受影响公司太少，即使全部改善也无法过关。另发现 6 家留出企业有多种收入口径，原成绩与单独的敏感性检查一起保留。只做企业研究，V16、V17 和 V19 不变。
 
-[结果与失败案例](docs/v25.md) · [协议与复核](docs/v25-methods.md) · [传统量化框架 Top 10](docs/v25-github.md) · [独立计算](tests/replay_progress.py) · [本机进化验证](http://127.0.0.1:18790/progress)
+[结果与失败案例](docs/v25.md) · [协议与复核](docs/v25-methods.md) · [传统量化框架 Top 10](docs/v25-github.md) · [独立计算](tests/replay_progress.py) · [本机进化验证](http://127.0.0.1:18791/progress)
 
 ## V24 · 真实反馈能让 AI 预测得更准吗？
 
@@ -34,7 +48,7 @@
 
 开发期留下的两条真实反馈规则均未进入前瞻研究。V16、V17 和 V19 原样保留。本次检验企业预测，未衡量交易收益。
 
-[完整实验与失败案例](docs/v24.md) · [三个项目如何复用](docs/v24-methods.md) · [独立复算](tests/replay_apprentice.py) · [本机学习实验](http://127.0.0.1:18790/learn)
+[完整实验与失败案例](docs/v24.md) · [三个项目如何复用](docs/v24-methods.md) · [独立复算](tests/replay_apprentice.py) · [本机学习实验](http://127.0.0.1:18791/learn)
 
 ## V23 · 换模型，还是改研究方法？
 
@@ -42,7 +56,7 @@
 
 表现最好的是 6.3 直接预测，比纯财务基线少 7.81% 误差。预先指定的 6.3 反证组赢了九轮，结果覆盖未达到 95%。保留 V16、V17 模拟基金和 V19 长期对照，继续隔离预测、投资收益与自主学习的验证。
 
-[十轮结果与误差归因](docs/v23.md) · [独立复算](tests/replay_manager.py) · [仪表盘源码](web/manager.js) · [本机打开](http://127.0.0.1:18790/manager)
+[十轮结果与误差归因](docs/v23.md) · [独立复算](tests/replay_manager.py) · [仪表盘源码](web/manager.js) · [本机打开](http://127.0.0.1:18791/manager)
 
 ## V22 · 读财报的大模型能预测得更准吗？
 
@@ -237,10 +251,12 @@
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v26.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v27.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py decision audit
+python3 tests/replay_decision.py
 python3 run.py cycle audit
 python3 tests/replay_cycle.py
 python3 run.py progress audit
@@ -256,7 +272,7 @@ python3 run.py earning audit
 python3 run.py serve --offline --open
 ```
 
-打开[行业认知](http://127.0.0.1:18790/cycle)、[进化验证](http://127.0.0.1:18790/progress)、[失败学习实验](http://127.0.0.1:18790/learn)、[基金经理能力](http://127.0.0.1:18790/manager)、[预测验证](http://127.0.0.1:18790/cognition)、[财报深读](http://127.0.0.1:18790/reading)、[企业盈利预测](http://127.0.0.1:18790/earning)、[企业估值](http://127.0.0.1:18790/value)、[机构研究](http://127.0.0.1:18790/intelligence)或[基准前沿](http://127.0.0.1:18790/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
+打开[换股验证](http://127.0.0.1:18791/decision)、[行业认知](http://127.0.0.1:18791/cycle)、[进化验证](http://127.0.0.1:18791/progress)、[失败学习实验](http://127.0.0.1:18791/learn)、[基金经理能力](http://127.0.0.1:18791/manager)、[预测验证](http://127.0.0.1:18791/cognition)、[财报深读](http://127.0.0.1:18791/reading)、[企业盈利预测](http://127.0.0.1:18791/earning)、[企业估值](http://127.0.0.1:18791/value)、[机构研究](http://127.0.0.1:18791/intelligence)或[基准前沿](http://127.0.0.1:18791/frontier)查看已发布的实验快照。生成本机实验后优先展示本机结果。
 
 [V22 模型、管理层指引与独立复算](docs/v22.md#replay)
 
@@ -315,7 +331,7 @@ python3 run.py fund verify
 python3 tests/replay_portfolio.py
 ```
 
-启动研究台后打开[本机组合研究](http://127.0.0.1:18790/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
+启动研究台后打开[本机组合研究](http://127.0.0.1:18791/fund)。新克隆会生成独立实验。原始日线、逐日持仓和提案留在本机。
 
 </details>
 
@@ -331,7 +347,7 @@ python3 run.py evolve verify
 python3 tests/replay_evolution.py
 ```
 
-[本机因子进化](http://127.0.0.1:18790/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
+[本机因子进化](http://127.0.0.1:18791/evolve) 可查看父代、修改依据、反证和对照结果。原始研究记录仅保存在本机。[方法、数据来源及适用范围](docs/v13.md)
 
 </details>
 
@@ -348,7 +364,7 @@ python3 run.py factors verify
 python3 tests/replay_factors.py
 ```
 
-运行研究台后打开[因子研究](http://127.0.0.1:18790/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
+运行研究台后打开[因子研究](http://127.0.0.1:18791/factors)。公开仓库只存代码、方法与汇总。行情、财报、模型回复和持仓表留在本机。[数据限制与复核边界](docs/v12.md)
 
 </details>
 
@@ -374,6 +390,7 @@ python3 run.py serve --open
 
 | 目的 | 入口 |
 |---|---|
+| 换股验证 | [配对和答卷](core/decision27.py) · [结算](core/decision_score.py) · [补报](core/missing27.py) · [诊断](core/decision_report.py) |
 | 行业认知 | [财报和同行](cycle26/data.py) · [反馈与复验](cycle26/study.py) · [年报证据](core/cycle_text.py) · [复算诊断](core/cycle_report.py) |
 | 经理能力 | [双模型实验](evaluation/design.py) · [评价](evaluation/score.py) · [归因](evaluation/attribution.py) · [缺失压力测试](evaluation/stress.py) |
 | 预测验证 | [语言模型](cognition/analyst.py) · [管理层指引](cognition/guidance.py) · [预测](cognition/forecast.py) · [独立复算](tests/replay_cognition.py) |

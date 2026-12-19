@@ -1,0 +1,814 @@
+[
+  {
+    "cik": 1539838,
+    "name": "DIAMONDBACK ENERGY, INC.",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1539838/000153983822000008/0001539838-22-000008-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1594466,
+    "name": "PARSLEY ENERGY, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1038357/000119312521007366/0001193125-21-007366-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1745797,
+    "name": "BRIGHAM MINERALS, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1745797/000119312522314817/0001193125-22-314817-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1434842,
+    "name": "FORBES ENERGY SERVICES LTD.",
+    "status": "filing_exit",
+    "source": "https://www.sec.gov/Archives/edgar/data/1434842/000143484220000023/0001434842-20-000023-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1000229,
+    "name": "CORE LABORATORIES N V",
+    "status": "reorganization",
+    "source": "https://www.sec.gov/Archives/edgar/data/1958086/000095017024015483/0000950170-24-015483-index.htm",
+    "note": "Core Laboratories NV 转为美国主体"
+  },
+  {
+    "cik": 1092289,
+    "name": "TRANSATLANTIC PETROLEUM LTD.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1092289/000156459020057649/0001564590-20-057649-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1722287,
+    "name": "COVIA HOLDINGS CORP",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1722287/000156459020031311/0001564590-20-031311-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1703785,
+    "name": "FALCON MINERALS CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1703785/000119312522171941/0001193125-22-171941-index.htm",
+    "note": "Falcon 与 Sitio 合并"
+  },
+  {
+    "cik": 1255474,
+    "name": "WHITING PETROLEUM CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1255474/000119312522189511/0001193125-22-189511-index.htm",
+    "note": "Whiting 与 Oasis 合并"
+  },
+  {
+    "cik": 1704235,
+    "name": "QUINTANA ENERGY SERVICES INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1704235/000110465920087284/0001104659-20-087284-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1652133,
+    "name": "OASIS MIDSTREAM PARTNERS LP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1652133/000119312522028468/0001193125-22-028468-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1679268,
+    "name": "MAMMOTH ENERGY SERVICES, INC.",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679268/000167926822000006/0001679268-22-000006-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1358071,
+    "name": "CONCHO RESOURCES INC",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1163165/000110465921004775/0001104659-21-004775-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1670349,
+    "name": "U.S. WELL SERVICES, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1881487/000119312524102930/0001193125-24-102930-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1104485,
+    "name": "NORTHERN OIL & GAS, INC.",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1104485/000110448523000041/0001104485-23-000041-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 314808,
+    "name": "VALARIS PLC",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/314808/000031480824000050/0000314808-24-000050-index.htm",
+    "note": "重组涉及前后继报表"
+  },
+  {
+    "cik": 1600470,
+    "name": "MONTAGE RESOURCES CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/7332/000000733220000079/0000007332-20-000079-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 318996,
+    "name": "KEY ENERGY SERVICES INC",
+    "status": "filing_exit",
+    "source": "https://www.sec.gov/Archives/edgar/data/318996/000119312520317107/0001193125-20-317107-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1326089,
+    "name": "SUNDANCE ENERGY INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326089/000110465921035071/0001104659-21-035071-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 56868,
+    "name": "PRIMEENERGY RESOURCES CORP",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/56868/000143774924011958/0001437749-24-011958-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1770561,
+    "name": "CORONADO GLOBAL RESOURCES INC.",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1770561/000156276223000044/0001562762-23-000044-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1584952,
+    "name": "EP ENERGY CORP",
+    "status": "combination",
+    "source": "https://www.lw.com/en/news/2022/04/latham-watkins-advises-ep-energy-sale-to-verdun",
+    "note": "EP Energy 出售给 Verdun"
+  },
+  {
+    "cik": 1575051,
+    "name": "CINER RESOURCES LP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1575051/000114036123027015/0001140361-23-027015-index.htm",
+    "note": "Ciner 更名为 Sisecam 后合并"
+  },
+  {
+    "cik": 1109189,
+    "name": "BASIC ENERGY SERVICES, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1109189/000110465921107217/0001104659-21-107217-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1227654,
+    "name": "COMPASS MINERALS INTERNATIONAL INC",
+    "status": "period_shift",
+    "source": "https://www.sec.gov/Archives/edgar/data/1227654/000122765421000309/0001227654-21-000309-index.htm",
+    "note": "12 月改至 9 月，超出原窗口"
+  },
+  {
+    "cik": 1725526,
+    "name": "HIGHPOINT RESOURCES CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1725526/000110465921045683/0001104659-21-045683-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 933034,
+    "name": "STRATTEC SECURITY CORP",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/933034/000095017024104109/0000950170-24-104109-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1374535,
+    "name": "ALTRA INDUSTRIAL MOTION CORP.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/82811/000110465923037123/0001104659-23-037123-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 6176,
+    "name": "AMPCO PITTSBURGH CORP",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/6176/000095017023008972/0000950170-23-008972-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1078207,
+    "name": "NAUTILUS, INC.",
+    "status": "period_shift",
+    "source": "https://www.sec.gov/Archives/edgar/data/1078207/000107820721000021/ex99112312020.htm",
+    "note": "12 月改至 3 月，超出原窗口"
+  },
+  {
+    "cik": 1617669,
+    "name": "UNIQUE FABRICATING, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1617669/000161766923000046/0001617669-23-000046-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 26324,
+    "name": "CURTISS WRIGHT CORP",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/26324/000002632423000005/0000026324-23-000005-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 896429,
+    "name": "USA TECHNOLOGIES INC",
+    "status": "amendment",
+    "source": "https://www.sec.gov/Archives/edgar/data/896429/000162828022029284/0001628280-22-029284-index.htm",
+    "note": "USA Technologies 更名 Cantaloupe，补查 10-K/A"
+  },
+  {
+    "cik": 1697500,
+    "name": "SOLARIS OILFIELD INFRASTRUCTURE, INC.",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1697500/000155837023003344/0001558370-23-003344-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1113256,
+    "name": "MERITOR, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1113256/000114036122027939/0001140361-22-027939-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1707092,
+    "name": "DELPHI TECHNOLOGIES PLC",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1707092/000119312520261833/0001193125-20-261833-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1579252,
+    "name": "JASON INDUSTRIES, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1579252/000157925220000114/0001579252-20-000114-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 350868,
+    "name": "ITERIS, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/350868/000114036124044894/0001140361-24-044894-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1690666,
+    "name": "XPERI CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1803696/000119312520156658/0001193125-20-156658-index.htm",
+    "note": "Xperi 合并 TiVo"
+  },
+  {
+    "cik": 1409269,
+    "name": "VENUS CONCEPT INC.",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1409269/000143774922007293/0001437749-22-007293-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1857951,
+    "name": "WEBER INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1857951/000119312523043053/0001193125-23-043053-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 88790,
+    "name": "INTRICON CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/88790/000114036122020437/0001140361-22-020437-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1634447,
+    "name": "ISUN, INC.",
+    "status": "bankruptcy",
+    "source": "https://document.epiq11.com/document/getdocumentbycode/?docId=4389753&projectCode=ISU#page=1",
+    "note": ""
+  },
+  {
+    "cik": 1689657,
+    "name": "BERKELEY LIGHTS, INC.",
+    "status": "combination",
+    "source": "https://ir.bruker.com/press-releases/press-release-details/2023/Bruker-Completes-Acquisition-of-PhenomeX/default.aspx",
+    "note": "Berkeley Lights 更名 PhenomeX 后被收购"
+  },
+  {
+    "cik": 1637761,
+    "name": "SEASPINE HOLDINGS CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1637761/000119312523001942/0001193125-23-001942-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 791915,
+    "name": "CYPRESS SEMICONDUCTOR CORP /DE/",
+    "status": "combination",
+    "source": "https://www.infineon.com/assets/row/public/documents/corporate/investors/infineon-cypress-acquisition-complete-news-v01-00-en.pdf#page=1",
+    "note": ""
+  },
+  {
+    "cik": 1762322,
+    "name": "SHIFT TECHNOLOGIES, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1762322/000121390024083639/0001213900-24-083639-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1585583,
+    "name": "DEL TACO RESTAURANTS, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1585583/000158558322000012/0001585583-22-000012-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1494319,
+    "name": "UNIVAR SOLUTIONS INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1494319/000119312523199985/0001193125-23-199985-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1599489,
+    "name": "VERITIV CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1599489/000110465923122267/0001104659-23-122267-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1752836,
+    "name": "COVETRUS, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1752836/000119312522261932/0001193125-22-261932-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1759008,
+    "name": "CARLOTZ, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1759008/000121390022078786/0001213900-22-078786-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1578742,
+    "name": "GPB AUTOMOTIVE PORTFOLIO, LP",
+    "status": "liquidation",
+    "source": "https://www.sec.gov/Archives/edgar/data/1578742/000141057825000505/0001410578-25-000505-index.htm",
+    "note": "清算会计，无法拼接"
+  },
+  {
+    "cik": 1701114,
+    "name": "BLUE APRON HOLDINGS, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1995164/000110465923116796/0001104659-23-116796-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1498301,
+    "name": "ASCENA RETAIL GROUP, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1498301/000110465920085810/0001104659-20-085810-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1828672,
+    "name": "BOXED, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1828672/000114036123015650/0001140361-23-015650-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1788717,
+    "name": "F45 TRAINING HOLDINGS INC.",
+    "status": "delisting",
+    "source": "https://www.sec.gov/Archives/edgar/data/1788717/000178871723000050/0001788717-23-000050-index.htm",
+    "note": "批准自愿退市及注销计划"
+  },
+  {
+    "cik": 1764925,
+    "name": "SLACK TECHNOLOGIES, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1108524/000119312521220235/0001193125-21-220235-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1827075,
+    "name": "CVENT HOLDING CORP.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1827075/000119312523167888/0001193125-23-167888-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1739936,
+    "name": "SVMK INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1739936/000114036123027469/0001140361-23-027469-index.htm",
+    "note": "SVMK 更名 Momentive 后被收购"
+  },
+  {
+    "cik": 1566469,
+    "name": "NANTHEALTH, INC.",
+    "status": "delisting",
+    "source": "https://www.sec.gov/Archives/edgar/data/1354457/000135445723000538/0001354457-23-000538-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1651561,
+    "name": "TABULA RASA HEALTHCARE, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1651561/000114036123051317/0001140361-23-051317-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1752474,
+    "name": "KLDISCOVERY INC.",
+    "status": "reorganization",
+    "source": "https://www.sec.gov/Archives/edgar/data/1752474/000095017024082132/0000950170-24-082132-index.htm",
+    "note": "2024 年债务重组安排"
+  },
+  {
+    "cik": 1423774,
+    "name": "ZUORA INC",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1423774/000114036125004515/0001140361-25-004515-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1576914,
+    "name": "MIX TELEMATICS LTD",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1774170/000149315224012823/0001493152-24-012823-index.htm",
+    "note": "MiX 结合 Powerfleet"
+  },
+  {
+    "cik": 1719489,
+    "name": "KALEYRA, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1719489/000119312523253538/0001193125-23-253538-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1627857,
+    "name": "SAILPOINT TECHNOLOGIES HOLDINGS, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1627857/000119312522222355/0001193125-22-222355-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1679826,
+    "name": "PING IDENTITY HOLDING CORP.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1679826/000110465922109533/0001104659-22-109533-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1609702,
+    "name": "CDK GLOBAL, INC.",
+    "status": "combination",
+    "source": "https://bbuc.brookfield.com/sites/brookfield-bbu-v2/files/Brookfield-BBU-IR-V2/quarterly-reports/bbu-q3-2022-ex-99-1.pdf#page=52",
+    "note": ""
+  },
+  {
+    "cik": 1712923,
+    "name": "GREENSKY, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1712923/000119312522088200/0001193125-22-088200-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1433714,
+    "name": "CASTLIGHT HEALTH, INC.",
+    "status": "combination",
+    "source": "https://www.castlighthealth.com/company/news/vera-whole-health-inc-completes-acquisition-of-castlight-health-inc/",
+    "note": ""
+  },
+  {
+    "cik": 1594109,
+    "name": "GRUBHUB INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1594109/000119312521190684/0001193125-21-190684-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1540184,
+    "name": "MEDALLIA, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1540184/000114036121036206/0001140361-21-036206-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 887359,
+    "name": "VERICEL CORP",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/887359/000162828022003661/0001628280-22-003661-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1038133,
+    "name": "HESKA CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1038133/000114036123029431/0001140361-23-029431-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1791091,
+    "name": "SOC TELEMED, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1791091/000121390022018311/0001213900-22-018311-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1751143,
+    "name": "ATLAS TECHNICAL CONSULTANTS, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1751143/000121390023030846/0001213900-23-030846-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 890547,
+    "name": "REVLON CONSUMER PRODUCTS CORP",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/890547/000114036122023182/0001140361-22-023182-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1007330,
+    "name": "PRGX GLOBAL, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1007330/000119312521068625/0001193125-21-068625-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1043000,
+    "name": "CAPITAL SENIOR LIVING CORP",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1043000/000162828022009364/0001628280-22-009364-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 738214,
+    "name": "AEMETIS, INC",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/738214/000143774923005872/0001437749-23-005872-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1837412,
+    "name": "SOMALOGIC, INC.",
+    "status": "combination",
+    "source": "https://investors.standardbio.com/news-releases/news-release-details/standard-biotools-completes-merger-somalogic-creating",
+    "note": ""
+  },
+  {
+    "cik": 722723,
+    "name": "HANGER, INC.",
+    "status": "combination",
+    "source": "https://corporate.hanger.com/news/2022/hanger-inc-completes-acquisition-by-patient-square-capital/",
+    "note": ""
+  },
+  {
+    "cik": 1592016,
+    "name": "AGROFRESH SOLUTIONS, INC.",
+    "status": "combination",
+    "source": "https://www.agrofresh.com/agrofresh-private-transaction-with-paine-schwartz-partners/",
+    "note": ""
+  },
+  {
+    "cik": 1461119,
+    "name": "CRH MEDICAL CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1461119/000119312521137100/0001193125-21-137100-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1239819,
+    "name": "LUNA INNOVATIONS INC",
+    "status": "delisting",
+    "source": "https://www.sec.gov/Archives/edgar/data/1239819/000123981925000016/0001239819-25-000016-index.htm",
+    "note": "Form 25"
+  },
+  {
+    "cik": 704415,
+    "name": "TIVITY HEALTH, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/704415/000156459022024375/0001564590-22-024375-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1742924,
+    "name": "LIVENT CORP.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1977303/000114036124022707/0001140361-24-022707-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1525773,
+    "name": "INTELSAT S.A.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1525773/000119312520144602/0001193125-20-144602-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1379661,
+    "name": "TARGA RESOURCES PARTNERS LP",
+    "status": "filing_exit",
+    "source": "https://www.sec.gov/Archives/edgar/data/1379661/000119312520330605/0001193125-20-330605-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 91928,
+    "name": "SOUTH JERSEY INDUSTRIES INC",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/91928/000114036123004586/0001140361-23-004586-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 104819,
+    "name": "WASHINGTON GAS LIGHT CO",
+    "status": "filing_exit",
+    "source": "https://www.sec.gov/Archives/edgar/data/104819/000119312521163686/0001193125-21-163686-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1582244,
+    "name": "CORNING NATURAL GAS HOLDING CORP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1582244/000117494722000776/0001174947-22-000776-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1587732,
+    "name": "ONE GAS, INC.",
+    "status": "fields",
+    "source": "https://www.sec.gov/Archives/edgar/data/1587732/000158773224000013/0001587732-24-000013-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1142412,
+    "name": "MISSION BROADCASTING INC",
+    "status": "filing_exit",
+    "source": "https://www.sec.gov/Archives/edgar/data/1142412/000095012320004461/0000950123-20-004461-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1783400,
+    "name": "US ECOLOGY, INC.",
+    "status": "combination",
+    "source": "https://investor.republicservices.com/news-releases/news-release-details/republic-services-completes-acquisition-us-ecology",
+    "note": ""
+  },
+  {
+    "cik": 1288359,
+    "name": "OTELCO INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1288359/000110465921044800/0001104659-21-044800-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1540947,
+    "name": "EQM MIDSTREAM PARTNERS, LP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1540947/000119312520170960/0001193125-20-170960-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1591763,
+    "name": "ENABLE MIDSTREAM PARTNERS, LP",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1130310/000119312521350299/0001193125-21-350299-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1272830,
+    "name": "VONAGE HOLDINGS CORP",
+    "status": "combination",
+    "source": "https://www.ericsson.com/en/press-releases/2022/7/ericsson-completes-acquisition-of-vonage",
+    "note": ""
+  },
+  {
+    "cik": 783005,
+    "name": "EMMIS COMMUNICATIONS CORP",
+    "status": "filing_exit",
+    "source": "https://www.sec.gov/Archives/edgar/data/783005/000095012320004864/0000950123-20-004864-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 73088,
+    "name": "NORTHWESTERN CORP",
+    "status": "reorganization",
+    "source": "https://www.sec.gov/Archives/edgar/data/1993004/000199300426000006/0001993004-26-000006-index.htm",
+    "note": "控股公司重组"
+  },
+  {
+    "cik": 1579823,
+    "name": "NEW AGE BEVERAGES CORP",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1579823/000149315222024420/form8-k.htm",
+    "note": "NewAge 申请破产"
+  },
+  {
+    "cik": 931336,
+    "name": "DEAN FOODS CO",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/931336/000095010321006358/0000950103-21-006358-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 48039,
+    "name": "HOLLYFRONTIER CORP",
+    "status": "reorganization",
+    "source": "https://www.sec.gov/Archives/edgar/data/1283140/000119312522074385/0001193125-22-074385-index.htm",
+    "note": "组建 HF Sinclair"
+  },
+  {
+    "cik": 1381531,
+    "name": "DOMTAR CORP",
+    "status": "successor",
+    "source": "https://www.sec.gov/Archives/edgar/data/1381531/000095017023005891/0000950170-23-005891-index.htm",
+    "note": "后继报表，业务范围变化"
+  },
+  {
+    "cik": 1871149,
+    "name": "REAL GOOD FOOD COMPANY, INC.",
+    "status": "delisting",
+    "source": "https://www.sec.gov/Archives/edgar/data/1871149/000119312525017300/0001193125-25-017300-index.htm",
+    "note": "交易所退市决定"
+  },
+  {
+    "cik": 1669812,
+    "name": "LSC COMMUNICATIONS, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1669812/000119312520104747/0001193125-20-104747-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 7039,
+    "name": "TRECORA RESOURCES",
+    "status": "combination",
+    "source": "https://www.prnewswire.com/news-releases/balmoral-funds-llc-completes-acquisition-of-trecora-resources-301575768.html",
+    "note": ""
+  },
+  {
+    "cik": 1580156,
+    "name": "HOUGHTON MIFFLIN HARCOURT CO",
+    "status": "combination",
+    "source": "https://www.veritascapital.com/houghton-mifflin-harcourt-successfully-completes-sale-to-veritas-capital-2/",
+    "note": ""
+  },
+  {
+    "cik": 1741231,
+    "name": "TATTOOED CHEF, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1741231/000162828023024475/0001628280-23-024475-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1073429,
+    "name": "U.S. CONCRETE, INC.",
+    "status": "combination",
+    "source": "https://www.sec.gov/Archives/edgar/data/1396009/000119312521257687/0001193125-21-257687-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1834045,
+    "name": "VINTAGE WINE ESTATES, INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1834045/000095017024087506/0000950170-24-087506-index.htm",
+    "note": ""
+  },
+  {
+    "cik": 1296435,
+    "name": "NEENAH INC",
+    "status": "combination",
+    "source": "https://mativ.com/news-release/swm-and-neenah-complete-merger-to-become-mativ-a-3-billion-global-leader-in-specialty-materials/",
+    "note": ""
+  },
+  {
+    "cik": 1592057,
+    "name": "ENVIVA INC.",
+    "status": "bankruptcy",
+    "source": "https://www.sec.gov/Archives/edgar/data/1592057/000110465924034944/tm248930d1_8k.htm",
+    "note": ""
+  },
+  {
+    "cik": 911649,
+    "name": "STANDARD DIVERSIFIED INC.",
+    "status": "combination",
+    "source": "https://www.turningpointbrands.com/investor-relations/news/news-details/2020/Turning-Point-Brands-Completes-Merger-With-Standard-Diversified/default.aspx",
+    "note": ""
+  }
+]

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V27 价值陷阱与净收益">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="132" fill="#88e9cd" font-size="17" letter-spacing="3">V27　 /　 DECISION AUDIT</text>
+<text x="45" y="204" font-size="48" font-weight="700">让 GPT 把关，</text>
+<text x="45" y="263" font-size="48" font-weight="700">能少踩陷阱吗？</text>
+<text x="48" y="330" font-size="20" fill="#c2d5e7">GPT-6.3 Astra　 /　 三组对照　 /　 十轮验证</text>
+<text x="48" y="371" font-size="16" fill="#97b1ca">40 对换股建议　 ·　 80 份答卷　 ·　 5 次放行</text>
+<rect x="550" y="42" width="605" height="340" rx="18" fill="#0b1c30" opacity=".8"/>
+<text x="582" y="93" font-size="20" font-weight="600">扣除交易与研究成本后　 /　 十期平均净收益</text>
+<g transform="translate(582 160)"><text font-size="18">V19 原始</text><rect x="117" y="-17" width="320" height="18" rx="5" fill="#21384b"/><rect x="117" y="-17" width="263.00" height="18" rx="5" fill="#8bb6d3"/><text x="540" font-size="21" font-weight="600" text-anchor="end">10.52%</text></g>
+<g transform="translate(582 226)"><text font-size="18">加量化</text><rect x="117" y="-17" width="320" height="18" rx="5" fill="#21384b"/><rect x="117" y="-17" width="300.75" height="18" rx="5" fill="#7deac1"/><text x="540" font-size="21" font-weight="600" text-anchor="end">12.03%</text></g>
+<g transform="translate(582 292)"><text font-size="18">再加 GPT</text><rect x="117" y="-17" width="320" height="18" rx="5" fill="#21384b"/><rect x="117" y="-17" width="262.75" height="18" rx="5" fill="#8bb6d3"/><text x="540" font-size="21" font-weight="600" text-anchor="end">10.51%</text></g>
+<text x="582" y="352" font-size="16" fill="#a9bfd1">历史模拟　 ·　 100 万元固定本金　 ·　 研究费用为情景假设</text>
+</g></svg>
