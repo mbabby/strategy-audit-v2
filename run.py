@@ -23,6 +23,8 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    compound=sub.add_parser("compound",help="V31 创新转化、再投资、长期复利与 GPT 配对盲测")
+    compound.add_argument("task",choices=("audit","verify","dashboard"))
     winner=sub.add_parser("winner",help="V30 长期赢家、产业趋势与卖出时点")
     winner.add_argument("task",choices=("audit","verify","dashboard"))
     change=sub.add_parser("change",help="V29 财报变化、隐含增长与七组对照")
@@ -93,6 +95,10 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="compound":
+        from compound31.cli import run
+        run(args.task)
+        return
     if action=="winner":
         from winner30.cli import run
         run(args.task)
