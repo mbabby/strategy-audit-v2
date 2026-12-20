@@ -1,8 +1,16 @@
-<p><img src="assets/v31.svg" width="100%" alt="V31 创新投入能变成长期回报吗？"></p>
+<p><img src="assets/v32.svg" width="100%" alt="V32 好企业与好投资"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v31.0.0"><b>V31.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v31.md">复利与配对</a>　·　<a href="docs/v30.md">长期赢家</a>　·　<a href="docs/v30-papers.md">11 篇研究</a>　·　<a href="docs/v29.md">财报变化</a>　·　<a href="docs/v28.md">收益归因</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v32.0.0"><b>V32.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v32.md">企业与价格</a>　·　<a href="docs/v31.md">复利与配对</a>　·　<a href="docs/v30.md">长期赢家</a>　·　<a href="docs/v30-papers.md">11 篇研究</a>　·　<a href="docs/v29.md">财报变化</a>　·　<a href="docs/v28.md">收益归因</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## V32 · 企业很好，价格合适吗？
+
+**预先排除英伟达后，GPT 直接选股五年领先 SPY 10.60 个百分点，7 个起点只赢了 1 个。** 仅将 STRL 仓位换成同期 SPY，结果变为落后 50.69 个百分点。主检验的三年组合落后指数 17.16 个百分点。
+
+288 家企业各参加一个建仓年份。GPT‑6.3 Astra 完成 54 批匿名预测。244 家有完整的后三期年报，模型预测误差略有下降，尚无证据支持持续超额收益。继续离线研究。
+
+[研究报告](docs/v32.md) · [产业与技术案例](docs/v32-industry.md) · [退出复核](docs/v32-exits.md) · [独立复算](tests/replay_expect.py) · 运行 `python3 run.py expect dashboard` 逐公司核对预测与结果。
 
 ## V31 · 能提前发现值得持有五年的企业吗？
 
@@ -283,10 +291,13 @@ GPT‑6.3 Astra 对比了 520 组连续年报。独立留出企业里有 192 家
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v31.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v32.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py expect audit
+python3 tests/replay_expect.py
+python3 run.py expect dashboard
 python3 run.py compound audit
 python3 tests/replay_compound.py
 python3 run.py compound dashboard
