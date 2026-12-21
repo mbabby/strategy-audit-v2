@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    cloud=sub.add_parser("cloud",help="V34 算力产业季度研究与验证")
+    cloud.add_argument("task",choices=("audit","verify","dashboard","roll","forecast"))
+    cloud.add_argument("--input",type=Path,help="新增季报、证据和行情 JSON")
+    cloud.add_argument("--as-of",help="仅验证该日之前的数据，YYYY-MM-DD")
     chain=sub.add_parser("chain",help="V33 产业传导、反方研究与经营预测")
     chain.add_argument("task",choices=("audit","verify","dashboard"))
     expect=sub.add_parser("expect",help="V32 现金流预测、隐含预期与极端赢家压力测试")
@@ -99,6 +103,10 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="cloud":
+        from cloud34.cli import run
+        run(args)
+        return
     if action=="chain":
         from chain33.cli import run
         run(args.task)

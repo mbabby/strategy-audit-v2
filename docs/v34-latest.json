@@ -1,0 +1,124 @@
+{
+  "available": "2026-12-18",
+  "unit": "USD millions",
+  "urls": {
+    "NVDA": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "AMD": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+    "VRT": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm",
+    "ANET": "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+    "AAOI": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+    "AVGO": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+    "CSCO": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/csco-20261024.htm",
+    "MRVL": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm",
+    "MSFT": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+    "META": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+    "GOOG": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+    "AMZN": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+  },
+  "columns": [
+    "end",
+    "sales",
+    "op",
+    "inv",
+    "ar",
+    "deferred"
+  ],
+  "rows": {
+    "NVDA": [
+      "2026-10-31",
+      115844,
+      77520,
+      39724,
+      81033,
+      null
+    ],
+    "AMD": [
+      "2026-09-30",
+      13377,
+      2832,
+      11463,
+      9209,
+      null
+    ],
+    "CSCO": [
+      "2026-10-31",
+      18517,
+      5598,
+      6384,
+      5928,
+      16854
+    ],
+    "MRVL": [
+      "2026-10-31",
+      3155.2,
+      643.9,
+      1640.7,
+      2313.3,
+      null
+    ],
+    "AAOI": [
+      "2026-09-30",
+      269.875,
+      -1.442,
+      377.991,
+      413.76,
+      null
+    ],
+    "AVGO": [
+      "2026-10-31",
+      106531,
+      54742,
+      5733,
+      19910,
+      null
+    ],
+    "VRT": [
+      "2026-09-30",
+      4312.8,
+      983.8,
+      3288.4,
+      4379.7,
+      4120.5
+    ],
+    "ANET": [
+      "2026-09-30",
+      3657.6,
+      1642.4,
+      3209.8,
+      2327.8,
+      5102.2
+    ]
+  },
+  "annualSubtract": {
+    "AVGO": {
+      "sales": [
+        19311,
+        22187,
+        29591
+      ],
+      "op": [
+        8563,
+        10788,
+        15955
+      ]
+    }
+  },
+  "capex": {
+    "MSFT": [
+      39367
+    ],
+    "META": [
+      83055,
+      18997,
+      30116
+    ],
+    "GOOG": [
+      131953,
+      35674,
+      44924
+    ],
+    "AMZN": [
+      77259
+    ]
+  }
+}

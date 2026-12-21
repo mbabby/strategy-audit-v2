@@ -1,0 +1,46 @@
+{
+  "cutoff": "2026-12-21",
+  "units": "USD million. Repeated endpoints encode a point or stated midpoint.",
+  "rows": {
+    "ANET": {
+      "low": 3900,
+      "high": 4000,
+      "url": "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+    },
+    "VRT": {
+      "low": 4413,
+      "high": 4413,
+      "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/"
+    },
+    "AAOI": {
+      "low": 385,
+      "high": 420,
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000168316826008351/aaoi_ex9901.htm"
+    },
+    "AMD": {
+      "low": 16490,
+      "high": 17510,
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000188/q32026991.htm"
+    },
+    "CSCO": {
+      "low": 18000,
+      "high": 18200,
+      "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m11/cisco-reports-first-quarter-earnings.html"
+    },
+    "NVDA": {
+      "low": 126100,
+      "high": 133900,
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027/"
+    },
+    "AVGO": {
+      "low": 38700,
+      "high": 38700,
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    },
+    "MRVL": {
+      "low": 3705,
+      "high": 4095,
+      "url": "https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction"
+    }
+  }
+}
