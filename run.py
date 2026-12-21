@@ -23,6 +23,10 @@ def main():
     hub=sub.add_parser("hub",help="V11 数据与研究中心")
     hub.add_argument("task",choices=ACTIONS)
     hub.add_argument("--date",default=HISTORY,help="build 和 verify 的快照截止日")
+    gap=sub.add_parser("gap",help="V35 历史预期、公告反应与决策验证")
+    gap.add_argument("task",choices=("audit","verify","dashboard","database","lookup"))
+    gap.add_argument("--symbol",help="发行人代码")
+    gap.add_argument("--as-of",help="只返回严格早于该日的公开记录")
     cloud=sub.add_parser("cloud",help="V34 算力产业季度研究与验证")
     cloud.add_argument("task",choices=("audit","verify","dashboard","roll","forecast"))
     cloud.add_argument("--input",type=Path,help="新增季报、证据和行情 JSON")
@@ -103,6 +107,10 @@ def main():
     serve.add_argument("--offline",action="store_true",help="不启动后台行情监控")
     args=parser.parse_args()
     action=args.action
+    if action=="gap":
+        from gap35.cli import run
+        run(args)
+        return
     if action=="cloud":
         from cloud34.cli import run
         run(args)

@@ -1,8 +1,16 @@
-<p><img src="assets/v34.svg" width="100%" alt="V34 算力与数据中心季度研究"></p>
+<p><img src="assets/v35.svg" width="100%" alt="V35 预期差与财报反应"></p>
 
-<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v34.0.0"><b>V34.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v34.md">算力季报</a>　·　<a href="docs/v33.md">产业传导</a>　·　<a href="docs/v32.md">企业与价格</a>　·　<a href="docs/v31.md">复利与配对</a>　·　<a href="docs/v30.md">长期赢家</a>　·　<a href="docs/v30-papers.md">11 篇研究</a>　·　<a href="docs/v29.md">财报变化</a>　·　<a href="docs/v28.md">收益归因</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
+<p align="center"><a href="https://github.com/mbabby/strategy-audit-v2/tree/v35.0.0"><b>V35.0.0</b></a>　·　<a href="#start">快速开始</a>　·　<a href="docs/v35.md">预期差</a>　·　<a href="docs/v34.md">算力季报</a>　·　<a href="docs/v33.md">产业传导</a>　·　<a href="docs/v32.md">企业与价格</a>　·　<a href="docs/v31.md">复利与配对</a>　·　<a href="docs/v30.md">长期赢家</a>　·　<a href="docs/v30-papers.md">11 篇研究</a>　·　<a href="docs/v29.md">财报变化</a>　·　<a href="docs/v28.md">收益归因</a>　·　<a href="docs/v27.md">净收益实验</a>　·　<a href="docs/v27-comparison.md">同类平台</a>　·　<a href="docs/v26.md">行业认知</a>　·　<a href="docs/v26-assessment.md">项目评估</a>　·　<a href="docs/v25.md">进化验证</a>　·　<a href="docs/v24.md">失败学习</a>　·　<a href="docs/v23.md">经理能力</a>　·　<a href="docs/v22.md">预测验证</a>　·　<a href="docs/v21.md">财报深读</a>　·　<a href="docs/v20.md">盈利预测</a>　·　<a href="docs/v19.md">企业估值</a>　·　<a href="docs/v18.md">机构研究</a>　·　<a href="docs/v17.md">风险恢复</a>　·　<a href="docs/v16.md">主动决策</a>　·　<a href="docs/v15.md">动态基准</a>　·　<a href="docs/v14.md">组合研究</a>　·　<a href="docs/v13.md">因子进化</a>　·　<a href="docs/v12.md">因子研究</a>　·　<a href="docs/foundation.md">数据中心</a>　·　<a href="docs/v11.md">逐年研究</a>　·　<a href="docs/layout.md">目录与迁移</a>　·　<a href="docs/guide-v8.md">文章复核</a></p>
 
 **Strategy Audit** 从交易文章、论文、公开代码和 AI 假设出发，核对数据、复算交易、记录失败，并将新登记的观察与历史探索分开保存。只做研究，无交易账户接入。
+
+## V35 · 看对营收，能买对股票吗？
+
+**财报营收超过一致预期的 51 场中，只有 22 场在公告前一日至后一日跑赢 SPY。** GPT‑6.3 综合组只触发两笔买入，两次都预判对了营收方向，持有至公告后第 20 个交易日均跑输 SPY。
+
+四家企业、14 轮、53 场可比财报。营收平均绝对百分比误差从分析师公开预期的 3.416% 降至综合组的 1.808%，用过去最多四场的偏差做简单修正也能降至 1.845%。综合组扣费后事件窗口平均收益 0.72%，同期 SPY 为 1.65%。继续研究，暂停将综合评分用于主动选股。
+
+[实验报告](docs/v35.md) · [历史预期与复算](docs/v35-method.md) · [独立复算](tests/replay_gap.py) · 运行 `python3 run.py gap dashboard` 查看逐场预测及价格反应。
 
 ## V34 · 更准的营收预测能换来超额收益吗？
 
@@ -307,10 +315,14 @@ GPT‑6.3 Astra 对比了 520 组连续年报。独立留出企业里有 192 家
 macOS 或 Linux，Python 3.9+。以下命令可在新克隆中离线运行。
 
 ```sh
-git clone -b v34.0.0 https://github.com/mbabby/strategy-audit-v2.git
+git clone -b v35.0.0 https://github.com/mbabby/strategy-audit-v2.git
 cd strategy-audit-v2
 python3 run.py demo
 python3 run.py test
+python3 run.py gap audit
+python3 tests/replay_gap.py
+python3 run.py gap database
+python3 run.py gap dashboard
 python3 run.py cloud audit
 python3 tests/replay_cloud.py
 python3 run.py cloud dashboard

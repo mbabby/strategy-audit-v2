@@ -1,0 +1,34 @@
+{
+  "NVDA": {
+    "date": "2026-08-26",
+    "range": [
+      105840,
+      110160
+    ],
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"
+  },
+  "MRVL": {
+    "date": "2026-08-27",
+    "range": [
+      2992.5,
+      3307.5
+    ],
+    "url": "https://investor.marvell.com/_assets/_bc710563fb402b67d23d1ee89c2f36d9/marvell/news/2026-08-27_Marvell_Technology_Inc_Reports_Second_Quarter_of_1031.pdf#page=1"
+  },
+  "AMD": {
+    "date": "2026-08-04",
+    "range": [
+      12700,
+      13300
+    ],
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1295/amd-reports-second-quarter-2026-financial-results"
+  },
+  "ANET": {
+    "date": "2026-08-04",
+    "range": [
+      3300,
+      3300
+    ],
+    "url": "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Second-Quarter-2026-Financial-Results/default.aspx"
+  }
+}

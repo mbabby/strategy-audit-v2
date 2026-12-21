@@ -1,0 +1,22 @@
+[
+ {"symbol":"NVDA","round":3,"provider":"Zacks","date":"2023-11-17","value":16100,"url":"https://www.zacks.com/commentary/2186225/nvidia-q3-preview-another-blowout-quarter-inbound"},
+ {"symbol":"NVDA","round":7,"provider":"Zacks","date":"2024-11-12","value":32810,"url":"https://www.zacks.com/stock/news/2368719/here-is-what-to-know-beyond-why-nvidia-corporation-nvda-is-a-trending-stock"},
+ {"symbol":"NVDA","round":10,"provider":"Zacks","date":"2025-08-25","value":46140,"url":"https://www.zacks.com/stock/news/2742242/ai-demand-and-datacenter-momentum-to-lift-nvidias-q2-earnings"},
+ {"symbol":"NVDA","round":12,"provider":"Zacks","date":"2026-02-13","value":65560,"url":"https://www.zacks.com/stock/news/2868727/will-data-center-unit-help-nvidia-reach-its-65b-q4-revenue-goal"},
+ {"symbol":"NVDA","round":13,"provider":"Zacks","date":"2026-05-18","value":78750,"url":"https://www.zacks.com/stock/news/2922641/the-zacks-analyst-blog-highlights-nvidia-intel-amd-and-broadcom"},
+ {"symbol":"AMD","round":1,"provider":"Zacks","date":"2023-04-18","value":5300,"url":"https://www.zacks.com/stock/news/2080705/advanced-micro-devices-amd-stock-sinks-as-market-gains-what-you-should-know"},
+ {"symbol":"AMD","round":4,"provider":"Zacks","date":"2024-01-23","value":6110,"url":"https://www.zacks.com/stock/news/2214572/advanced-micro-devices-amd-increases-yet-falls-behind-market-what-investors-need-to-know"},
+ {"symbol":"AMD","round":6,"provider":"Zacks","date":"2024-07-09","value":5710,"url":"https://www.zacks.com/stock/news/2298778/advanced-micro-devices-amd-stock-sinks-as-market-gains-what-you-should-know"},
+ {"symbol":"AMD","round":7,"provider":"Zacks","date":"2024-10-21","value":6710,"url":"https://www.zacks.com/stock/news/2354337/advanced-micro-devices-amd-rises-as-market-takes-a-dip-key-facts"},
+ {"symbol":"AMD","round":9,"provider":"Zacks","date":"2025-04-22","value":7120,"url":"https://www.zacks.com/stock/news/2453166/advanced-micro-devices-amd-ascends-but-remains-behind-market-some-facts-to-note"},
+ {"symbol":"AMD","round":11,"provider":"Zacks","date":"2025-10-13","value":8710,"url":"https://www.zacks.com/stock/news/2767743/amd-shares-rise-33-in-a-month-buy-sell-or-hold-the-stock"},
+ {"symbol":"AMD","round":13,"provider":"Zacks","date":"2026-05-01","value":9840,"url":"https://www.zacks.com/stock/news/2913168/the-zacks-analyst-blog-highlights-amd-nvidia-broadcom-and-intel"},
+ {"symbol":"ANET","round":6,"provider":"Zacks","date":"2024-07-23","value":1640,"url":"https://www.zacks.com/stock/news/2307299/arista-networks-anet-rises-as-market-takes-a-dip-key-facts"},
+ {"symbol":"ANET","round":7,"provider":"Zacks","date":"2024-10-21","value":1750,"url":"https://www.zacks.com/stock/news/2354338/arista-networks-anet-rises-as-market-takes-a-dip-key-facts"},
+ {"symbol":"ANET","round":8,"provider":"Zacks","date":"2025-02-14","value":1890,"url":"https://www.zacks.com/stock/news/2416099/investors-heavily-search-arista-networks-inc-anet-here-is-what-you-need-to-know"},
+ {"symbol":"ANET","round":9,"provider":"Zacks","date":"2025-04-14","value":1960,"url":"https://www.zacks.com/stock/news/2448739/why-arista-networks-anet-outpaced-the-stock-market-today"},
+ {"symbol":"ANET","round":13,"provider":"Zacks","date":"2026-04-20","value":2610,"url":"https://www.zacks.com/stock/news/2903029/is-trending-stock-arista-networks-inc-anet-a-buy-now"},
+ {"symbol":"MRVL","round":10,"provider":"Zacks","date":"2025-08-26","value":2010,"url":"https://www.zacks.com/stock/news/2743004/mrvls-q2-earnings-likely-to-be-powered-by-ai-silicon-data-center-boom"},
+ {"symbol":"MRVL","round":12,"provider":"Zacks","date":"2026-03-02","value":2200,"url":"https://www.zacks.com/stock/news/2877569/mrvl-to-post-q4-earnings-should-you-buy-sell-or-hold-the-stock"},
+ {"symbol":"MRVL","round":13,"provider":"Zacks","date":"2026-05-21","value":2400,"url":"https://www.zacks.com/stock/news/2924551/marvell-technology-inc-mrvl-is-a-trending-stock-facts-to-know-before-betting-on-it"}
+]

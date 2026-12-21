@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="422" viewBox="0 0 1200 422" role="img" aria-label="V35 预期差与财报反应">
+<defs><linearGradient id="bg" x2="1" y2=".7"><stop stop-color="#091629"/><stop offset="1" stop-color="#11354a"/></linearGradient>
+<pattern id="dot" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#7d9db3" opacity=".18"/></pattern></defs>
+<rect width="1200" height="422" rx="22" fill="url(#bg)"/><rect width="1200" height="422" rx="22" fill="url(#dot)"/>
+<g font-family="Inter,Arial,'PingFang SC','Microsoft YaHei',sans-serif" fill="#f3f9ff">
+<path d="M48 81 L66 45 H81 L63 81Z M73 81 L91 45 H106 L88 81Z" fill="#66e9b9"/><path d="M98 81 L106 65 L114 81Z" fill="#fff"/>
+<text x="130" y="74" font-size="32" font-weight="700">Strategy Audit</text>
+<text x="48" y="132" fill="#88e9cd" font-size="17" letter-spacing="3">V35　 /　 EARNINGS</text>
+<text x="45" y="204" font-size="48" font-weight="700">看对营收，</text>
+<text x="45" y="263" font-size="48" font-weight="700">买对股票？</text>
+<text x="48" y="330" font-size="20" fill="#c2d5e7">一致预期　 /　 管理层指引　 /　 股价反应</text>
+<text x="48" y="371" font-size="16" fill="#97b1ca">4 家企业　 ·　 14 轮回放　 ·　 53 场财报</text>
+<rect x="550" y="42" width="605" height="340" rx="18" fill="#0b1c30" opacity=".8"/>
+<text x="582" y="92" font-size="21" font-weight="600">营收超预期的 51 场里，22 场跑赢 SPY</text>
+<text x="582" y="132" fill="#adc6db" font-size="17">营收平均绝对百分比误差（越低越好）</text>
+<text x="582" y="190" font-size="17">公司指引</text><rect x="720" y="176" width="302.09" height="16" rx="4" fill="#82a2b9"/><text x="1120" y="190" text-anchor="end" font-size="18" fill="#82a2b9">3.873%</text>
+<text x="582" y="239" font-size="17">一致预期</text><rect x="720" y="225" width="266.45" height="16" rx="4" fill="#82a2b9"/><text x="1120" y="239" text-anchor="end" font-size="18" fill="#82a2b9">3.416%</text>
+<text x="582" y="288" font-size="17">简单修正</text><rect x="720" y="274" width="143.91" height="16" rx="4" fill="#91caff"/><text x="1120" y="288" text-anchor="end" font-size="18" fill="#91caff">1.845%</text>
+<text x="582" y="337" font-size="17">GPT 综合</text><rect x="720" y="323" width="141.02" height="16" rx="4" fill="#66e9b9"/><text x="1120" y="337" text-anchor="end" font-size="18" fill="#66e9b9">1.808%</text>
+</g></svg>
