@@ -1,0 +1,32 @@
+[
+  [
+    "num2026q1.parquet",
+    "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/financial_statements/num/2026q1.parquet",
+    "dce1030ef001a6397ece4d99037a02a915d9eea8f122736d6458d34333b6f498"
+  ],
+  [
+    "num2026q2.parquet",
+    "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/financial_statements/num/2026q2.parquet",
+    "c784e00d1672942d4daeb42dd5922079c8860678b1de152b7d8039d02a960031"
+  ],
+  [
+    "num2026q3.parquet",
+    "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/financial_statements/num/2026q3.parquet",
+    "f6640543e3ecf88f5d1a0c07166860e7aa269b16e963f204e2163a7991942c66"
+  ],
+  [
+    "sub2026q1.parquet",
+    "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/financial_statements/sub/2026q1.parquet",
+    "a8d4ed5ed1eb1e356ecea60e7b616c66adddc1ecca18a70ab60f1e71b76207c9"
+  ],
+  [
+    "sub2026q2.parquet",
+    "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/financial_statements/sub/2026q2.parquet",
+    "975d97b0a501b033ffb87784d00d1b36dbc6916e7e4586ee897107234bc3bdac"
+  ],
+  [
+    "sub2026q3.parquet",
+    "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/financial_statements/sub/2026q3.parquet",
+    "de2441c68783dc40cef83a32f5f494cd7edb7e5d59cbba97d1654b9156d516c8"
+  ]
+]
